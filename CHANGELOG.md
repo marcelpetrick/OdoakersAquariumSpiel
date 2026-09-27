@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.8] — 2026-09-27
+
+### Changed
+
+- `docs/PLAN.md`: plan for the inventors' new wishes (sharks, blue shark food, unlimited and prettier decorations, a further aquarium), the audit findings and a release.
+- `visions.md`: F-30 to F-32 added, F-20 without a limit, outdated status removed; `docs/FRAGENKATALOG.md`: assumptions for sharks and further aquariums.
+
 ## [0.16.7] — 2026-09-27
 
 ### Fixed

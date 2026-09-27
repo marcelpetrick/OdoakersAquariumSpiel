@@ -1,39 +1,38 @@
 # Plan
 
-Stand: 2026-09-27. Alle Features aus [`visions.md`](../visions.md) (F-01 bis F-29)
-sind umgesetzt und getestet, siehe [`docs/tasks.md`](tasks.md). Die Verschönerung ist erledigt;
-das Release [v0.16.5](https://github.com/marcelpetrick/OdoakersAquariumSpiel/releases/tag/v0.16.5) ist
-veröffentlicht. Nichts ist offen.
+Stand: 2026-09-27. F-01 bis F-29 sind umgesetzt (siehe [`docs/tasks.md`](tasks.md)). Neu dazu kommen
+die Wünsche der Spielerfinder vom 2026-09-27 (F-30 bis F-32 in [`visions.md`](../visions.md)) und die
+Befunde der Endprüfung. Am Ende steht ein schönes Release.
 
-## 1. Verschönerung („make it pretty“)
+## 1. Wünsche der Spielerfinder
 
-Ziel: Das Aquarium soll auf den ersten Blick schön, lebendig und gemütlich aussehen, ohne dass es auf
-dem Handy ruckelt und ohne dass Tiere verdeckt werden.
+- [x] **Braune Krebse beim Verkaufen:** Der Verkaufen-Reiter malt den eigenen Krebs hellrot (lieb) oder
+      rot (Dieb) wie im Aquarium, mit passendem Namen; traurige Tiere bekommen 😢 statt Grau (v0.16.7).
+- [ ] **Deko ohne Grenze (F-20):** Die Grenze von 10 Deko-Stücken fällt weg.
+- [ ] **Hübschere Deko (F-20):** Burg, Pflanze, Muschel, Truhe und Stein sehen niedlicher aus und
+      bleiben auch bei sehr vielen Stücken flüssig.
+- [ ] **Haie (F-30):** Ab und zu kommt ein Hai und frisst nach einer Weile einen Fisch.
+- [ ] **Blaues Haifutter (F-31):** Kostet 20 Münzen, eigener Knopf; der Hai frisst es, wird kurz dick,
+      dann kleiner und kleiner, treibt mit dem Bauch nach oben und bringt beim Verkaufen 30 Münzen.
+- [ ] **Zweites Aquarium (F-32):** Im Laden kann man ein weiteres Aquarium kaufen; es steht neben dem
+      ersten und startet mit drei neuen Eiern. Münzen, Vorrat und der Junge gehören zu allen Becken.
 
-- [x] **Wasser:** Lichtspiel (Kaustiken) auf dem Sand, glitzernde Wasseroberfläche, sanfter Verlauf
-      von hell oben nach dunkel unten.
-- [x] **Aquarium-Rückwand:** gemalter Unterwasser-Hintergrund mit Tang und Felsen, damit das Becken
-      nicht leer wirkt.
-- [x] **Grundausstattung:** ein paar Wasserpflanzen und Steine von Anfang an (zählen nicht zur Deko-Grenze).
-- [x] **Tiere:** rosa Bäckchen, glänzende Augen; ein Funkeln, wenn ein Ei schlüpft.
-- [x] **Zimmer:** Fenster mit Himmel und Sonne, Teppich, ein Bild an der Wand – gemütliches Kinderzimmer.
-- [x] **Oberfläche:** Münzen hüpfen, wenn Geld kommt; „+1“ fliegt zum Münzzähler; Hinweise seitlich,
-      damit sie das Aquarium nicht verdecken.
-- [x] Screenshots in der README neu aufnehmen.
+## 2. Befunde der Endprüfung
 
-## 2. Abschluss
+- [ ] `visions.md`: Status „in Arbeit“ und „Was er tut, wenn er lieb ist, ist noch offen“ sind veraltet.
+- [ ] Fragenkatalog und `balance.ts` passen nicht zusammen: neues Tier nach 10 Portionen (Code: 3),
+      traurig nach etwa 5 Minuten (Code: schmutzige Scheibe nach gut 2 Minuten). Ebenso fehlen Annahmen zu
+      Verkaufspreisen und Taschengeld.
+- [ ] F-03 „klaut meistens“: Der eigene Krebs ist gleich lange lieb wie frech.
+- [ ] E2E-Lücken: Hotkeys L, W, R und Buchstaben auf den Knöpfen, Mausrad-Zoom, Leckerli bringen mehr
+      Geld, Diebe klauen wirklich, der Spielstand stellt Schmutz, Vorrat und Junge wieder her.
+- [ ] `prefers-reduced-motion` beruhigt auch die 3D-Szene, nicht nur die Oberfläche.
+- [ ] Unbenutzte Konstante `ROOM` in `balance.ts`.
 
-- [x] Endabnahme: jeden Punkt in `visions.md` gegen Spiel, Code und Tests prüfen. Gefunden und
-      behoben: Querformat auf dem Handy verdeckte das Aquarium (F-17); die Meldung ohne WebGL lief nicht
-      über i18n.
-- [x] Komplette lokale Pipeline (`./localPipeline.sh --noRun`) grün.
-- [x] GitHub Actions (CI, Docker) grün; veröffentlichtes Image auf GHCR geprüft.
-- [x] GitHub-Release `vX.Y.Z` taggen; Release-Workflow grün, ZIP und Notizen vorhanden.
-- [x] Alles gepusht, Arbeitsverzeichnis sauber.
+## 3. Abschluss
 
-## Erledigt
-
-- [x] Spielkern, 3D-Szene, Oberfläche, Speichern, Laden, Verkaufen, Taschengeld (F-01 bis F-29)
-- [x] `localPipeline.sh`, CI, Docker-Image mit Workflow für GHCR, Release-Workflow
-- [x] README mit Badges und Screenshots, `AGENTS.md`, Fragenkatalog, Aufgabenliste
-- [x] `/reviewBranch` (leerer Diff, da direkt auf `main`), `/githubAbout` (About und Topics gesetzt)
+- [ ] Selbstprüfung aller Änderungen (Code-Review), Befunde beheben.
+- [ ] README: neue Features, neue Screenshots (Haie, zwei Aquarien, Deko).
+- [ ] Endabnahme gegen `visions.md`, komplette Pipeline grün, CI und Docker grün.
+- [ ] Schönes Release: Minor-Version mit ausführlichen Release-Notizen (Highlights, Bilder, Spielhinweise
+      für Eltern), Tag, Release-Workflow grün, ZIP und Image geprüft.

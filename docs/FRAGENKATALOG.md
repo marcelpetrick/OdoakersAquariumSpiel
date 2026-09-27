@@ -36,12 +36,36 @@ einer Antwort gebaut wird. Einfach die Antwort dahinterschreiben – dann wird d
 8. **Soll es noch mehr Tierarten geben?** Zum Beispiel Seepferdchen, Qualle, Seestern?
    _Annahme:_ Vorerst nur Krebs, Fisch und Schildkröte.
 
+### Haie
+
+1. **Wie oft kommt ein Hai?**
+   _Annahme:_ Der erste Hai kommt frühestens nach 5 Minuten Spielzeit, danach alle 4 bis 6 Minuten,
+   immer nur einer und nur, wenn ein Fisch da ist.
+2. **Wie schnell frisst der Hai?**
+   _Annahme:_ Er kreist erst 45 Sekunden (Zeit genug, blaues Futter zu kaufen und zu füttern), dann
+   frisst er einen Fisch und danach alle 45 Sekunden noch einen. Schildkröten und Krebse lässt er in Ruhe.
+3. **Was passiert mit dem vergifteten Hai?**
+   _Annahme:_ Er wird 2 Sekunden lang dick, schrumpft dann 5 Sekunden lang und treibt danach mit dem
+   Bauch nach oben an der Wasseroberfläche, bis man ihn im Laden für 30 Münzen verkauft.
+4. **Was kostet blaues Haifutter?**
+   _Annahme:_ 20 Münzen für eine Portion. Ohne Hai sinkt es einfach zu Boden, die anderen Tiere mögen es nicht.
+
+### Weitere Aquarien
+
+1. **Was kostet ein weiteres Aquarium, und wie viele darf man haben?**
+   _Annahme:_ Das zweite kostet 150 Münzen, das dritte 300. Mehr als drei Becken passen nicht ins Zimmer.
+2. **Was gehört zu welchem Becken?**
+   _Annahme:_ Tiere, Eier, Futter im Wasser, Schmutz, Deko, Krebse und Haie gehören zum Becken. Münzen,
+   Vorrat, Taschengeld und der Junge gehören allen. Knöpfe wirken auf das Becken, das man gerade ansieht.
+3. **Läuft die Zeit in allen Becken?**
+   _Annahme:_ Ja, alle Becken leben weiter, auch wenn man gerade ein anderes ansieht.
+
 ### Geld und Laden
 
 1. **Wie heißt das Geld?** Münzen, Taler, Perlen?
    _Annahme:_ Goldmünzen.
 2. **Was soll es an Deko geben?**
-   _Annahme:_ Pflanze, Stein, Muschel, Schatztruhe und Burg, höchstens 10 Stück.
+   _Annahme:_ Pflanze, Stein, Muschel, Schatztruhe und Burg, beliebig viele.
 3. **Was kostet was?**
    _Annahme:_ 5 Portionen Futter 8, ein Leckerli 5, rotes Futter 6, ein Ei 25, Deko 10 bis 40 Münzen.
 4. **Wie viel Geld gibt ein Tier fürs Fressen?**
