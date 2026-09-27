@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.1] — 2026-09-27
+
+### Changed
+
+- The coin counter hops and a "+N" floats up when money comes in; hints sit at the left edge on wide screens so they no longer cover the tank; the status bar stays on one line on narrow phones.
+
 ## [0.16.0] — 2026-09-27
 
 ### Added

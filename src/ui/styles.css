@@ -81,6 +81,7 @@ body {
 }
 
 .coins {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -551,4 +552,85 @@ body {
   grid-column: 1 / -1;
   text-align: center;
   font-weight: 700;
+}
+
+/* Coins hop and a "+N" floats up when money comes in */
+
+.coins.bump .icon {
+  animation: hop 0.4s ease;
+}
+
+.coins .plus {
+  position: absolute;
+  left: 34px;
+  top: -4px;
+  color: #d99a00;
+  font-weight: 900;
+  font-size: 1.1rem;
+  pointer-events: none;
+  animation: float-up 0.9s ease-out forwards;
+}
+
+@keyframes hop {
+  40% {
+    transform: translateY(-6px) scale(1.15);
+  }
+}
+
+@keyframes float-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+/* Hints sit at the left edge on wide screens so they do not cover the tank */
+
+@media (width > 900px) {
+  .hints {
+    position: absolute;
+    top: 90px;
+    left: 12px;
+    align-items: flex-start;
+    max-width: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coins.bump .icon,
+  .coins .plus {
+    animation: none;
+  }
+}
+
+/* Narrow phones: a compact status bar that fits on one line */
+
+@media (width <= 480px) {
+  .status {
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .coins {
+    font-size: 1.15rem;
+    min-width: 3.5ch;
+  }
+
+  .meter .icon {
+    font-size: 1rem;
+  }
+
+  .meter .bar {
+    width: 34px;
+    height: 10px;
+  }
+
+  .allowance {
+    width: 28px;
+  }
 }

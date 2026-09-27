@@ -58,6 +58,7 @@ export class View {
   private readonly shop: HTMLDialogElement;
   private readonly menu: HTMLDialogElement;
   private lastWarnings = '';
+  private lastCoins: number | null = null;
   /** Ids of the animals the sell list shows; null forces a rebuild (an empty tank is '' too). */
   private sellIds: string | null = null;
   private confirming: { id: number; until: number } | null = null;
@@ -317,6 +318,8 @@ export class View {
 
   update(model: HudModel, state: GameState): void {
     query('[data-testid="coins"]', this.root).textContent = String(model.coins);
+    if (this.lastCoins !== null && model.coins > this.lastCoins) this.celebrateCoins(model.coins - this.lastCoins);
+    this.lastCoins = model.coins;
     query('[data-testid="shop-coins"]', this.root).textContent = String(model.coins);
     for (const [name, value] of [
       ['clean', model.clean],
@@ -349,6 +352,19 @@ export class View {
         card.disabled = blocker(state, item) !== null;
       }
     }
+  }
+
+  /** The coin counter hops and a "+N" floats up from it. */
+  private celebrateCoins(amount: number): void {
+    const coins = query('.coins', this.root);
+    coins.classList.remove('bump');
+    coins.getBoundingClientRect();
+    coins.classList.add('bump');
+    const plus = el('span', { class: 'plus', 'aria-hidden': 'true' }, `+${amount}`);
+    coins.append(plus);
+    window.setTimeout(() => {
+      plus.remove();
+    }, 900);
   }
 
   /** A short message that fades away on its own. */
