@@ -10,6 +10,7 @@ import type { GameEvent } from './events';
 import { dropFood, stepFood } from './food';
 import { sell, stepAllowance } from './money';
 import { stepMood } from './mood';
+import { stepSharks } from './sharks';
 import { buy, type ShopItem } from './shop';
 import { createGame, type FoodKind, type GameState, type Task } from './state';
 import { stepAnimals } from './swim';
@@ -115,6 +116,7 @@ export class Game {
     stepFood(this.state, dt, emit);
     stepAnimals(this.state, dt, emit);
     stepCrabs(this.state, dt, emit);
+    stepSharks(this.state, dt, emit);
     stepCare(this.state, dt);
     soilSand(this.state, stepEvents);
     stepMood(this.state, dt, emit);

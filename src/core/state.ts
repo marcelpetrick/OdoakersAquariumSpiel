@@ -1,14 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { LAID_EGG_HATCH, SAND_Y, START_COINS, START_HATCH_TIMES, START_STOCK, STATIONS, THIEF_ARRIVAL } from './balance';
+import { LAID_EGG_HATCH, SAND_Y, SHARK, START_COINS, START_HATCH_TIMES, START_STOCK, STATIONS, THIEF_ARRIVAL } from './balance';
 import type { Seeded } from './rng';
 
 export type Species = 'crab' | 'fish' | 'turtle';
 /** A crab is either a nice helper (light red) or a food thief (red). Fish and turtles are always nice. */
 export type Temper = 'nice' | 'thief';
-/** Pellets are the everyday food, treats the long sticks, red food drives thieves away. */
-export type FoodKind = 'pellet' | 'red' | 'treat';
+/** Pellets are the everyday food, treats the long sticks, red food drives thieves away, blue food poisons sharks. */
+export type FoodKind = 'blue' | 'pellet' | 'red' | 'treat';
 /** How an animal feels: happy, sad, or so sad the game warns about it. */
 export type Mood = 'happy' | 'sad' | 'verySad';
 
@@ -52,6 +52,19 @@ export interface Food {
   onSandFor: number;
 }
 
+/** A wild shark (F-30). It is nobody's pet: it hunts fish until blue food poisons it (F-31). */
+export interface Shark {
+  id: number;
+  pos: Vec3;
+  target: Vec3;
+  /** Seconds until it goes for a fish. */
+  biteIn: number;
+  /** Seconds since it ate blue food, or null while it is healthy. */
+  poisoned: number | null;
+  /** No fish left to hunt: it swims out of the tank. */
+  leaving: boolean;
+}
+
 export interface Egg {
   id: number;
   species: Species;
@@ -61,9 +74,9 @@ export interface Egg {
 }
 
 /** Something the player asks the boy to do. */
-export type Task = 'clean' | 'feed' | 'red' | 'shop' | 'treat' | 'water';
+export type Task = 'blue' | 'clean' | 'feed' | 'red' | 'shop' | 'treat' | 'water';
 /** What the boy holds while he works; the renderer draws it in his hands. */
-export type Carry = 'bag' | 'bucket' | 'food' | 'none' | 'red' | 'sponge' | 'treat';
+export type Carry = 'bag' | 'blue' | 'bucket' | 'food' | 'none' | 'red' | 'sponge' | 'treat';
 
 export interface Boy {
   x: number;
@@ -98,6 +111,7 @@ export interface Stock {
   pellet: number;
   treat: number;
   red: number;
+  blue: number;
 }
 
 /** The whole game. Plain data, so it can be saved and restored. */
@@ -115,6 +129,9 @@ export interface GameState extends Seeded {
   fed: number;
   /** Seconds until the next wild thief crab sneaks in. */
   thiefIn: number;
+  sharks: Shark[];
+  /** Seconds until the next shark may come. */
+  sharkIn: number;
   decor: Decoration[];
   /** Seconds collected towards the next coin of pocket money. */
   allowance: number;
@@ -154,6 +171,8 @@ export function createGame(seed: number = Date.now()): GameState {
     care: { glass: 0, sand: 0, water: 0 },
     fed: 0,
     thiefIn: THIEF_ARRIVAL.max,
+    sharks: [],
+    sharkIn: SHARK.first,
     decor: [],
     allowance: 0,
     nextId: 1,

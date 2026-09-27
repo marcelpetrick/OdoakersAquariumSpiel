@@ -9,7 +9,7 @@ import { t, type TextKey } from './i18n';
 /** What the status bar shows, derived from the game state. Meters run from 0 (bad) to 1 (good). */
 export interface HudModel {
   coins: number;
-  stock: { pellet: number; treat: number; red: number };
+  stock: { pellet: number; treat: number; red: number; blue: number };
   clean: number;
   water: number;
   /** Share of the player's animals that are happy; 1 when there are none yet. */
@@ -26,6 +26,7 @@ export function hudModel(state: GameState): HudModel {
   if (pets.some((a) => a.hunger >= SAD_AT)) warnings.push('warn.hungry');
   if (Math.max(state.care.glass, state.care.sand) >= SAD_AT) warnings.push('warn.dirty');
   if (state.care.water >= SAD_AT) warnings.push('warn.murky');
+  if (state.sharks.some((s) => s.poisoned === null)) warnings.push('warn.shark');
   return {
     coins: state.coins,
     stock: { ...state.stock },
@@ -69,6 +70,16 @@ export function hintFor(event: GameEvent): Hint | null {
       return { text: t('hint.bought', { item: t(`shop.${event.item}`) }), tone: 'good' };
     case 'sold':
       return { text: t('hint.sold', { coins: event.coins }), tone: 'good' };
+    case 'sharkArrived':
+      return { text: t(event.hasBlue ? 'hint.shark' : 'hint.sharkShop'), tone: 'bad' };
+    case 'sharkAte':
+      return { text: t('hint.sharkAte'), tone: 'bad' };
+    case 'sharkPoisoned':
+      return { text: t('hint.sharkPoisoned'), tone: 'good' };
+    case 'sharkDied':
+      return { text: t('hint.sharkDied'), tone: 'good' };
+    case 'sharkLeft':
+      return { text: t('hint.sharkLeft'), tone: 'info' };
     case 'died':
       return { text: t(`died.${event.species}`), tone: 'bad' };
     default:

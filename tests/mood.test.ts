@@ -44,6 +44,8 @@ describe('mood', () => {
 
   it('long neglect warns first, then the animal dies, floats up and is gone', () => {
     const game = hatched();
+    // No shark may eat the neglected fish before it dies of sadness.
+    game.state.sharkIn = Infinity;
     const events: GameEvent[] = [];
     const ids = game.state.animals.map((a) => a.id);
     let warnedAt = -1;

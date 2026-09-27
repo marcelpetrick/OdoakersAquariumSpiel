@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /** Every sound the game makes; all are synthesised, there are no audio files. */
-export type Sound = 'bought' | 'click' | 'coin' | 'died' | 'hatch' | 'plop' | 'scrub' | 'splash' | 'thief' | 'warn';
+export type Sound = 'bought' | 'click' | 'coin' | 'died' | 'gulp' | 'hatch' | 'plop' | 'scrub' | 'shark' | 'splash' | 'thief' | 'warn';
 
 const MUTE_KEY = 'odoakers-aquarium/muted';
 /** Quiet on purpose: children often play with the volume turned up. */
@@ -71,6 +71,13 @@ export class Audio {
         break;
       case 'thief':
         this.tone(master, 'square', [392, 330, 392, 330], 0.09, false, 0.4);
+        break;
+      case 'shark':
+        // The famous two notes, soft and slow.
+        this.tone(master, 'triangle', [220, 233, 220, 233], 0.22, false, 0.5);
+        break;
+      case 'gulp':
+        this.tone(master, 'sine', [300, 90], 0.2, true);
         break;
       case 'warn':
         this.tone(master, 'triangle', [262, 220], 0.2);

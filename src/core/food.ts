@@ -28,9 +28,9 @@ export function isOnSand(food: Food): boolean {
   return food.pos.y <= SAND_Y;
 }
 
-/** Can an animal eat this piece? Red food is not eaten, and crabs only reach food on the sand. */
+/** Can an animal eat this piece? Red and blue food are not eaten, and crabs only reach food on the sand. */
 export function canEat(food: Food, swims: boolean): boolean {
-  return food.kind !== 'red' && (swims || isOnSand(food));
+  return food.kind !== 'red' && food.kind !== 'blue' && (swims || isOnSand(food));
 }
 
 /** Sink food to the sand; food that lay there too long rots away. */
@@ -50,7 +50,7 @@ export function stepFood(state: GameState, dt: number, emit: Emit): void {
 /** `animal` eats `food`: nice animals get fuller and pay coins, thieves just steal it. */
 export function eat(state: GameState, animal: Animal, food: Food, emit: Emit): void {
   state.food = state.food.filter((f) => f !== food);
-  if (food.kind === 'red') return;
+  if (food.kind === 'red' || food.kind === 'blue') return;
   animal.hunger = Math.max(0, animal.hunger - FILL[food.kind]);
   animal.eaten += BREED_WEIGHT[food.kind];
   if (animal.temper === 'thief') {

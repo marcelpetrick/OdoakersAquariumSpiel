@@ -2,16 +2,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /** Everything a button or a key can ask for. */
-export type Command = 'clean' | 'close' | 'feed' | 'menu' | 'mute' | 'red' | 'shop' | 'treat' | 'water' | 'zoomIn' | 'zoomOut';
+export type Command = 'blue' | 'clean' | 'close' | 'feed' | 'menu' | 'mute' | 'red' | 'shop' | 'treat' | 'water' | 'zoomIn' | 'zoomOut';
 
 /**
  * The game is played by touch; these keys are a shortcut on a computer. Letters follow the German
- * words (F Füttern, L Leckerli, R Rot, P Putzen, W Wasser, E Einkaufen, M Mute).
+ * words (F Füttern, L Leckerli, R Rot, H Hai, P Putzen, W Wasser, E Einkaufen, M Mute).
  */
 export const HOTKEYS: Readonly<Record<string, Command>> = {
   f: 'feed',
   l: 'treat',
   r: 'red',
+  h: 'blue',
   p: 'clean',
   w: 'water',
   e: 'shop',

@@ -17,6 +17,7 @@ import { BoyView } from './boy';
 import { DecorView, FoodView } from './items';
 import { Kit, toWorld } from './kit';
 import { Room } from './room';
+import { SharkView } from './sharks';
 
 /** Keeps one view per game object: creates new ones, updates the rest, removes the gone. */
 class ViewSet<T extends { id: number }, V extends { dispose(): void }> {
@@ -60,6 +61,7 @@ export class World {
   private readonly eggs: ViewSet<GameState['eggs'][number], EggView>;
   private readonly food: ViewSet<GameState['food'][number], FoodView>;
   private readonly decor: ViewSet<GameState['decor'][number], DecorView>;
+  private readonly sharks: ViewSet<GameState['sharks'][number], SharkView>;
   private readonly sparkles: Sparkles;
   private time = 0;
 
@@ -86,6 +88,7 @@ export class World {
     this.eggs = new ViewSet((e) => new EggView(this.kit, e));
     this.food = new ViewSet((f) => new FoodView(this.kit, f));
     this.decor = new ViewSet((d) => new DecorView(this.kit, d));
+    this.sharks = new ViewSet((s) => new SharkView(this.kit, s));
   }
 
   /**
@@ -146,6 +149,9 @@ export class World {
     this.decor.sync(state.decor, (view) => {
       view.update(time);
     });
+    this.sharks.sync(state.sharks, (view, shark) => {
+      view.update(shark, dt, time);
+    });
     this.scene.render();
   }
 
@@ -155,10 +161,17 @@ export class World {
     this.eggs.clear();
     this.food.clear();
     this.decor.clear();
+    this.sharks.clear();
   }
 
   /** Counts of drawn objects, for the end-to-end tests. */
-  counts(): { animals: number; eggs: number; food: number; decor: number } {
-    return { animals: this.animals.views.size, eggs: this.eggs.views.size, food: this.food.views.size, decor: this.decor.views.size };
+  counts(): { animals: number; eggs: number; food: number; decor: number; sharks: number } {
+    return {
+      animals: this.animals.views.size,
+      eggs: this.eggs.views.size,
+      food: this.food.views.size,
+      decor: this.decor.views.size,
+      sharks: this.sharks.views.size,
+    };
   }
 }

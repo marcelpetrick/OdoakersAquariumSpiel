@@ -16,7 +16,7 @@ function hatched(): Game {
   return game;
 }
 
-const ate = (food: 'pellet' | 'treat' | 'red'): GameEvent => ({ type: 'ate', id: 1, food, coins: 0 });
+const ate = (food: 'pellet' | 'treat'): GameEvent => ({ type: 'ate', id: 1, food, coins: 0 });
 
 describe('breeding', () => {
   it('feeding a lot makes a happy animal lay an egg that hatches into its kind', () => {
@@ -37,9 +37,9 @@ describe('breeding', () => {
     expect(game.state.animals.length).toBe(before + 1);
   });
 
-  it('treats count more than pellets, red food not at all', () => {
+  it('treats count more than pellets', () => {
     const state = createGame(1);
-    stepBreeding(state, [ate('pellet'), ate('treat'), ate('red')], () => undefined);
+    stepBreeding(state, [ate('pellet'), ate('treat')], () => undefined);
     expect(state.fed).toBe(4);
   });
 

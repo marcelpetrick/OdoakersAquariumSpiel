@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { describe, expect, it } from 'vitest';
+import { SHARK } from '../src/core/balance';
 import { spawnThief } from '../src/core/crabs';
 import { Game } from '../src/core/game';
 import { clearSave, decode, encode, loadGame, SAVE_KEY, saveGame, type SaveStorage } from '../src/core/save';
@@ -83,7 +84,7 @@ describe('saving', () => {
       broken({ a: [[1, 'x', 0, 0, 0, 1, 0, 0, 0, 0]] }),
       broken({ e: [[1, 5, 0, 0, 1]] }),
       broken({ o: [[1, 'spaceship', 0, 0]] }),
-      broken({ o: new Array(50).fill([1, 'rock', 0, 0]) }),
+      broken({ o: new Array(10_001).fill([1, 'rock', 0, 0]) }),
     ])
       expect(decode(text)).toBeNull();
   });
@@ -105,6 +106,26 @@ describe('saving', () => {
     expect(loadGame(storage)?.decor).toHaveLength(1);
     clearSave(storage);
     expect(loadGame(storage)).toBeNull();
+  });
+
+  it('opens saves from before sharks: no blue food, no shark, the first one still to come', () => {
+    const old = JSON.parse(encode(played().state)) as Record<string, unknown>;
+    delete old.kb;
+    delete old.si;
+    delete old.sh;
+    const state = decode(JSON.stringify(old))!;
+    expect(state.stock.blue).toBe(0);
+    expect(state.sharks).toEqual([]);
+    expect(state.sharkIn).toBe(SHARK.first);
+  });
+
+  it('keeps hundreds of decorations, since the shop has no limit', () => {
+    const game = new Game(createGame(5));
+    game.state.coins = 100_000;
+    for (let i = 0; i < 300; i++) game.buy(i % 2 ? 'shell' : 'plant');
+    const restored = decode(encode(game.state))!;
+    expect(restored.decor).toHaveLength(300);
+    expect(restored.decor[299]!.kind).toBe('shell');
   });
 
   it('survives a blocked or full storage', () => {

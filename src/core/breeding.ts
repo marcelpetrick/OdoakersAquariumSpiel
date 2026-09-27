@@ -11,7 +11,7 @@ import { layEgg, petCount, type GameState } from './state';
  * a happy pet lays an egg of its own kind. A full tank stops the counting.
  */
 export function stepBreeding(state: GameState, events: readonly GameEvent[], emit: Emit): void {
-  for (const e of events) if (e.type === 'ate' && e.food !== 'red') state.fed += BREED_WEIGHT[e.food];
+  for (const e of events) if (e.type === 'ate') state.fed += BREED_WEIGHT[e.food];
   if (petCount(state) >= MAX_PETS) {
     state.fed = Math.min(state.fed, BREED_POINTS);
     return;

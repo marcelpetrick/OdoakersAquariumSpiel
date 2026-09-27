@@ -11,9 +11,9 @@ import type { FoodKind, Mood, Species, Task, Temper } from './state';
 export type GameEvent =
   | { type: 'hatched'; id: number; species: Species }
   /** A nice animal ate and paid `coins`. */
-  | { type: 'ate'; id: number; food: FoodKind; coins: number }
+  | { type: 'ate'; id: number; food: 'pellet' | 'treat'; coins: number }
   /** A thief crab ate food that was meant for the others. */
-  | { type: 'stolen'; id: number; food: FoodKind }
+  | { type: 'stolen'; id: number; food: 'pellet' | 'treat' }
   | { type: 'foodRotted'; id: number }
   /** The boy starts a task (he may still have to walk there). */
   | { type: 'taskStarted'; task: Task }
@@ -38,10 +38,20 @@ export type GameEvent =
   | { type: 'bought'; item: ShopItem }
   /** Not enough coins for this item. */
   | { type: 'noMoney'; item: ShopItem }
-  /** No room left for another egg or decoration. */
+  /** No room left for another egg. */
   | { type: 'full'; item: ShopItem }
   /** An animal was sold to the shop for `coins`. */
-  | { type: 'sold'; id: number; species: Species; coins: number }
+  | { type: 'sold'; id: number; species: Species | 'shark'; coins: number }
+  /** A shark swam in and hunts the fish. */
+  | { type: 'sharkArrived'; id: number; hasBlue: boolean }
+  /** A shark ate the fish `fish`. */
+  | { type: 'sharkAte'; id: number; fish: number }
+  /** A shark ate blue food and starts to swell. */
+  | { type: 'sharkPoisoned'; id: number }
+  /** A poisoned shark floats belly up and can be sold. */
+  | { type: 'sharkDied'; id: number }
+  /** A shark without fish to hunt has left the tank. */
+  | { type: 'sharkLeft'; id: number }
   /** Pocket money arrived. */
   | { type: 'allowance'; coins: number };
 

@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { SHOP } from '../core/balance';
-import { sellable, valueOf } from '../core/money';
+import { SHARK, SHOP } from '../core/balance';
+import { sellable, sellableSharks, valueOf } from '../core/money';
 import { blocker, type ShopItem } from '../core/shop';
 import type { Animal, GameState } from '../core/state';
 import { keyFor, type Command } from '../logic/hotkeys';
@@ -11,17 +11,18 @@ import { t, type TextKey } from '../logic/i18n';
 import { el, query } from './dom';
 
 /** The big buttons at the bottom: picture, word and hotkey. */
-const ACTIONS: { command: Command; icon: string; label: TextKey; stock?: 'pellet' | 'treat' | 'red' }[] = [
+const ACTIONS: { command: Command; icon: string; label: TextKey; stock?: keyof HudModel['stock'] }[] = [
   { command: 'feed', icon: '🟤', label: 'btn.feed', stock: 'pellet' },
   { command: 'treat', icon: '🥖', label: 'btn.treat', stock: 'treat' },
   { command: 'red', icon: '🔴', label: 'btn.red', stock: 'red' },
+  { command: 'blue', icon: '🔵', label: 'btn.blue', stock: 'blue' },
   { command: 'clean', icon: '🧽', label: 'btn.clean' },
   { command: 'water', icon: '🪣', label: 'btn.water' },
   { command: 'shop', icon: '🛒', label: 'btn.shop' },
 ];
 
 const SHOP_SECTIONS: { title: TextKey; items: ShopItem[] }[] = [
-  { title: 'shop.food', items: ['pellet', 'treat', 'red'] },
+  { title: 'shop.food', items: ['pellet', 'treat', 'red', 'blue'] },
   { title: 'shop.eggs', items: ['crabEgg', 'fishEgg', 'turtleEgg'] },
   { title: 'shop.decor', items: ['plant', 'rock', 'shell', 'chest', 'castle'] },
 ];
@@ -31,7 +32,17 @@ function itemIcon(item: ShopItem): HTMLElement {
   const eggs: Partial<Record<ShopItem, string>> = { crabEgg: 'crab', fishEgg: 'fish', turtleEgg: 'turtle' };
   const egg = eggs[item];
   if (egg) return el('span', { class: `egg egg-${egg}`, 'aria-hidden': 'true' });
-  const emoji: Partial<Record<ShopItem, string>> = { pellet: '🟤', treat: '🥖', red: '🔴', plant: '🌿', rock: '🪨', shell: '🐚', chest: '🧰', castle: '🏰' };
+  const emoji: Partial<Record<ShopItem, string>> = {
+    pellet: '🟤',
+    treat: '🥖',
+    red: '🔴',
+    blue: '🔵',
+    plant: '🌿',
+    rock: '🪨',
+    shell: '🐚',
+    chest: '🧰',
+    castle: '🏰',
+  };
   return el('span', { class: 'icon', 'aria-hidden': 'true' }, emoji[item] ?? '');
 }
 
@@ -225,43 +236,54 @@ export class View {
   /** One card per own animal with its price; rebuilt only when the set of animals changes. */
   private updateSellList(state: GameState): void {
     const animals = sellable(state);
+    const sharks = sellableSharks(state);
     const list = query('.sell-list', this.shop);
-    const ids = animals.map((a) => a.id).join(',');
+    const ids = [...sharks, ...animals].map((a) => a.id).join(',');
     if (ids !== this.sellIds) {
       this.sellIds = ids;
+      const card = (id: number, species: Animal['species'] | 'shark', icon: HTMLElement): HTMLElement => {
+        const button = el(
+          'button',
+          { type: 'button', class: 'shop-item sell-item', 'data-animal': id, 'data-species': species },
+          icon,
+          el('span', { class: 'name' }),
+          el('span', { class: 'info' }),
+          el('span', { class: 'price' }),
+        );
+        button.addEventListener('click', () => {
+          this.tapSell(id);
+        });
+        return button;
+      };
       list.replaceChildren(
-        ...(animals.length === 0
+        ...(ids === ''
           ? [el('p', { class: 'sell-empty' }, t('sell.empty'))]
-          : animals.map((animal) => {
-              const card = el(
-                'button',
-                { type: 'button', class: 'shop-item sell-item', 'data-animal': animal.id, 'data-species': animal.species },
-                animalIcon(animal.species),
-                el('span', { class: 'name' }),
-                el('span', { class: 'info' }),
-                el('span', { class: 'price' }),
-              );
-              card.addEventListener('click', () => {
-                this.tapSell(animal.id);
-              });
-              return card;
-            })),
+          : [
+              // A shark floating belly up is shown upside down, like in the tank.
+              ...sharks.map((shark) => card(shark.id, 'shark', el('span', { class: 'icon belly-up', 'aria-hidden': 'true' }, '🦈'))),
+              ...animals.map((animal) => card(animal.id, animal.species, animalIcon(animal.species))),
+            ]),
       );
     }
     const now = Date.now();
     if (this.confirming && this.confirming.until < now) this.confirming = null;
-    for (const animal of animals) {
-      const card = query(`[data-animal="${animal.id}"]`, list);
-      const confirm = this.confirming?.id === animal.id;
+    const show = (id: number, name: string, info: string, price: number): HTMLElement => {
+      const card = query(`[data-animal="${id}"]`, list);
+      const confirm = this.confirming?.id === id;
       card.classList.toggle('confirm', confirm);
+      query('.name', card).textContent = name;
+      query('.info', card).textContent = info;
+      query('.price', card).textContent = confirm ? t('sell.confirm') : `🪙 ${price}`;
+      card.setAttribute('aria-label', `${name}: ${price} ${t('hud.coins')}`);
+      return card;
+    };
+    for (const shark of sharks) show(shark.id, t('animal.shark'), '🙃', SHARK.value);
+    for (const animal of animals) {
+      const info = `${animal.mood === 'happy' ? '' : '😢 '}⏱ ${t('sell.age', { minutes: Math.floor(animal.age / 60) })} · 🍽 ${animal.eaten}`;
+      const card = show(animal.id, animalName(animal), info, valueOf(animal));
       card.classList.toggle('sad', animal.mood !== 'happy');
-      // Own crabs change their mind now and then, so colour and name follow every frame.
+      // Own crabs change their mind now and then, so their colour follows every frame.
       card.dataset.temper = animal.temper;
-      query('.name', card).textContent = animalName(animal);
-      query('.info', card).textContent =
-        `${animal.mood === 'happy' ? '' : '😢 '}⏱ ${t('sell.age', { minutes: Math.floor(animal.age / 60) })} · 🍽 ${animal.eaten}`;
-      query('.price', card).textContent = confirm ? t('sell.confirm') : `🪙 ${valueOf(animal)}`;
-      card.setAttribute('aria-label', `${animalName(animal)}: ${valueOf(animal)} ${t('hud.coins')}`);
     }
   }
 
@@ -360,7 +382,7 @@ export class View {
       meterEl.classList.toggle('low', value < 0.35);
       query('.fill', meterEl).style.width = `${percent}%`;
     }
-    for (const food of ['pellet', 'treat', 'red'] as const) {
+    for (const food of ['pellet', 'treat', 'red', 'blue'] as const) {
       const badge = query(`[data-stock="${food}"]`, this.root);
       badge.textContent = String(model.stock[food]);
       badge.classList.toggle('empty', model.stock[food] === 0);

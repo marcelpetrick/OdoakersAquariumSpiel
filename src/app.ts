@@ -32,7 +32,7 @@ declare global {
   }
 }
 
-const TASKS: Partial<Record<Command, Task>> = { feed: 'feed', treat: 'treat', red: 'red', clean: 'clean', water: 'water' };
+const TASKS: Partial<Record<Command, Task>> = { feed: 'feed', treat: 'treat', red: 'red', blue: 'blue', clean: 'clean', water: 'water' };
 
 function soundFor(event: GameEvent): Sound | null {
   switch (event.type) {
@@ -45,6 +45,14 @@ function soundFor(event: GameEvent): Sound | null {
       return 'hatch';
     case 'thiefArrived':
       return 'thief';
+    case 'sharkArrived':
+      return 'shark';
+    case 'sharkAte':
+      return 'gulp';
+    case 'sharkPoisoned':
+      return 'plop';
+    case 'sharkDied':
+      return 'bought';
     case 'thievesFled':
     case 'bought':
     case 'sold':

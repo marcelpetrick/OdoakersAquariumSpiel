@@ -8,11 +8,11 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 
 - [x] **Braune Krebse beim Verkaufen:** Der Verkaufen-Reiter malt den eigenen Krebs hellrot (lieb) oder
       rot (Dieb) wie im Aquarium, mit passendem Namen; traurige Tiere bekommen 😢 statt Grau (v0.16.7).
-- [ ] **Deko ohne Grenze (F-20):** Die Grenze von 10 Deko-Stücken fällt weg.
-- [ ] **Hübschere Deko (F-20):** Burg, Pflanze, Muschel, Truhe und Stein sehen niedlicher aus und
+- [x] **Deko ohne Grenze (F-20):** Die Grenze von 10 Deko-Stücken fällt weg.
+- [x] **Hübschere Deko (F-20):** Burg, Pflanze, Muschel, Truhe und Stein sehen niedlicher aus und
       bleiben auch bei sehr vielen Stücken flüssig.
-- [ ] **Haie (F-30):** Ab und zu kommt ein Hai und frisst nach einer Weile einen Fisch.
-- [ ] **Blaues Haifutter (F-31):** Kostet 20 Münzen, eigener Knopf; der Hai frisst es, wird kurz dick,
+- [x] **Haie (F-30):** Ab und zu kommt ein Hai und frisst nach einer Weile einen Fisch.
+- [x] **Blaues Haifutter (F-31):** Kostet 20 Münzen, eigener Knopf; der Hai frisst es, wird kurz dick,
       dann kleiner und kleiner, treibt mit dem Bauch nach oben und bringt beim Verkaufen 30 Münzen.
 - [ ] **Zweites Aquarium (F-32):** Im Laden kann man ein weiteres Aquarium kaufen; es steht neben dem
       ersten und startet mit drei neuen Eiern. Münzen, Vorrat und der Junge gehören zu allen Becken.

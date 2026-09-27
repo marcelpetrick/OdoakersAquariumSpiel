@@ -21,7 +21,7 @@ export const LAID_EGG_HATCH = 15;
 export const MAX_PETS = 12;
 
 export const START_COINS = 20;
-export const START_STOCK = { pellet: 10, treat: 2, red: 1 } as const;
+export const START_STOCK = { pellet: 10, treat: 2, red: 1, blue: 0 } as const;
 
 /** How fast each animal moves (units per second) and whether it swims or walks on the sand. */
 export const SPECIES = {
@@ -42,7 +42,7 @@ export const EAT_DISTANCE = 0.7;
 /** One tap on "feed" drops this many pellets and uses one portion from the stock. */
 export const PELLETS_PER_PORTION = 4;
 /** Sinking speed per food kind, units per second. */
-export const SINK_SPEED = { pellet: 0.8, treat: 0.6, red: 1 } as const;
+export const SINK_SPEED = { pellet: 0.8, treat: 0.6, red: 1, blue: 1 } as const;
 /** Food lying on the sand for this long rots away. */
 export const FOOD_ROT_SECONDS = 25;
 /** Coins a nice animal gives for eating a piece. */
@@ -98,6 +98,7 @@ export const SHOP = {
   pellet: { price: 8, amount: 5 },
   treat: { price: 5, amount: 1 },
   red: { price: 6, amount: 1 },
+  blue: { price: 20, amount: 1 },
   crabEgg: { price: 25 },
   fishEgg: { price: 25 },
   turtleEgg: { price: 25 },
@@ -107,14 +108,42 @@ export const SHOP = {
   chest: { price: 30 },
   castle: { price: 40 },
 } as const;
-/** At most this many decorations fit on the sand. */
-export const MAX_DECOR = 10;
+/**
+ * Decorations have no limit in the shop (F-20). A save with more than this many is treated as
+ * broken, which only guards against garbage in the browser's storage.
+ */
+export const MAX_SAVED_DECOR = 10000;
 
 /**
  * What the shop pays for an animal: a base price per kind, plus a coin per minute of age and half a
  * coin per food point eaten (a pellet counts 1, a treat 3), up to a maximum.
  */
 export const SELL = { base: { crab: 5, fish: 6, turtle: 8 }, perMinute: 1, perFood: 0.5, max: 60 } as const;
+
+/**
+ * Sharks (F-30, F-31). The first one comes after `first` seconds of play, later ones every
+ * `arrival` seconds, one at a time and only while there is a fish to hunt; otherwise the game looks
+ * again after `retry` seconds. A shark circles for `biteEvery` seconds before it eats a fish, so
+ * there is time to fetch blue food. Blue food makes it swell for `swell` seconds, shrink for
+ * `shrink` seconds and then float belly up until the shop buys it for `value` coins.
+ */
+export const SHARK = {
+  first: 300,
+  arrival: { min: 240, max: 360 },
+  retry: 30,
+  speed: 1.6,
+  chaseSpeed: 2.8,
+  biteEvery: 45,
+  biteDistance: 1,
+  swell: 2,
+  shrink: 5,
+  swellScale: 1.5,
+  smallScale: 0.5,
+  floatSpeed: 0.8,
+  /** Belly up it floats this far below the water surface, where it is still well in sight. */
+  floatDepth: 1.4,
+  value: 30,
+} as const;
 
 /** Pocket money: one coin every ten seconds, so the player can always buy food again. */
 export const ALLOWANCE = { seconds: 10, coins: 1 } as const;

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { ALLOWANCE, MAX_DECOR, MAX_PETS, SAND_Y, TANK, TEMPER_SWITCH, THIEF_ARRIVAL } from './balance';
+import { ALLOWANCE, MAX_PETS, MAX_SAVED_DECOR, SAND_Y, SHARK, TANK, TEMPER_SWITCH, THIEF_ARRIVAL } from './balance';
 import { clamp } from './geometry';
 import { createGame, newBoy, type Animal, type DecorKind, type GameState, type Species } from './state';
 
@@ -33,6 +33,8 @@ type AnimalRow = [
 ];
 type EggRow = [id: number, species: string, x: number, z: number, hatchIn: number];
 type DecorRow = [id: number, kind: string, x: number, z: number];
+/** `poisoned` is -1 for a healthy shark. */
+type SharkRow = [id: number, x: number, y: number, z: number, biteIn: number, poisoned: number];
 
 interface SaveData {
   v: number;
@@ -50,6 +52,10 @@ interface SaveData {
   o: DecorRow[];
   /** Pocket money progress; missing in saves from before selling existed. */
   al?: number;
+  /** Blue shark food in stock, seconds until the next shark, and the sharks; missing in older saves. */
+  kb?: number;
+  si?: number;
+  sh?: SharkRow[];
 }
 
 const SPECIES_CODE: Record<Species, string> = { crab: 'c', fish: 'f', turtle: 't' };
@@ -91,11 +97,19 @@ export function encode(state: GameState): string {
     e: state.eggs.map((e) => [e.id, SPECIES_CODE[e.species], r1(e.pos.x), r1(e.pos.z), r1(e.hatchIn)]),
     o: state.decor.map((d) => [d.id, d.kind, r1(d.x), r1(d.z)]),
     al: r1(state.allowance),
+    kb: state.stock.blue,
+    si: Math.round(state.sharkIn),
+    sh: state.sharks
+      .filter((s) => !s.leaving)
+      .map((s) => [s.id, r1(s.pos.x), r1(s.pos.y), r1(s.pos.z), Math.round(s.biteIn), s.poisoned === null ? -1 : r1(s.poisoned)]),
   };
   return JSON.stringify(data);
 }
 
 class Invalid extends Error {}
+
+/** Only one shark comes at a time; a few more in a save mean it is not ours. */
+const MAX_SHARKS = 3;
 
 function num(value: unknown, min = -Infinity, max = Infinity): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) throw new Invalid('not a number');
@@ -153,7 +167,7 @@ export function decode(text: string | null): GameState | null {
     const [glass, sand, water] = triple(raw.d, 0, 1);
     state.time = num(raw.t, 0);
     state.coins = Math.floor(num(raw.c, 0, 1e6));
-    state.stock = { pellet, treat, red };
+    state.stock = { pellet, treat, red, blue: raw.kb === undefined ? 0 : Math.floor(num(raw.kb, 0, 999)) };
     state.care = { glass, sand, water };
     state.fed = num(raw.f, 0);
     state.thiefIn = num(raw.ti, 0, THIEF_ARRIVAL.max);
@@ -170,13 +184,21 @@ export function decode(text: string | null): GameState | null {
         hatchIn: num(hatchIn, 0),
       };
     });
-    state.decor = list(raw.o, MAX_DECOR).map((row) => {
+    state.decor = list(raw.o, MAX_SAVED_DECOR).map((row) => {
       const [id, kind, x, z] = list(row, 4);
       const known = DECOR_KINDS.find((k) => k === kind);
       if (!known) throw new Invalid('unknown decoration');
       return { id: num(id, 0), kind: known, x: num(x, TANK.minX, TANK.maxX), z: num(z, TANK.minZ, TANK.maxZ) };
     });
-    const highest = Math.max(0, ...state.animals.map((a) => a.id), ...state.eggs.map((e) => e.id), ...state.decor.map((d) => d.id));
+    state.sharkIn = raw.si === undefined ? SHARK.first : num(raw.si, 0, SHARK.arrival.max);
+    state.sharks = list(raw.sh ?? [], MAX_SHARKS).map((row) => {
+      const [id, x, y, z, biteIn, poisoned] = list(row, 6);
+      const pos = { x: num(x, TANK.minX, TANK.maxX), y: num(y, SAND_Y, TANK.maxY), z: num(z, TANK.minZ, TANK.maxZ) };
+      const since = num(poisoned, -1);
+      return { id: num(id, 0), pos, target: { ...pos }, biteIn: num(biteIn, 0, SHARK.biteEvery), poisoned: since < 0 ? null : since, leaving: false };
+    });
+    const ids = [...state.animals, ...state.eggs, ...state.decor, ...state.sharks].map((item) => item.id);
+    const highest = Math.max(0, ...ids);
     state.nextId = Math.max(num(raw.n, 1), highest + 1);
     return state;
   } catch {

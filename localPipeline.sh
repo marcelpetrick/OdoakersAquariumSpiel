@@ -167,9 +167,9 @@ fi
 printf '\n\033[32mPipeline PASSED\033[0m\n'
 
 if [[ ${NO_RUN} -eq 0 ]]; then
-    printf '\nStarting the game at http://localhost:4173 (Ctrl+C to stop)\n'
+    printf '\nStarting the game at http://localhost:4187 (Ctrl+C to stop)\n'
     if [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]] && command -v xdg-open >/dev/null; then
-        (sleep 2 && xdg-open http://localhost:4173 >/dev/null 2>&1) &
+        (sleep 2 && xdg-open http://localhost:4187 >/dev/null 2>&1) &
     fi
     npm run preview
 fi

@@ -4,8 +4,8 @@
 /**
  * Take the README screenshots from a running build of the game.
  *
- *   npm run build && npm run preview &          # or: docker run -p 4173:8080 …
- *   node scripts/capture-screenshots.mjs [base-url]   (default http://localhost:4173)
+ *   npm run build && npm run preview &          # or: docker run -p 4187:8080 …
+ *   node scripts/capture-screenshots.mjs [base-url]   (default http://localhost:4187)
  *
  * Writes docs/screenshots/aquarium.png (desktop, animals eating), shop.png (the shop), sell.png
  * (selling animals) and phone.png (a phone held upright). Drives the game through the `window.__aquarium` test hook,
@@ -14,7 +14,7 @@
 import { chromium } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 
-const base = process.argv[2] ?? 'http://localhost:4173';
+const base = process.argv[2] ?? 'http://localhost:4187';
 const out = 'docs/screenshots';
 mkdirSync(out, { recursive: true });
 

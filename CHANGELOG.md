@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.17.0] — 2026-09-27
+
+### Added
+
+- Sharks (F-30): now and then a shark swims in, circles for a while and then eats a fish; turtles and crabs are safe. A warning and a hint say what to do.
+- Blue shark food (F-31) for 20 coins with its own button (H): the shark swells, shrinks, floats belly up and sells for 30 coins.
+- Decorations have no limit any more (F-20) and look much cuter: a castle with towers, flags and bubbles, flowering swaying plants, a scallop shell with a pearl, an open treasure chest with coins and a rock with moss and a starfish. Each kind is drawn as instances of one template, so hundreds stay smooth.
+
+### Changed
+
+- The preview and E2E server use port 4187 instead of Vite's default 4173, and Playwright never reuses a running server: another project's preview on 4173 made the suite test the wrong game and fail when it stopped.
+
 ## [0.16.8] — 2026-09-27
 
 ### Changed

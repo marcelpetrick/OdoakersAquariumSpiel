@@ -148,6 +148,22 @@ test.describe('shop', () => {
     expect((await state(page)).boy.carry).toBe('bag');
   });
 
+  test('decorations have no limit: more than ten stay in the tank and after a reload', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    // Pocket money pays for fifteen plants.
+    await advance(page, 1400);
+    const bought = await page.evaluate(() => Array.from({ length: 15 }, () => window.__aquarium!.buy('plant')));
+    expect(bought.every(Boolean)).toBe(true);
+    await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).decor).toBe(15);
+    await page.evaluate(() => {
+      window.__aquarium!.save();
+    });
+    await page.reload();
+    await page.waitForFunction(() => window.__aquarium !== undefined);
+    expect((await state(page)).decor).toHaveLength(15);
+  });
+
   test('eggs bought in the shop hatch in the tank', async ({ page }) => {
     await open(page);
     await hatchAll(page);
@@ -165,6 +181,61 @@ test.describe('shop', () => {
     expect((await state(page)).eggs.map((e) => e.species)).toEqual(['turtle']);
     await advance(page, 21);
     expect((await state(page)).animals.filter((a) => a.species === 'turtle' && !a.wild)).toHaveLength(2);
+  });
+});
+
+test.describe('sharks', () => {
+  test('a shark comes, blue food makes it swell, shrink and float belly up, and it sells for 30 @smoke', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await advance(page, 285);
+    await advanceUntil(page, (s) => s.sharks.length === 1, 30);
+    await expectHint(page, 'Ein Hai! Er will die Fische fressen. Schnell blaues Haifutter im Laden kaufen!');
+    await expect(page.locator('[data-warning="warn.shark"]')).toBeVisible();
+    expect((await page.evaluate(() => window.__aquarium!.counts())).sharks).toBe(1);
+
+    await page.click('[data-cmd="shop"]');
+    await page.click('[data-item="blue"]');
+    await page.click('dialog.shop .close');
+    await expect(page.locator('[data-stock="blue"]')).toHaveText('1');
+    await expect(page.locator('[data-cmd="blue"] kbd')).toHaveText('H');
+    await page.locator('#stage').click({ position: { x: 5, y: 300 } });
+    await page.keyboard.press('h');
+    const poisoned = await advanceUntil(page, (s) => s.sharks[0]?.poisoned != null, 30);
+    expect(poisoned.animals.filter((a) => a.species === 'fish')).toHaveLength(1);
+    await advanceUntil(page, (s) => (s.sharks[0]?.poisoned ?? 0) >= 7, 15);
+    await expectHint(page, 'Der Hai schwimmt mit dem Bauch nach oben. Verkauf ihn im Laden!');
+    await expect(page.locator('[data-warning="warn.shark"]')).toBeHidden();
+
+    await page.click('[data-cmd="shop"]');
+    await page.click('[data-tab="sell"]');
+    const card = page.locator('.sell-item[data-species="shark"]');
+    await expect(card.locator('.name')).toHaveText('Hai');
+    await expect(card.locator('.price')).toHaveText('🪙 30');
+    const coins = (await state(page)).coins;
+    await card.click();
+    await card.click();
+    await expect(card).toHaveCount(0);
+    const after = await state(page);
+    expect(after.sharks).toEqual([]);
+    expect(after.coins).toBeGreaterThanOrEqual(coins + 30);
+  });
+
+  test('left alone, the shark eats the fish but not the turtle or the crab, then swims away', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await advance(page, 285);
+    await advanceUntil(page, (s) => s.sharks.length === 1, 30);
+    const eaten = await advanceUntil(page, (s) => !s.animals.some((a) => a.species === 'fish'), 90);
+    expect(
+      eaten.animals
+        .filter((a) => !a.wild)
+        .map((a) => a.species)
+        .sort(),
+    ).toEqual(['crab', 'turtle']);
+    await expectHint(page, 'Oh nein! Der Hai hat einen Fisch gefressen.');
+    await advanceUntil(page, (s) => s.sharks.length === 0, 30);
+    await expectHint(page, 'Der Hai ist weggeschwommen.');
   });
 });
 
@@ -347,7 +418,8 @@ test.describe('mood', () => {
     await advance(page, 700);
     const gone = await state(page);
     expect(gone.animals.filter((a) => !a.wild)).toEqual([]);
-    expect(await page.evaluate(() => window.__aquarium!.hints())).toContain('Oh nein! Ein Fisch ist gestorben.');
+    // The fish may be eaten by a shark meanwhile; the turtle is safe from sharks and dies of neglect.
+    expect(await page.evaluate(() => window.__aquarium!.hints())).toContain('Oh nein! Eine Schildkröte ist gestorben.');
   });
 
   test('care makes sad animals happy again', async ({ page }) => {

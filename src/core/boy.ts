@@ -9,14 +9,14 @@ import type { Boy, Carry, FoodKind, Task } from './state';
 /** A food task names the food it uses. */
 export function foodOf(task: Task): FoodKind | null {
   if (task === 'feed') return 'pellet';
-  if (task === 'treat' || task === 'red') return task;
+  if (task === 'treat' || task === 'red' || task === 'blue') return task;
   return null;
 }
 
 /** Where the boy goes and what he carries for a task. He feeds from the spot nearest to him. */
 export function plan(task: Task, boyX: number): Boy['steps'] {
   const atTank = clamp(boyX, STATIONS.tankMinX, STATIONS.tankMaxX);
-  const carry: Record<FoodKind, Carry> = { pellet: 'food', treat: 'treat', red: 'red' };
+  const carry: Record<FoodKind, Carry> = { pellet: 'food', treat: 'treat', red: 'red', blue: 'blue' };
   const food = foodOf(task);
   if (food) return [{ x: atTank, seconds: WORK_SECONDS.feed, carry: carry[food] }];
   switch (task) {

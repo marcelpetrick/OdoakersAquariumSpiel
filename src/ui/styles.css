@@ -229,9 +229,9 @@ body {
 .actions {
   margin-top: auto;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: var(--gap);
-  max-width: 900px;
+  max-width: 980px;
   width: 100%;
   align-self: center;
 }
@@ -246,7 +246,7 @@ body {
 
 @media (width <= 600px) {
   .actions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .actions .btn {
@@ -538,6 +538,10 @@ body {
 .sell-item .info {
   font-size: 0.85rem;
   opacity: 0.8;
+}
+
+.sell-item .belly-up {
+  transform: rotate(180deg);
 }
 
 .sell-item .icon svg {

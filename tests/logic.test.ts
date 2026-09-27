@@ -7,6 +7,7 @@ import type { GameEvent } from '../src/core/events';
 import { Game } from '../src/core/game';
 import { createGame } from '../src/core/state';
 import { commandFor, HOTKEYS, keyFor } from '../src/logic/hotkeys';
+import { spawnShark } from '../src/core/sharks';
 import { hintFor, hudModel } from '../src/logic/hud';
 import { CATALOGUES, language, languageFrom, setLanguage, t } from '../src/logic/i18n';
 import { clampZoom, ZOOM, zoomStep } from '../src/logic/zoom';
@@ -94,8 +95,11 @@ describe('hud', () => {
     b!.mood = 'sad';
     game.state.care.glass = SAD_AT;
     game.state.care.water = SAD_AT;
+    const shark = spawnShark(game.state);
     const model = hudModel(game.state);
-    expect(model.warnings).toEqual(['warn.verySad', 'warn.hungry', 'warn.dirty', 'warn.murky']);
+    expect(model.warnings).toEqual(['warn.verySad', 'warn.hungry', 'warn.dirty', 'warn.murky', 'warn.shark']);
+    shark.poisoned = 0;
+    expect(hudModel(game.state).warnings).not.toContain('warn.shark');
     expect(model.happy).toBeCloseTo(1 / 3);
     expect(model.water).toBeCloseTo(1 - SAD_AT);
   });
@@ -114,12 +118,21 @@ describe('hud', () => {
       { type: 'bought', item: 'chest' },
       { type: 'died', id: 1, species: 'crab' },
       { type: 'sold', id: 1, species: 'fish', coins: 12 },
+      { type: 'sharkArrived', id: 1, hasBlue: true },
+      { type: 'sharkArrived', id: 1, hasBlue: false },
+      { type: 'sharkAte', id: 1, fish: 2 },
+      { type: 'sharkPoisoned', id: 1 },
+      { type: 'sharkDied', id: 1 },
+      { type: 'sharkLeft', id: 1 },
     ];
     for (const e of events) expect(hintFor(e)?.text.length).toBeGreaterThan(3);
     expect(hintFor(events[0]!)?.text).toBe('Eine Schildkröte ist geschlüpft!');
     expect(hintFor(events[10]!)?.text).toBe('Oh nein! Ein Krebs ist gestorben.');
     expect(hintFor(events[9]!)?.text).toBe('Gekauft: Schatztruhe');
     expect(hintFor(events[11]!)?.text).toBe('Verkauft! +12 Münzen');
+    expect(hintFor(events[12]!)?.text).toContain('blaues Haifutter geben');
+    expect(hintFor(events[13]!)?.text).toContain('im Laden kaufen');
+    expect(hintFor(events[16]!)?.text).toContain('Bauch nach oben');
     expect(hintFor({ type: 'thievesFled', count: 0 })).toBeNull();
     expect(hintFor({ type: 'allowance', coins: 1 })).toBeNull();
     expect(hintFor({ type: 'cleaned' })?.tone).toBe('good');

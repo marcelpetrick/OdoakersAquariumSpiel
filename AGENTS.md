@@ -46,9 +46,9 @@ npm run lint                    # ESLint, Prettier, Stylelint, markdownlint, SPD
 npm run typecheck
 npm test                        # Vitest
 npm run coverage                # with the 95 % gate
-npm run e2e                     # Playwright, builds and serves on :4173
+npm run e2e                     # Playwright, builds and serves on :4187
 ./localPipeline.sh --noRun      # everything CI runs, including Docker
-npm run screenshots -- http://localhost:4173   # README screenshots from a preview build
+npm run screenshots -- http://localhost:4187   # README screenshots from a preview build
 ```
 
 ## Working rules

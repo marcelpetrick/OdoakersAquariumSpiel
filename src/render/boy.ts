@@ -63,6 +63,7 @@ export class BoyView {
     this.items.set('food', kit.box('food-box', hand, [0.5, 0.7, 0.3], at, kit.mat('food-box', COLORS.pellet)));
     this.items.set('treat', kit.cylinder('treat-stick', hand, 0.9, 0.16, at, kit.mat('treat', COLORS.treat)));
     this.items.set('red', kit.sphere('red-jar', hand, [0.5, 0.6, 0.5], at, kit.mat('red-food', COLORS.red, 0.5)));
+    this.items.set('blue', kit.sphere('blue-jar', hand, [0.5, 0.6, 0.5], at, kit.mat('blue-food', COLORS.blue, 0.5)));
     this.items.set('sponge', kit.box('sponge', hand, [0.6, 0.35, 0.45], at, kit.mat('sponge', COLORS.shirt, 0.3)));
     this.items.set('bucket', kit.cylinder('bucket', hand, 0.8, 0.8, [0, -2.1, -0.3], kit.mat('bucket', COLORS.turtleStripe, 0.3)));
     this.items.set('bag', kit.box('bag', hand, [0.8, 0.9, 0.5], [0, -2.1, -0.2], kit.mat('bag', COLORS.wood, 0.2)));

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { BOUGHT_EGG_HATCH, MAX_DECOR, MAX_PETS, SAND_Y, SHOP, TANK } from './balance';
+import { BOUGHT_EGG_HATCH, MAX_PETS, SAND_Y, SHOP, TANK } from './balance';
 import type { Emit } from './events';
 import { range } from './rng';
 import { layEgg, newId, petCount, type DecorKind, type GameState, type Species, type Vec3 } from './state';
@@ -20,7 +20,6 @@ export function priceOf(item: ShopItem): number {
 export function blocker(state: GameState, item: ShopItem): 'noMoney' | 'full' | null {
   if (state.coins < priceOf(item)) return 'noMoney';
   if (EGGS[item] && petCount(state) >= MAX_PETS) return 'full';
-  if (DECOR[item] && state.decor.length >= MAX_DECOR) return 'full';
   return null;
 }
 
@@ -53,7 +52,7 @@ export function buy(state: GameState, item: ShopItem, emit: Emit): boolean {
   else if (decor) {
     const spot = freeSpot(state);
     state.decor.push({ id: newId(state), kind: decor, x: spot.x, z: spot.z });
-  } else if (item === 'pellet' || item === 'treat' || item === 'red') state.stock[item] += SHOP[item].amount;
+  } else if (item === 'pellet' || item === 'treat' || item === 'red' || item === 'blue') state.stock[item] += SHOP[item].amount;
   emit({ type: 'bought', item });
   return true;
 }

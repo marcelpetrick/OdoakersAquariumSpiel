@@ -137,7 +137,7 @@ cd OdoakersAquariumSpiel
 npm ci
 npm run dev          # Entwicklungsserver auf http://localhost:5173
 npm run build        # statische Seite nach dist/
-npm run preview      # dist/ auf http://localhost:4173 ausliefern
+npm run preview      # dist/ auf http://localhost:4187 ausliefern
 ```
 
 `dist/` ist eine rein statische Seite und lässt sich von jedem Webserver ausliefern (`base: './'`).

@@ -17,7 +17,7 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: 'test-results',
   use: {
-    baseURL: external ?? 'http://localhost:4173',
+    baseURL: external ?? 'http://localhost:4187',
     channel: 'chrome',
     viewport: { width: 1280, height: 720 },
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
@@ -26,10 +26,11 @@ export default defineConfig({
     ? undefined
     : {
         command: 'npm run build && npm run preview',
-        url: 'http://localhost:4173',
-        // Locally the suite always builds what it is about to test: reusing a server that happens to
-        // be on the port would certify a stale `dist/` and report it green. On CI nothing is listening.
-        reuseExistingServer: !process.env.CI,
+        url: 'http://localhost:4187',
+        // The suite always builds and serves what it is about to test: reusing a server that happens to
+        // be on the port would certify a stale `dist/` (or another project's game) and report it green.
+        // The port is our own, away from Vite's default 4173 that sibling projects use.
+        reuseExistingServer: false,
         timeout: 120_000,
       },
 });
