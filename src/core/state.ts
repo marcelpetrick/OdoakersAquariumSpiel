@@ -79,7 +79,10 @@ export type Task = 'blue' | 'clean' | 'feed' | 'red' | 'shop' | 'treat' | 'water
 export type Carry = 'bag' | 'blue' | 'bucket' | 'food' | 'none' | 'red' | 'sponge' | 'treat';
 
 export interface Boy {
+  /** Where he stands in the room; the aquariums stand side by side along x (TANK_SPACING apart). */
   x: number;
+  /** The aquarium his current task is for. */
+  tank: number;
   /** Task he works on, or null when idle. */
   task: Task | null;
   /** Remaining steps of the current task: walk to x, then work for `seconds`. */
@@ -114,16 +117,11 @@ export interface Stock {
   blue: number;
 }
 
-/** The whole game. Plain data, so it can be saved and restored. */
-export interface GameState extends Seeded {
-  /** Seconds of play so far. Time only passes while the game is open. */
-  time: number;
-  coins: number;
-  stock: Stock;
+/** Everything that belongs to one aquarium (F-32): its animals, eggs, food, dirt, decorations and visitors. */
+export interface Tank {
   animals: Animal[];
   eggs: Egg[];
   food: Food[];
-  boy: Boy;
   care: Care;
   /** Food eaten by the player's animals since the last laid egg, in BREED_WEIGHT points. */
   fed: number;
@@ -133,9 +131,75 @@ export interface GameState extends Seeded {
   /** Seconds until the next shark may come. */
   sharkIn: number;
   decor: Decoration[];
+}
+
+/** What all aquariums share: time, coins, the food stock, the boy and pocket money. */
+export interface Home extends Seeded {
+  /** Seconds of play so far. Time only passes while the game is open. */
+  time: number;
+  coins: number;
+  stock: Stock;
+  boy: Boy;
   /** Seconds collected towards the next coin of pocket money. */
   allowance: number;
   nextId: number;
+  /** The aquariums side by side in the room, the first one on the left. */
+  tanks: Tank[];
+  /** The aquarium the player looks at; buttons and the shop act on it. */
+  active: number;
+}
+
+/**
+ * The game as the rules see it: the shared home together with one of its tanks. Reading or
+ * assigning a tank field (`state.animals = …`) goes to that tank, everything else to the home, so
+ * every rule works on one aquarium at a time without knowing that there can be several.
+ */
+export interface GameState extends Home, Tank {}
+
+const HOME_KEYS = ['seed', 'time', 'coins', 'stock', 'boy', 'allowance', 'nextId', 'tanks', 'active'] as const satisfies readonly (keyof Home)[];
+const TANK_KEYS = ['animals', 'eggs', 'food', 'care', 'fed', 'thiefIn', 'sharks', 'sharkIn', 'decor'] as const satisfies readonly (keyof Tank)[];
+
+/** The rules' view of `tank` in `home`. It holds no data of its own; see GameState. */
+export function viewOf(home: Home, tank: Tank): GameState {
+  const view = {};
+  const forward = <T extends object>(target: T, key: keyof T): void => {
+    Object.defineProperty(view, key, {
+      enumerable: true,
+      get: () => target[key],
+      set: (value: T[keyof T]) => {
+        target[key] = value;
+      },
+    });
+  };
+  for (const key of HOME_KEYS) forward(home, key);
+  for (const key of TANK_KEYS) forward(tank, key);
+  return view as GameState;
+}
+
+/** An aquarium with nothing in it yet. */
+export function emptyTank(): Tank {
+  return {
+    animals: [],
+    eggs: [],
+    food: [],
+    care: { glass: 0, sand: 0, water: 0 },
+    fed: 0,
+    thiefIn: THIEF_ARRIVAL.max,
+    sharks: [],
+    sharkIn: SHARK.first,
+    decor: [],
+  };
+}
+
+/** A new aquarium with three eggs on the sand — crab (red), fish and turtle. */
+export function newTank(home: Home): Tank {
+  const tank = emptyTank();
+  const state = viewOf(home, tank);
+  const order: Species[] = ['crab', 'fish', 'turtle'];
+  order.forEach((species, i) => {
+    layEgg(state, species, { x: -4 + i * 4, y: SAND_Y, z: 0.5 }, START_HATCH_TIMES[i]);
+  });
+  return tank;
 }
 
 export function newId(state: GameState): number {
@@ -149,7 +213,7 @@ export function layEgg(state: GameState, species: Species, pos: Vec3, hatchIn = 
 }
 
 export function newBoy(): Boy {
-  return { x: STATIONS.rest, task: null, steps: [], workLeft: 0, carry: 'none', queue: [] };
+  return { x: STATIONS.rest, tank: 0, task: null, steps: [], workLeft: 0, carry: 'none', queue: [] };
 }
 
 /** The player's own living animals plus their eggs; wild thieves do not count. */
@@ -157,29 +221,20 @@ export function petCount(state: GameState): number {
   return state.animals.filter((a) => !a.wild && a.deadFor === null).length + state.eggs.length;
 }
 
-/** A fresh game: an empty tank with three eggs on the sand — crab (red), fish and turtle. */
+/** A fresh game: one aquarium with three eggs, and the boy ready to help. */
 export function createGame(seed: number = Date.now()): GameState {
-  const state: GameState = {
+  const home: Home = {
     seed: seed >>> 0,
     time: 0,
     coins: START_COINS,
     stock: { ...START_STOCK },
-    animals: [],
-    eggs: [],
-    food: [],
     boy: newBoy(),
-    care: { glass: 0, sand: 0, water: 0 },
-    fed: 0,
-    thiefIn: THIEF_ARRIVAL.max,
-    sharks: [],
-    sharkIn: SHARK.first,
-    decor: [],
     allowance: 0,
     nextId: 1,
+    tanks: [],
+    active: 0,
   };
-  const order: Species[] = ['crab', 'fish', 'turtle'];
-  order.forEach((species, i) => {
-    layEgg(state, species, { x: -4 + i * 4, y: SAND_Y, z: 0.5 }, START_HATCH_TIMES[i]);
-  });
-  return state;
+  const tank = newTank(home);
+  home.tanks.push(tank);
+  return viewOf(home, tank);
 }

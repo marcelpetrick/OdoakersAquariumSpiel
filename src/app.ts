@@ -192,6 +192,10 @@ export class App {
       case 'zoomOut':
         this.world.zoom('out');
         break;
+      case 'prevTank':
+      case 'nextTank':
+        this.game.show(this.game.state.active + (command === 'prevTank' ? -1 : 1));
+        break;
     }
   }
 
@@ -206,7 +210,7 @@ export class App {
       const sound = soundFor(event);
       if (sound) this.audio.play(sound);
       if (event.type === 'noStock') this.view.nudgeShop();
-      const hint = hintFor(event);
+      const hint = hintFor(event, this.game.state.active);
       if (!hint) continue;
       this.view.showHint(hint);
       this.recentHints.push(hint.text);

@@ -14,7 +14,7 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 - [x] **Haie (F-30):** Ab und zu kommt ein Hai und frisst nach einer Weile einen Fisch.
 - [x] **Blaues Haifutter (F-31):** Kostet 20 Münzen, eigener Knopf; der Hai frisst es, wird kurz dick,
       dann kleiner und kleiner, treibt mit dem Bauch nach oben und bringt beim Verkaufen 30 Münzen.
-- [ ] **Zweites Aquarium (F-32):** Im Laden kann man ein weiteres Aquarium kaufen; es steht neben dem
+- [x] **Zweites Aquarium (F-32):** Im Laden kann man ein weiteres Aquarium kaufen; es steht neben dem
       ersten und startet mit drei neuen Eiern. Münzen, Vorrat und der Junge gehören zu allen Becken.
 
 ## 2. Befunde der Endprüfung
@@ -27,7 +27,7 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 - [ ] E2E-Lücken: Hotkeys L, W, R und Buchstaben auf den Knöpfen, Mausrad-Zoom, Leckerli bringen mehr
       Geld, Diebe klauen wirklich, der Spielstand stellt Schmutz, Vorrat und Junge wieder her.
 - [ ] `prefers-reduced-motion` beruhigt auch die 3D-Szene, nicht nur die Oberfläche.
-- [ ] Unbenutzte Konstante `ROOM` in `balance.ts`.
+- [x] Unbenutzte Konstante `ROOM` in `balance.ts` (entfernt mit F-32).
 
 ## 3. Abschluss
 

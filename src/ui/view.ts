@@ -3,7 +3,7 @@
 
 import { SHARK, SHOP } from '../core/balance';
 import { sellable, sellableSharks, valueOf } from '../core/money';
-import { blocker, type ShopItem } from '../core/shop';
+import { blocker, priceOf, type ShopItem } from '../core/shop';
 import type { Animal, GameState } from '../core/state';
 import { keyFor, type Command } from '../logic/hotkeys';
 import { type Hint, type HudModel } from '../logic/hud';
@@ -25,6 +25,7 @@ const SHOP_SECTIONS: { title: TextKey; items: ShopItem[] }[] = [
   { title: 'shop.food', items: ['pellet', 'treat', 'red', 'blue'] },
   { title: 'shop.eggs', items: ['crabEgg', 'fishEgg', 'turtleEgg'] },
   { title: 'shop.decor', items: ['plant', 'rock', 'shell', 'chest', 'castle'] },
+  { title: 'shop.tanks', items: ['tank'] },
 ];
 
 /** Shop pictures: emoji for most, painted eggs that look exactly like the ones in the tank. */
@@ -42,6 +43,7 @@ function itemIcon(item: ShopItem): HTMLElement {
     shell: '🐚',
     chest: '🧰',
     castle: '🏰',
+    tank: '🐠',
   };
   return el('span', { class: 'icon', 'aria-hidden': 'true' }, emoji[item] ?? '');
 }
@@ -71,6 +73,11 @@ function animalIcon(species: Animal['species']): HTMLElement {
 function animalName(animal: Animal): string {
   return animal.species === 'crab' ? t(animal.temper === 'thief' ? 'animal.crabThief' : 'animal.crabNice') : t(`animal.${animal.species}`);
 }
+function withBadge(button: HTMLButtonElement): HTMLButtonElement {
+  button.append(el('span', { class: 'badge' }));
+  return button;
+}
+
 /** A first tap on "sell" only asks; a second tap within this time sells. */
 const CONFIRM_MS = 3000;
 
@@ -109,7 +116,15 @@ export class View {
     this.hints = el('div', { class: 'hints', 'aria-live': 'polite' });
     this.shop = this.buildShop();
     this.menu = this.buildMenu();
-    host.append(this.buildTop(), el('div', { class: 'warnings', 'aria-live': 'polite' }), this.hints, this.buildActions(), this.shop, this.menu);
+    host.append(
+      this.buildTop(),
+      el('div', { class: 'warnings', 'aria-live': 'polite' }),
+      this.hints,
+      this.buildTankNav(),
+      this.buildActions(),
+      this.shop,
+      this.menu,
+    );
   }
 
   private button(command: Command, icon: string, label: string, extraClass = ''): HTMLButtonElement {
@@ -157,6 +172,17 @@ export class View {
         this.button('mute', '🔊', t('btn.soundOff'), 'round'),
         this.button('menu', '☰', t('btn.menu'), 'round'),
       ),
+    );
+  }
+
+  /** Arrows to the aquarium on the left and right (F-32), shown once there is more than one. */
+  private buildTankNav(): HTMLElement {
+    return el(
+      'nav',
+      { class: 'tank-nav', hidden: true },
+      withBadge(this.button('prevTank', '◀', t('btn.prevTank'), 'round big')),
+      el('span', { class: 'tank-label', 'aria-live': 'polite' }),
+      withBadge(this.button('nextTank', '▶', t('btn.nextTank'), 'round big')),
     );
   }
 
@@ -387,11 +413,15 @@ export class View {
       badge.textContent = String(model.stock[food]);
       badge.classList.toggle('empty', model.stock[food] === 0);
     }
-    const warnings = model.warnings.join(',');
+    const warnings = [...model.warnings, ...model.calling].join(',');
     if (warnings !== this.lastWarnings) {
       this.lastWarnings = warnings;
-      query('.warnings', this.root).replaceChildren(...model.warnings.map((key) => el('span', { class: 'warning', 'data-warning': key }, `⚠️ ${t(key)}`)));
+      query('.warnings', this.root).replaceChildren(
+        ...model.warnings.map((key) => el('span', { class: 'warning', 'data-warning': key }, `⚠️ ${t(key)}`)),
+        ...model.calling.map((n) => el('span', { class: 'warning', 'data-warning': 'warn.otherTank' }, `⚠️ ${t('warn.otherTank', { n })}`)),
+      );
     }
+    this.updateTankNav(model);
     const allowance = query('.allowance', this.root);
     allowance.setAttribute('aria-valuenow', String(Math.round(model.allowance * 100)));
     query('.fill', allowance).style.width = `${model.allowance * 100}%`;
@@ -400,8 +430,37 @@ export class View {
       for (const card of this.shop.querySelectorAll<HTMLButtonElement>('.shop-body .shop-item')) {
         const item = card.dataset.item as ShopItem;
         card.disabled = blocker(state, item) !== null;
+        if (item === 'tank') {
+          const price = priceOf(item, state);
+          query('.price', card).textContent = `🪙 ${price}`;
+          card.setAttribute('aria-label', `${t('shop.tank')}: ${price} ${t('hud.coins')}`);
+        }
       }
     }
+  }
+
+  /** Which aquarium is in view; an arrow towards one that needs help blinks. */
+  private updateTankNav(model: HudModel): void {
+    const nav = query('.tank-nav', this.root);
+    nav.hidden = model.tank.count < 2;
+    if (nav.hidden) return;
+    const { index, count } = model.tank;
+    query('.tank-label', nav).textContent = t('hud.tank', { n: index + 1, count });
+    const prev = query('[data-cmd="prevTank"]', nav) as HTMLButtonElement;
+    const next = query('[data-cmd="nextTank"]', nav) as HTMLButtonElement;
+    prev.disabled = index === 0;
+    next.disabled = index === count - 1;
+    // Each arrow shows the number of the aquarium it leads to.
+    query('.badge', prev).textContent = String(index);
+    query('.badge', next).textContent = String(index + 2);
+    prev.classList.toggle(
+      'calling',
+      model.calling.some((n) => n - 1 < index),
+    );
+    next.classList.toggle(
+      'calling',
+      model.calling.some((n) => n - 1 > index),
+    );
   }
 
   /** The coin counter hops and a "+N" floats up from it. */

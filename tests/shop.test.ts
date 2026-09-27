@@ -79,7 +79,7 @@ describe('shop', () => {
   });
 
   it('lists every item with a positive price', () => {
-    expect(SHOP_ITEMS.length).toBe(12);
+    expect(SHOP_ITEMS.length).toBe(13);
     expect(SHOP_ITEMS.every((i) => priceOf(i) > 0)).toBe(true);
   });
 });

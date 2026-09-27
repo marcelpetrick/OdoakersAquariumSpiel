@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { BOY_SPEED, MAX_QUEUE, STATIONS, WORK_SECONDS } from './balance';
+import { BOY_RUN, BOY_SPEED, MAX_QUEUE, STATIONS, TANK_SPACING, WORK_SECONDS } from './balance';
 import type { Emit } from './events';
 import { clamp } from './geometry';
 import type { Boy, Carry, FoodKind, Task } from './state';
@@ -13,9 +13,10 @@ export function foodOf(task: Task): FoodKind | null {
   return null;
 }
 
-/** Where the boy goes and what he carries for a task. He feeds from the spot nearest to him. */
-export function plan(task: Task, boyX: number): Boy['steps'] {
-  const atTank = clamp(boyX, STATIONS.tankMinX, STATIONS.tankMaxX);
+/** Where the boy goes and what he carries for a task at aquarium `tank`. He feeds from the spot nearest to him. */
+export function plan(task: Task, boyX: number, tank = 0): Boy['steps'] {
+  const offset = tank * TANK_SPACING;
+  const atTank = clamp(boyX, STATIONS.tankMinX + offset, STATIONS.tankMaxX + offset);
   const carry: Record<FoodKind, Carry> = { pellet: 'food', treat: 'treat', red: 'red', blue: 'blue' };
   const food = foodOf(task);
   if (food) return [{ x: atTank, seconds: WORK_SECONDS.feed, carry: carry[food] }];
@@ -25,8 +26,8 @@ export function plan(task: Task, boyX: number): Boy['steps'] {
     case 'water':
       // Fill the bucket at the tap first, then pour it in at the tank.
       return [
-        { x: STATIONS.tap, seconds: WORK_SECONDS.fetch, carry: 'bucket' },
-        { x: STATIONS.tankMaxX, seconds: WORK_SECONDS.pour, carry: 'bucket' },
+        { x: STATIONS.tap + offset, seconds: WORK_SECONDS.fetch, carry: 'bucket' },
+        { x: STATIONS.tankMaxX + offset, seconds: WORK_SECONDS.pour, carry: 'bucket' },
       ];
     default:
       return [{ x: STATIONS.door, seconds: WORK_SECONDS.shop, carry: 'bag' }];
@@ -42,10 +43,11 @@ export function requestTask(boy: Boy, task: Task): boolean {
 }
 
 /**
- * Walk to the current step's spot, work there, then move on to the next step or task. `perform`
- * applies the task's effect once its last step is done and says whether it worked.
+ * Walk to the current step's spot, work there, then move on to the next step or task. A new task
+ * is for aquarium `tank`, the one the player looks at when he starts it. `perform` applies the
+ * task's effect once its last step is done and says whether it worked.
  */
-export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, x: number) => boolean): void {
+export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, x: number) => boolean, tank = 0): void {
   let time = dt;
   while (time > 0) {
     if (!boy.task) {
@@ -55,7 +57,8 @@ export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, 
         return;
       }
       boy.task = next;
-      boy.steps = plan(next, boy.x);
+      boy.tank = tank;
+      boy.steps = plan(next, boy.x, tank);
       boy.workLeft = boy.steps.at(0)?.seconds ?? 0;
       emit({ type: 'taskStarted', task: next });
     }
@@ -63,9 +66,10 @@ export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, 
     if (!step) throw new Error('a task always has at least one step');
     boy.carry = step.carry;
     const gap = step.x - boy.x;
-    const walk = Math.min(Math.abs(gap), BOY_SPEED * time);
+    const speed = Math.abs(gap) > BOY_RUN.distance ? BOY_SPEED * BOY_RUN.factor : BOY_SPEED;
+    const walk = Math.min(Math.abs(gap), speed * time);
     boy.x += Math.sign(gap) * walk;
-    time -= walk / BOY_SPEED;
+    time -= walk / speed;
     if (Math.abs(step.x - boy.x) > 1e-9) return;
     const work = Math.min(boy.workLeft, time);
     boy.workLeft -= work;

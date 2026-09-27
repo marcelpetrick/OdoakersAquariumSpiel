@@ -37,14 +37,19 @@ export class Scenery {
   private readonly moving: { texture: Texture; u: number; v: number }[] = [];
   private readonly blades: TransformNode[] = [];
 
-  constructor(private readonly kit: Kit) {
+  /** Everything is built under `stand`, the aquarium's place in the room. */
+  constructor(
+    private readonly kit: Kit,
+    stand: TransformNode,
+  ) {
     const tank = new TransformNode('scenery', kit.scene);
+    tank.parent = stand;
     tank.position.y = TANK_BASE;
     this.backdrop(tank);
     this.caustics(tank);
     this.surface(tank);
     this.starterPlants(tank);
-    this.room();
+    this.room(stand);
   }
 
   /** The back wall of the tank: deep blue fading up to turquoise, light rays, far seaweed and rocks. */
@@ -185,9 +190,10 @@ export class Scenery {
     this.kit.sphere('starter-rock', tank, [1.6, 0.9, 1.1], [3.4, SAND_Y + 0.2, 2.1], stone);
   }
 
-  /** A cosy children's room: a window with sky and sun, a fish picture and a round striped rug. */
-  private room(): void {
+  /** A cosy children's room: a window with sky and sun, a fish picture and a round striped rug, around each aquarium. */
+  private room(stand: TransformNode): void {
     const room = new TransformNode('room-decor', this.kit.scene);
+    room.parent = stand;
     const frame = this.kit.mat('frame', COLORS.white, 0.4);
     const sky = this.kit.painted('window-sky', 256, (ctx, size) => {
       const gradient = ctx.createLinearGradient(0, 0, 0, size);

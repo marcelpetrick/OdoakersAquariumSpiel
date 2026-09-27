@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.0] — 2026-09-27
+
+### Added
+
+- Further aquariums (F-32): the shop sells a second aquarium for 150 coins and a third for 300. It stands next to the first on its own table with its own tap and starts afresh with three eggs. Arrows (or ← →) switch between them; coins, food, pocket money and the boy are shared, and he runs the long way over. Every aquarium lives on while another is in view; a warning and a blinking arrow say when one needs help, and hints say which aquarium they come from.
+- Saves are version 2 and hold every aquarium; version 1 saves still load as one aquarium.
+
+### Removed
+
+- The unused `ROOM` constant; the room now grows with the aquariums.
+
 ## [0.17.0] — 2026-09-27
 
 ### Added

@@ -8,7 +8,7 @@ import type { FoodKind, Mood, Species, Task, Temper } from './state';
  * What happened during a step. The core only emits ids and numbers; the interface turns them into
  * sounds, sparkles and words.
  */
-export type GameEvent =
+export type GameEvent = (
   | { type: 'hatched'; id: number; species: Species }
   /** A nice animal ate and paid `coins`. */
   | { type: 'ate'; id: number; food: 'pellet' | 'treat'; coins: number }
@@ -38,7 +38,7 @@ export type GameEvent =
   | { type: 'bought'; item: ShopItem }
   /** Not enough coins for this item. */
   | { type: 'noMoney'; item: ShopItem }
-  /** No room left for another egg. */
+  /** No room left for another egg, or for another aquarium in the room. */
   | { type: 'full'; item: ShopItem }
   /** An animal was sold to the shop for `coins`. */
   | { type: 'sold'; id: number; species: Species | 'shark'; coins: number }
@@ -53,6 +53,10 @@ export type GameEvent =
   /** A shark without fish to hunt has left the tank. */
   | { type: 'sharkLeft'; id: number }
   /** Pocket money arrived. */
-  | { type: 'allowance'; coins: number };
+  | { type: 'allowance'; coins: number }
+) & {
+  /** The aquarium it happened in, when it belongs to one (F-32). */
+  tank?: number;
+};
 
 export type Emit = (event: GameEvent) => void;

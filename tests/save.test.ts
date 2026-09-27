@@ -6,7 +6,7 @@ import { SHARK } from '../src/core/balance';
 import { spawnThief } from '../src/core/crabs';
 import { Game } from '../src/core/game';
 import { clearSave, decode, encode, loadGame, SAVE_KEY, saveGame, type SaveStorage } from '../src/core/save';
-import { createGame } from '../src/core/state';
+import { createGame, type GameState } from '../src/core/state';
 
 function memory(): SaveStorage & { data: Map<string, string> } {
   const data = new Map<string, string>();
@@ -28,6 +28,13 @@ function played(): Game {
   game.advance(12);
   spawnThief(game.state);
   return game;
+}
+
+/** The same game as a version 1 save: one aquarium, its fields at the top level. */
+function version1(state: GameState): Record<string, unknown> {
+  const { w, ...shared } = JSON.parse(encode(state)) as { w: Record<string, unknown>[]; x?: number };
+  delete shared.x;
+  return { ...shared, ...w[0], v: 1 };
 }
 
 describe('saving', () => {
@@ -68,8 +75,9 @@ describe('saving', () => {
   });
 
   it('rejects anything that is not a valid save', () => {
-    const good = JSON.parse(encode(played().state)) as Record<string, unknown>;
+    const good = version1(played().state);
     const broken = (patch: Record<string, unknown>) => JSON.stringify({ ...good, ...patch });
+    const current = JSON.parse(encode(played().state)) as Record<string, unknown>;
     for (const text of [
       null,
       '',
@@ -85,12 +93,16 @@ describe('saving', () => {
       broken({ e: [[1, 5, 0, 0, 1]] }),
       broken({ o: [[1, 'spaceship', 0, 0]] }),
       broken({ o: new Array(10_001).fill([1, 'rock', 0, 0]) }),
+      JSON.stringify({ ...current, w: [] }),
+      JSON.stringify({ ...current, w: 'x' }),
+      JSON.stringify({ ...current, w: [null] }),
+      JSON.stringify({ ...current, w: new Array(4).fill((current.w as unknown[])[0]) }),
     ])
       expect(decode(text)).toBeNull();
   });
 
   it('clamps numbers into the tank', () => {
-    const good = JSON.parse(encode(played().state)) as { a: unknown[][] };
+    const good = version1(played().state) as { a: unknown[][] };
     good.a[0]![4] = 999;
     good.a[0]![7] = 5;
     const state = decode(JSON.stringify(good))!;
@@ -109,7 +121,7 @@ describe('saving', () => {
   });
 
   it('opens saves from before sharks: no blue food, no shark, the first one still to come', () => {
-    const old = JSON.parse(encode(played().state)) as Record<string, unknown>;
+    const old = version1(played().state);
     delete old.kb;
     delete old.si;
     delete old.sh;

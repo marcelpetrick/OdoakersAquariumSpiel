@@ -105,7 +105,8 @@ describe('saving the new fields', () => {
   });
 
   it('loads saves from before selling existed', () => {
-    const data = JSON.parse(encode(hatched().state)) as { a: unknown[][]; al?: number };
+    const { w, ...shared } = JSON.parse(encode(hatched().state)) as { w: { a: unknown[][] }[]; al?: number };
+    const data = { ...shared, ...w[0]!, v: 1 };
     data.a = data.a.map((row) => row.slice(0, 10));
     delete data.al;
     const restored = decode(JSON.stringify(data))!;

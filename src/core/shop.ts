@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { BOUGHT_EGG_HATCH, MAX_PETS, SAND_Y, SHOP, TANK } from './balance';
+import { BOUGHT_EGG_HATCH, MAX_PETS, MAX_TANKS, SAND_Y, SHOP, TANK, TANK_PRICES } from './balance';
 import type { Emit } from './events';
 import { range } from './rng';
-import { layEgg, newId, petCount, type DecorKind, type GameState, type Species, type Vec3 } from './state';
+import { layEgg, newId, newTank, petCount, type DecorKind, type GameState, type Species, type Vec3 } from './state';
 
 export type ShopItem = keyof typeof SHOP;
 
@@ -12,13 +12,16 @@ export const SHOP_ITEMS = Object.keys(SHOP) as ShopItem[];
 const EGGS: Partial<Record<ShopItem, Species>> = { crabEgg: 'crab', fishEgg: 'fish', turtleEgg: 'turtle' };
 const DECOR: Partial<Record<ShopItem, DecorKind>> = { plant: 'plant', rock: 'rock', shell: 'shell', chest: 'chest', castle: 'castle' };
 
-export function priceOf(item: ShopItem): number {
+/** What an item costs; a further aquarium costs more the more there are (TANK_PRICES). */
+export function priceOf(item: ShopItem, state?: GameState): number {
+  if (item === 'tank' && state) return TANK_PRICES[Math.min(state.tanks.length, TANK_PRICES.length) - 1] ?? SHOP.tank.price;
   return SHOP[item].price;
 }
 
 /** Why an item cannot be bought right now, or null when it can. */
 export function blocker(state: GameState, item: ShopItem): 'noMoney' | 'full' | null {
-  if (state.coins < priceOf(item)) return 'noMoney';
+  if (item === 'tank' && state.tanks.length >= MAX_TANKS) return 'full';
+  if (state.coins < priceOf(item, state)) return 'noMoney';
   if (EGGS[item] && petCount(state) >= MAX_PETS) return 'full';
   return null;
 }
@@ -38,14 +41,21 @@ function freeSpot(state: GameState): Vec3 {
   return best;
 }
 
-/** Buy an item: food goes into the stock, eggs onto the sand, decorations into the tank. */
+/** Buy an item: food goes into the stock, eggs onto the sand, decorations into the tank, a tank into the room. */
 export function buy(state: GameState, item: ShopItem, emit: Emit): boolean {
   const reason = blocker(state, item);
   if (reason) {
     emit({ type: reason, item });
     return false;
   }
-  state.coins -= priceOf(item);
+  state.coins -= priceOf(item, state);
+  if (item === 'tank') {
+    // The new aquarium starts afresh with three eggs, and the player looks at it straight away.
+    state.tanks.push(newTank(state));
+    state.active = state.tanks.length - 1;
+    emit({ type: 'bought', item });
+    return true;
+  }
   const species = EGGS[item];
   const decor = DECOR[item];
   if (species) layEgg(state, species, freeSpot(state), BOUGHT_EGG_HATCH);

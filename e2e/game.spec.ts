@@ -239,6 +239,63 @@ test.describe('sharks', () => {
   });
 });
 
+test.describe('aquariums', () => {
+  test('a further aquarium from the shop stands next to the first, starts afresh and is saved @smoke', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await expect(page.locator('.tank-nav')).toBeHidden();
+    // Pocket money pays for the aquarium.
+    await advance(page, 1400);
+    await page.click('[data-cmd="shop"]');
+    const offer = page.locator('[data-item="tank"]');
+    await expect(offer.locator('.price')).toHaveText('🪙 150');
+    await offer.click();
+    await expect(offer.locator('.price')).toHaveText('🪙 300');
+    await page.click('dialog.shop .close');
+    await expectHint(page, 'Ein neues Aquarium! Hier fängst du neu an.');
+    const s = await state(page);
+    expect(s.tanks).toHaveLength(2);
+    expect(s.active).toBe(1);
+    expect(s.eggs.map((e) => e.species)).toEqual(['crab', 'fish', 'turtle']);
+    await expect(page.locator('.tank-label')).toHaveText('Aquarium 2 von 2');
+    await expect(page.locator('[data-cmd="prevTank"] .badge')).toHaveText('1');
+    await expect(page.locator('[data-cmd="nextTank"]')).toBeHidden();
+    await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(2);
+
+    // The first aquarium was left alone for a long time and calls for help.
+    await expect(page.locator('[data-warning="warn.otherTank"]')).toHaveText('⚠️ Aquarium 1 braucht Hilfe!');
+    await expect(page.locator('[data-cmd="prevTank"]')).toHaveClass(/calling/);
+    await page.locator('#stage').click({ position: { x: 5, y: 300 } });
+    await page.keyboard.press('ArrowLeft');
+    await expect(page.locator('.tank-label')).toHaveText('Aquarium 1 von 2');
+    expect((await state(page)).active).toBe(0);
+    await page.click('[data-cmd="nextTank"]');
+    expect((await state(page)).active).toBe(1);
+
+    await page.evaluate(() => {
+      window.__aquarium!.save();
+    });
+    await page.reload();
+    await page.waitForFunction(() => window.__aquarium !== undefined);
+    const restored = await state(page);
+    expect(restored.tanks).toHaveLength(2);
+    expect(restored.active).toBe(1);
+  });
+
+  test('the buttons care for the aquarium in view: the boy runs over and feeds only that one', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await advance(page, 1400);
+    expect(await page.evaluate(() => window.__aquarium!.buy('tank'))).toBe(true);
+    await advanceUntil(page, (s) => s.animals.length === 3, 20);
+    const eatenBefore = (await state(page)).tanks[0]!.animals.map((a) => a.eaten);
+    await page.click('[data-cmd="treat"]');
+    const fed = await advanceUntil(page, (s) => s.animals.some((a) => a.eaten > 0), 30);
+    expect(fed.boy.x).toBeGreaterThan(20);
+    expect(fed.tanks[0]!.animals.map((a) => a.eaten)).toEqual(eatenBefore);
+  });
+});
+
 test.describe('money', () => {
   test('sells an own animal after a second tap; older, well fed animals pay more @smoke', async ({ page }) => {
     await open(page);

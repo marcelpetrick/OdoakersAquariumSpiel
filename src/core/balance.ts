@@ -50,10 +50,21 @@ export const COINS_FOR = { pellet: 1, treat: 8 } as const;
 /** How much a piece fills an animal up. */
 export const FILL = { pellet: 0.15, treat: 0.5 } as const;
 
-/** The boy walks on the floor in front of the tank, along x. */
-export const ROOM = { minX: -15, maxX: 15 } as const;
 export const BOY_SPEED = 5;
-/** Where the boy stands for each place: at the tank he stays near his current spot. */
+/** For long walks between the aquariums he runs this many times faster. */
+export const BOY_RUN = { distance: 20, factor: 3 } as const;
+/**
+ * Further aquariums (F-32) stand to the right of the first one, this far apart in the room, each on
+ * its own table with its own tap. There is room for MAX_TANKS; each one costs more than the last.
+ */
+export const TANK_SPACING = 32;
+export const MAX_TANKS = 3;
+export const TANK_PRICES = [150, 300] as const;
+
+/**
+ * Where the boy stands for each place, for the first aquarium; the others add TANK_SPACING per
+ * aquarium, except the shop door on the far left. At a tank he stays near his current spot.
+ */
 export const STATIONS = { tankMinX: -6, tankMaxX: 6, tap: 13, door: -13.5, rest: 3 } as const;
 /** Seconds of work per task step. */
 export const WORK_SECONDS = { feed: 1, fetch: 1.2, clean: 2.5, pour: 2, shop: 1.5 } as const;
@@ -107,6 +118,8 @@ export const SHOP = {
   shell: { price: 15 },
   chest: { price: 30 },
   castle: { price: 40 },
+  /** The price of the next aquarium comes from TANK_PRICES; this is the first one. */
+  tank: { price: TANK_PRICES[0] },
 } as const;
 /**
  * Decorations have no limit in the shop (F-20). A save with more than this many is treated as

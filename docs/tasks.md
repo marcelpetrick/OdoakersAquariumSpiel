@@ -5,40 +5,40 @@ und den Tests, die sie absichern.
 
 ## Features (visions.md)
 
-| ID   | Anforderung                                | Stand | Seit   | Abgesichert durch                                                                                                                |
-| ---- | ------------------------------------------ | ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| F-01 | Aquarium                                   | ✅    | 0.11.0 | E2E `start › shows the aquarium …`, Screenshots                                                                                  |
-| F-02 | Drei Start-Eier                            | ✅    | 0.2.0  | `tests/eggs.test.ts`, E2E `start › shows the aquarium …`                                                                         |
-| F-03 | Krebs-Ei (rot)                             | ✅    | 0.2.0  | `tests/eggs.test.ts`, `src/render/animals.ts` (`eggMaterial`), Laden-Icon                                                        |
-| F-04 | Fisch-Ei (dunkelblau, grüner Punkt)        | ✅    | 0.2.0  | wie F-03                                                                                                                         |
-| F-05 | Schildkröten-Ei (hellblau, grüne Streifen) | ✅    | 0.2.0  | wie F-03                                                                                                                         |
-| F-06 | Junge als Spielfigur                       | ✅    | 0.4.0  | `tests/boy.test.ts`, E2E `caring › feeding …`, `controls › hotkeys …`                                                            |
-| F-07 | Füttern                                    | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › feeding …`                                                                                   |
-| F-08 | Geld durchs Füttern                        | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › feeding …`                                                                                   |
-| F-09 | Mehr Tiere durch Füttern                   | ✅    | 0.7.0  | `tests/breeding.test.ts`, E2E `caring › much food brings a new egg`                                                              |
-| F-10 | Wilde Krebse klauen                        | ✅    | 0.8.0  | `tests/crabs.test.ts`, E2E `caring › thief crabs …`                                                                              |
-| F-11 | Futtersorten                               | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › treats …`                                                                                    |
-| F-12 | Freies Schwimmen                           | ✅    | 0.3.0  | `tests/swim.test.ts`                                                                                                             |
-| F-13 | Einkaufen                                  | ✅    | 0.9.0  | `tests/shop.test.ts`, E2E `shop › …`, `caring › without food …`                                                                  |
-| F-14 | Putzen                                     | ✅    | 0.5.0  | `tests/care.test.ts`, E2E `caring › cleaning …`                                                                                  |
-| F-15 | Wasserwechsel                              | ✅    | 0.5.0  | `tests/care.test.ts`, E2E `caring › cleaning …`                                                                                  |
-| F-16 | Sand                                       | ✅    | 0.5.0  | `tests/care.test.ts`, Szene (`src/render/room.ts`)                                                                               |
-| F-17 | Touch-Bedienung                            | ✅    | 0.12.0 | E2E `start › every action has a big button …`, `controls › plays on a phone held upright`, `… held sideways`                     |
-| F-18 | Hotkeys                                    | ✅    | 0.12.0 | `tests/logic.test.ts`, E2E `controls › hotkeys …`                                                                                |
-| F-19 | Spielstand speichern                       | ✅    | 0.12.0 | `tests/save.test.ts`, E2E `saving › …`                                                                                           |
-| F-20 | Deko kaufen (ohne Grenze, hübsch)          | ✅    | 0.17.0 | `tests/shop.test.ts`, `tests/save.test.ts`, E2E `shop › buys food, eggs and decorations …`, `shop › decorations have no limit …` |
-| F-21 | Eier kaufen                                | ✅    | 0.9.0  | `tests/shop.test.ts`, E2E `shop › eggs bought in the shop hatch …`                                                               |
-| F-22 | Krebs-Farben                               | ✅    | 0.8.0  | `tests/crabs.test.ts`, Szene (hellrot/rot, freche Augenbrauen)                                                                   |
-| F-23 | Krebse vertreiben                          | ✅    | 0.8.0  | `tests/crabs.test.ts`, E2E `caring › thief crabs …`                                                                              |
-| F-24 | Traurig, dann tot                          | ✅    | 0.6.0  | `tests/mood.test.ts`, E2E `mood › …`                                                                                             |
-| F-25 | Niedliche Tiere                            | ✅    | 0.11.0 | Szene (`src/render/animals.ts`), Screenshots                                                                                     |
-| F-26 | Zoomen                                     | ✅    | 0.12.0 | `tests/logic.test.ts`, E2E `controls › zooms …`                                                                                  |
-| F-27 | Schönes Aquarium                           | ✅    | 0.11.0 | Szene (`src/render/room.ts`), Screenshots                                                                                        |
-| F-28 | Tiere verkaufen                            | ✅    | 0.15.0 | `tests/money.test.ts`, E2E `money › sells an own animal …`, `money › without animals …`                                          |
-| F-29 | Taschengeld                                | ✅    | 0.15.0 | `tests/money.test.ts`, E2E `money › pays a coin every ten seconds …`                                                             |
-| F-30 | Haie                                       | ✅    | 0.17.0 | `tests/sharks.test.ts`, E2E `sharks › left alone, the shark eats the fish …`                                                     |
-| F-31 | Blaues Haifutter                           | ✅    | 0.17.0 | `tests/sharks.test.ts`, E2E `sharks › a shark comes, blue food makes it swell …`                                                 |
-| F-32 | Weiteres Aquarium                          | ⏳    |        |                                                                                                                                  |
+| ID   | Anforderung                                | Stand | Seit   | Abgesichert durch                                                                                                                      |
+| ---- | ------------------------------------------ | ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| F-01 | Aquarium                                   | ✅    | 0.11.0 | E2E `start › shows the aquarium …`, Screenshots                                                                                        |
+| F-02 | Drei Start-Eier                            | ✅    | 0.2.0  | `tests/eggs.test.ts`, E2E `start › shows the aquarium …`                                                                               |
+| F-03 | Krebs-Ei (rot)                             | ✅    | 0.2.0  | `tests/eggs.test.ts`, `src/render/animals.ts` (`eggMaterial`), Laden-Icon                                                              |
+| F-04 | Fisch-Ei (dunkelblau, grüner Punkt)        | ✅    | 0.2.0  | wie F-03                                                                                                                               |
+| F-05 | Schildkröten-Ei (hellblau, grüne Streifen) | ✅    | 0.2.0  | wie F-03                                                                                                                               |
+| F-06 | Junge als Spielfigur                       | ✅    | 0.4.0  | `tests/boy.test.ts`, E2E `caring › feeding …`, `controls › hotkeys …`                                                                  |
+| F-07 | Füttern                                    | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › feeding …`                                                                                         |
+| F-08 | Geld durchs Füttern                        | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › feeding …`                                                                                         |
+| F-09 | Mehr Tiere durch Füttern                   | ✅    | 0.7.0  | `tests/breeding.test.ts`, E2E `caring › much food brings a new egg`                                                                    |
+| F-10 | Wilde Krebse klauen                        | ✅    | 0.8.0  | `tests/crabs.test.ts`, E2E `caring › thief crabs …`                                                                                    |
+| F-11 | Futtersorten                               | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › treats …`                                                                                          |
+| F-12 | Freies Schwimmen                           | ✅    | 0.3.0  | `tests/swim.test.ts`                                                                                                                   |
+| F-13 | Einkaufen                                  | ✅    | 0.9.0  | `tests/shop.test.ts`, E2E `shop › …`, `caring › without food …`                                                                        |
+| F-14 | Putzen                                     | ✅    | 0.5.0  | `tests/care.test.ts`, E2E `caring › cleaning …`                                                                                        |
+| F-15 | Wasserwechsel                              | ✅    | 0.5.0  | `tests/care.test.ts`, E2E `caring › cleaning …`                                                                                        |
+| F-16 | Sand                                       | ✅    | 0.5.0  | `tests/care.test.ts`, Szene (`src/render/room.ts`)                                                                                     |
+| F-17 | Touch-Bedienung                            | ✅    | 0.12.0 | E2E `start › every action has a big button …`, `controls › plays on a phone held upright`, `… held sideways`                           |
+| F-18 | Hotkeys                                    | ✅    | 0.12.0 | `tests/logic.test.ts`, E2E `controls › hotkeys …`                                                                                      |
+| F-19 | Spielstand speichern                       | ✅    | 0.12.0 | `tests/save.test.ts`, E2E `saving › …`                                                                                                 |
+| F-20 | Deko kaufen (ohne Grenze, hübsch)          | ✅    | 0.17.0 | `tests/shop.test.ts`, `tests/save.test.ts`, E2E `shop › buys food, eggs and decorations …`, `shop › decorations have no limit …`       |
+| F-21 | Eier kaufen                                | ✅    | 0.9.0  | `tests/shop.test.ts`, E2E `shop › eggs bought in the shop hatch …`                                                                     |
+| F-22 | Krebs-Farben                               | ✅    | 0.8.0  | `tests/crabs.test.ts`, Szene (hellrot/rot, freche Augenbrauen)                                                                         |
+| F-23 | Krebse vertreiben                          | ✅    | 0.8.0  | `tests/crabs.test.ts`, E2E `caring › thief crabs …`                                                                                    |
+| F-24 | Traurig, dann tot                          | ✅    | 0.6.0  | `tests/mood.test.ts`, E2E `mood › …`                                                                                                   |
+| F-25 | Niedliche Tiere                            | ✅    | 0.11.0 | Szene (`src/render/animals.ts`), Screenshots                                                                                           |
+| F-26 | Zoomen                                     | ✅    | 0.12.0 | `tests/logic.test.ts`, E2E `controls › zooms …`                                                                                        |
+| F-27 | Schönes Aquarium                           | ✅    | 0.11.0 | Szene (`src/render/room.ts`), Screenshots                                                                                              |
+| F-28 | Tiere verkaufen                            | ✅    | 0.15.0 | `tests/money.test.ts`, E2E `money › sells an own animal …`, `money › without animals …`                                                |
+| F-29 | Taschengeld                                | ✅    | 0.15.0 | `tests/money.test.ts`, E2E `money › pays a coin every ten seconds …`                                                                   |
+| F-30 | Haie                                       | ✅    | 0.17.0 | `tests/sharks.test.ts`, E2E `sharks › left alone, the shark eats the fish …`                                                           |
+| F-31 | Blaues Haifutter                           | ✅    | 0.17.0 | `tests/sharks.test.ts`, E2E `sharks › a shark comes, blue food makes it swell …`                                                       |
+| F-32 | Weiteres Aquarium                          | ✅    | 0.18.0 | `tests/tanks.test.ts`, E2E `aquariums › a further aquarium from the shop …`, `aquariums › the buttons care for the aquarium in view …` |
 
 ## Leitlinien für ein Kinderspiel (visions.md, Abschnitt 2)
 

@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { ALLOWANCE, MAX_PETS, MAX_SAVED_DECOR, SAND_Y, SHARK, TANK, TEMPER_SWITCH, THIEF_ARRIVAL } from './balance';
+import { ALLOWANCE, MAX_PETS, MAX_SAVED_DECOR, MAX_TANKS, SAND_Y, SHARK, TANK, TANK_SPACING, TEMPER_SWITCH, THIEF_ARRIVAL } from './balance';
 import { clamp } from './geometry';
-import { createGame, newBoy, type Animal, type DecorKind, type GameState, type Species } from './state';
+import { createGame, emptyTank, newBoy, viewOf, type Animal, type DecorKind, type GameState, type Species, type Tank } from './state';
 
 /**
  * Saving: a compact, versioned snapshot of what matters — animals, eggs, decorations, coins,
@@ -12,7 +12,8 @@ import { createGame, newBoy, type Animal, type DecorKind, type GameState, type S
  * about what it restores and strict about what it accepts: anything malformed means "no save".
  */
 
-export const SAVE_VERSION = 1;
+/** Version 2 holds several aquariums (F-32); version 1 saves had one and still load. */
+export const SAVE_VERSION = 2;
 export const SAVE_KEY = 'odoakers-aquarium/save';
 /** Seconds between two automatic saves. */
 export const AUTOSAVE_SECONDS = 5;
@@ -36,26 +37,34 @@ type DecorRow = [id: number, kind: string, x: number, z: number];
 /** `poisoned` is -1 for a healthy shark. */
 type SharkRow = [id: number, x: number, y: number, z: number, biteIn: number, poisoned: number];
 
+/** One aquarium. Version 1 saves had exactly one, with these fields at the top level. */
+interface TankData {
+  d: [number, number, number];
+  f: number;
+  ti: number;
+  a: AnimalRow[];
+  e: EggRow[];
+  o: DecorRow[];
+  /** Seconds until the next shark, and the sharks; missing in saves from before sharks existed. */
+  si?: number;
+  sh?: SharkRow[];
+}
+
 interface SaveData {
   v: number;
   s: number;
   t: number;
   c: number;
   k: [number, number, number];
-  d: [number, number, number];
-  f: number;
-  ti: number;
   n: number;
   b: number;
-  a: AnimalRow[];
-  e: EggRow[];
-  o: DecorRow[];
   /** Pocket money progress; missing in saves from before selling existed. */
   al?: number;
-  /** Blue shark food in stock, seconds until the next shark, and the sharks; missing in older saves. */
+  /** Blue shark food in stock; missing in saves from before sharks existed. */
   kb?: number;
-  si?: number;
-  sh?: SharkRow[];
+  /** The aquariums and the one in view (version 2). */
+  w: TankData[];
+  x: number;
 }
 
 const SPECIES_CODE: Record<Species, string> = { crab: 'c', fish: 'f', turtle: 't' };
@@ -65,20 +74,12 @@ const DECOR_KINDS: readonly DecorKind[] = ['castle', 'chest', 'plant', 'rock', '
 const r1 = (v: number): number => Math.round(v * 10) / 10;
 const r2 = (v: number): number => Math.round(v * 100) / 100;
 
-/** The game as a short JSON string. */
-export function encode(state: GameState): string {
-  const data: SaveData = {
-    v: SAVE_VERSION,
-    s: state.seed,
-    t: Math.round(state.time),
-    c: state.coins,
-    k: [state.stock.pellet, state.stock.treat, state.stock.red],
-    d: [r2(state.care.glass), r2(state.care.sand), r2(state.care.water)],
-    f: state.fed,
-    ti: Math.round(state.thiefIn),
-    n: state.nextId,
-    b: r1(state.boy.x),
-    a: state.animals
+function encodeTank(tank: Tank): TankData {
+  return {
+    d: [r2(tank.care.glass), r2(tank.care.sand), r2(tank.care.water)],
+    f: tank.fed,
+    ti: Math.round(tank.thiefIn),
+    a: tank.animals
       .filter((a) => a.deadFor === null && !a.leaving)
       .map((a) => [
         a.id,
@@ -94,14 +95,29 @@ export function encode(state: GameState): string {
         Math.round(a.age),
         a.eaten,
       ]),
-    e: state.eggs.map((e) => [e.id, SPECIES_CODE[e.species], r1(e.pos.x), r1(e.pos.z), r1(e.hatchIn)]),
-    o: state.decor.map((d) => [d.id, d.kind, r1(d.x), r1(d.z)]),
-    al: r1(state.allowance),
-    kb: state.stock.blue,
-    si: Math.round(state.sharkIn),
-    sh: state.sharks
+    e: tank.eggs.map((e) => [e.id, SPECIES_CODE[e.species], r1(e.pos.x), r1(e.pos.z), r1(e.hatchIn)]),
+    o: tank.decor.map((d) => [d.id, d.kind, r1(d.x), r1(d.z)]),
+    si: Math.round(tank.sharkIn),
+    sh: tank.sharks
       .filter((s) => !s.leaving)
       .map((s) => [s.id, r1(s.pos.x), r1(s.pos.y), r1(s.pos.z), Math.round(s.biteIn), s.poisoned === null ? -1 : r1(s.poisoned)]),
+  };
+}
+
+/** The game as a short JSON string. */
+export function encode(state: GameState): string {
+  const data: SaveData = {
+    v: SAVE_VERSION,
+    s: state.seed,
+    t: Math.round(state.time),
+    c: state.coins,
+    k: [state.stock.pellet, state.stock.treat, state.stock.red],
+    kb: state.stock.blue,
+    n: state.nextId,
+    b: r1(state.boy.x),
+    al: r1(state.allowance),
+    w: state.tanks.map(encodeTank),
+    x: state.active,
   };
   return JSON.stringify(data);
 }
@@ -156,51 +172,69 @@ function decodeAnimal(row: unknown): Animal {
   };
 }
 
-/** Parse a saved game, or return null for anything that is not a valid save of this version. */
+function decodeTank(raw: Partial<TankData>): Tank {
+  const tank = emptyTank();
+  const [glass, sand, water] = triple(raw.d, 0, 1);
+  tank.care = { glass, sand, water };
+  tank.fed = num(raw.f, 0);
+  tank.thiefIn = num(raw.ti, 0, THIEF_ARRIVAL.max);
+  tank.animals = list(raw.a, MAX_PETS + 10).map(decodeAnimal);
+  tank.eggs = list(raw.e, MAX_PETS).map((row) => {
+    const [id, sp, x, z, hatchIn] = list(row, 5);
+    return {
+      id: num(id, 0),
+      species: species(sp),
+      pos: { x: num(x, TANK.minX, TANK.maxX), y: SAND_Y, z: num(z, TANK.minZ, TANK.maxZ) },
+      hatchIn: num(hatchIn, 0),
+    };
+  });
+  tank.decor = list(raw.o, MAX_SAVED_DECOR).map((row) => {
+    const [id, kind, x, z] = list(row, 4);
+    const known = DECOR_KINDS.find((k) => k === kind);
+    if (!known) throw new Invalid('unknown decoration');
+    return { id: num(id, 0), kind: known, x: num(x, TANK.minX, TANK.maxX), z: num(z, TANK.minZ, TANK.maxZ) };
+  });
+  tank.sharkIn = raw.si === undefined ? SHARK.first : num(raw.si, 0, SHARK.arrival.max);
+  tank.sharks = list(raw.sh ?? [], MAX_SHARKS).map((row) => {
+    const [id, x, y, z, biteIn, poisoned] = list(row, 6);
+    const pos = { x: num(x, TANK.minX, TANK.maxX), y: num(y, SAND_Y, TANK.maxY), z: num(z, TANK.minZ, TANK.maxZ) };
+    const since = num(poisoned, -1);
+    return { id: num(id, 0), pos, target: { ...pos }, biteIn: num(biteIn, 0, SHARK.biteEvery), poisoned: since < 0 ? null : since, leaving: false };
+  });
+  return tank;
+}
+
+/**
+ * Parse a saved game, or return null for anything that is not a valid save. Version 1 (one
+ * aquarium, its fields at the top level) is still read.
+ */
 export function decode(text: string | null): GameState | null {
   if (!text) return null;
   try {
-    const raw = JSON.parse(text) as Partial<SaveData> | null;
-    if (!raw || typeof raw !== 'object' || raw.v !== SAVE_VERSION) return null;
+    const raw = JSON.parse(text) as (Partial<SaveData> & Partial<TankData>) | null;
+    if (!raw || typeof raw !== 'object' || (raw.v !== 1 && raw.v !== SAVE_VERSION)) return null;
     const state = createGame(num(raw.s, 0));
     const [pellet, treat, red] = triple(raw.k, 0, 999).map(Math.floor) as [number, number, number];
-    const [glass, sand, water] = triple(raw.d, 0, 1);
     state.time = num(raw.t, 0);
     state.coins = Math.floor(num(raw.c, 0, 1e6));
     state.stock = { pellet, treat, red, blue: raw.kb === undefined ? 0 : Math.floor(num(raw.kb, 0, 999)) };
-    state.care = { glass, sand, water };
-    state.fed = num(raw.f, 0);
-    state.thiefIn = num(raw.ti, 0, THIEF_ARRIVAL.max);
     state.allowance = raw.al === undefined ? 0 : num(raw.al, 0, ALLOWANCE.seconds);
     state.boy = newBoy();
-    state.boy.x = num(raw.b, -20, 20);
-    state.animals = list(raw.a, MAX_PETS + 10).map(decodeAnimal);
-    state.eggs = list(raw.e, MAX_PETS).map((row) => {
-      const [id, sp, x, z, hatchIn] = list(row, 5);
-      return {
-        id: num(id, 0),
-        species: species(sp),
-        pos: { x: num(x, TANK.minX, TANK.maxX), y: SAND_Y, z: num(z, TANK.minZ, TANK.maxZ) },
-        hatchIn: num(hatchIn, 0),
-      };
+    state.boy.x = num(raw.b, -20, 20 + (MAX_TANKS - 1) * TANK_SPACING);
+    const tanks = raw.v === 1 ? [raw] : list(raw.w, MAX_TANKS);
+    if (tanks.length === 0) throw new Invalid('no aquarium');
+    const decoded = tanks.map((t) => {
+      if (!t || typeof t !== 'object') throw new Invalid('not an aquarium');
+      return decodeTank(t);
     });
-    state.decor = list(raw.o, MAX_SAVED_DECOR).map((row) => {
-      const [id, kind, x, z] = list(row, 4);
-      const known = DECOR_KINDS.find((k) => k === kind);
-      if (!known) throw new Invalid('unknown decoration');
-      return { id: num(id, 0), kind: known, x: num(x, TANK.minX, TANK.maxX), z: num(z, TANK.minZ, TANK.maxZ) };
-    });
-    state.sharkIn = raw.si === undefined ? SHARK.first : num(raw.si, 0, SHARK.arrival.max);
-    state.sharks = list(raw.sh ?? [], MAX_SHARKS).map((row) => {
-      const [id, x, y, z, biteIn, poisoned] = list(row, 6);
-      const pos = { x: num(x, TANK.minX, TANK.maxX), y: num(y, SAND_Y, TANK.maxY), z: num(z, TANK.minZ, TANK.maxZ) };
-      const since = num(poisoned, -1);
-      return { id: num(id, 0), pos, target: { ...pos }, biteIn: num(biteIn, 0, SHARK.biteEvery), poisoned: since < 0 ? null : since, leaving: false };
-    });
-    const ids = [...state.animals, ...state.eggs, ...state.decor, ...state.sharks].map((item) => item.id);
+    state.tanks.splice(0, state.tanks.length, ...decoded);
+    state.active = raw.v === 1 ? 0 : Math.floor(num(raw.x, 0, decoded.length - 1));
+    const ids = decoded.flatMap((t) => [...t.animals, ...t.eggs, ...t.decor, ...t.sharks]).map((item) => item.id);
     const highest = Math.max(0, ...ids);
     state.nextId = Math.max(num(raw.n, 1), highest + 1);
-    return state;
+    const shown = decoded[state.active];
+    if (!shown) throw new Invalid('no aquarium in view');
+    return viewOf(state, shown);
   } catch {
     return null;
   }

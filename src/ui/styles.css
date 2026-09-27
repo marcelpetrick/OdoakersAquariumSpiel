@@ -224,6 +224,52 @@ body {
   }
 }
 
+/* Arrows to the other aquariums (F-32) */
+
+.tank-nav {
+  position: absolute;
+  inset: 45% 8px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.tank-nav[hidden] {
+  display: none;
+}
+
+.tank-nav .btn {
+  pointer-events: auto;
+  min-width: 64px;
+  min-height: 64px;
+  font-size: 1.6rem;
+}
+
+.tank-nav .btn:disabled {
+  visibility: hidden;
+}
+
+.tank-nav .btn.calling {
+  background: var(--sun);
+  animation: call 1s ease-in-out infinite alternate;
+}
+
+/* Read out to screen readers; the arrows' numbers show it on screen. */
+.tank-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes call {
+  to {
+    transform: scale(1.12);
+  }
+}
+
 /* Action bar at the bottom */
 
 .actions {
@@ -619,6 +665,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tank-nav .btn.calling,
   .coins.bump .icon,
   .coins .plus {
     animation: none;

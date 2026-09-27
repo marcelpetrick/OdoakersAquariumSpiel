@@ -11,57 +11,22 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Scene } from '@babylonjs/core/scene';
 import type { GameState } from '../core/state';
 import { clampZoom, ZOOM, zoomStep } from '../logic/zoom';
-import { AnimalView, EggView } from './animals';
-import { Sparkles } from './effects';
+import { TANK_SPACING } from '../core/balance';
 import { BoyView } from './boy';
-import { DecorView, FoodView } from './items';
-import { Kit, toWorld } from './kit';
+import { Sparkles } from './effects';
+import { Kit } from './kit';
 import { Room } from './room';
-import { SharkView } from './sharks';
+import { TankStand } from './tank';
 
-/** Keeps one view per game object: creates new ones, updates the rest, removes the gone. */
-class ViewSet<T extends { id: number }, V extends { dispose(): void }> {
-  readonly views = new Map<number, V>();
-
-  constructor(private readonly create: (item: T) => V) {}
-
-  sync(items: readonly T[], update: (view: V, item: T) => void): void {
-    const seen = new Set<number>();
-    for (const item of items) {
-      seen.add(item.id);
-      let view = this.views.get(item.id);
-      if (!view) {
-        view = this.create(item);
-        this.views.set(item.id, view);
-      }
-      update(view, item);
-    }
-    for (const [id, view] of this.views) {
-      if (seen.has(id)) continue;
-      view.dispose();
-      this.views.delete(id);
-    }
-  }
-
-  clear(): void {
-    for (const view of this.views.values()) view.dispose();
-    this.views.clear();
-  }
-}
-
-/** The 3D scene: a cosy room with the aquarium on a table, seen from the front. */
+/** The 3D scene: a cosy room with the aquariums on their tables, seen from the front. */
 export class World {
   readonly engine: Engine;
   readonly scene: Scene;
   readonly camera: ArcRotateCamera;
   private readonly kit: Kit;
-  private readonly room: Room;
   private boy: BoyView | null = null;
-  private readonly animals: ViewSet<GameState['animals'][number], AnimalView>;
-  private readonly eggs: ViewSet<GameState['eggs'][number], EggView>;
-  private readonly food: ViewSet<GameState['food'][number], FoodView>;
-  private readonly decor: ViewSet<GameState['decor'][number], DecorView>;
-  private readonly sharks: ViewSet<GameState['sharks'][number], SharkView>;
+  /** One stand per aquarium, created when the aquarium is bought. */
+  private readonly stands: TankStand[] = [];
   private readonly sparkles: Sparkles;
   private time = 0;
 
@@ -78,17 +43,8 @@ export class World {
     const sun = new DirectionalLight('sun', new Vector3(-0.3, -1, 0.6), this.scene);
     sun.intensity = 0.35;
     this.kit = new Kit(this.scene);
-    this.room = new Room(this.kit);
+    new Room(this.kit);
     this.sparkles = new Sparkles(this.kit);
-    this.animals = new ViewSet((a) => {
-      // A freshly hatched animal arrives with a sparkle; restored ones from a save do not.
-      if (a.age < 1 && !a.wild) this.sparkles.burst(toWorld(a.pos));
-      return new AnimalView(this.kit, a);
-    });
-    this.eggs = new ViewSet((e) => new EggView(this.kit, e));
-    this.food = new ViewSet((f) => new FoodView(this.kit, f));
-    this.decor = new ViewSet((d) => new DecorView(this.kit, d));
-    this.sharks = new ViewSet((s) => new SharkView(this.kit, s));
   }
 
   /**
@@ -133,45 +89,37 @@ export class World {
   render(state: GameState, dt: number): void {
     this.time += dt;
     const time = this.time;
-    this.room.update(state.care, time);
     this.sparkles.update(dt);
     this.boy ??= new BoyView(this.kit, state.boy);
     this.boy.update(state.boy, dt, time);
-    this.animals.sync(state.animals, (view, animal) => {
-      view.update(animal, dt, time);
+    state.tanks.forEach((tank, index) => {
+      const stand = (this.stands[index] ??= new TankStand(this.kit, index, this.sparkles));
+      stand.update(tank, dt, time);
     });
-    this.eggs.sync(state.eggs, (view, egg) => {
-      view.update(egg, time);
-    });
-    this.food.sync(state.food, (view, food) => {
-      view.update(food, time);
-    });
-    this.decor.sync(state.decor, (view) => {
-      view.update(time);
-    });
-    this.sharks.sync(state.sharks, (view, shark) => {
-      view.update(shark, dt, time);
-    });
+    // Glide over to the aquarium in view.
+    const target = this.camera.target;
+    target.x += (state.active * TANK_SPACING - target.x) * Math.min(1, dt * 4);
+    this.camera.setTarget(target);
     this.scene.render();
   }
 
-  /** Forget every view, e.g. after starting a new game. */
+  /** Forget every aquarium, e.g. after starting a new game. */
   reset(): void {
-    this.animals.clear();
-    this.eggs.clear();
-    this.food.clear();
-    this.decor.clear();
-    this.sharks.clear();
+    for (const stand of this.stands.splice(0)) stand.dispose();
   }
 
-  /** Counts of drawn objects, for the end-to-end tests. */
-  counts(): { animals: number; eggs: number; food: number; decor: number; sharks: number } {
-    return {
-      animals: this.animals.views.size,
-      eggs: this.eggs.views.size,
-      food: this.food.views.size,
-      decor: this.decor.views.size,
-      sharks: this.sharks.views.size,
-    };
+  /** Counts of drawn objects in all aquariums, for the end-to-end tests. */
+  counts(): { tanks: number; animals: number; eggs: number; food: number; decor: number; sharks: number } {
+    const total = { tanks: this.stands.length, animals: 0, eggs: 0, food: 0, decor: 0, sharks: 0 };
+    for (const stand of this.stands) {
+      const counts = stand.counts();
+      for (const key of ['animals', 'eggs', 'food', 'decor', 'sharks'] as const) total[key] += counts[key];
+    }
+    return total;
+  }
+
+  /** The camera's x, to check which aquarium is in view. */
+  get lookingAt(): number {
+    return this.camera.target.x;
   }
 }
