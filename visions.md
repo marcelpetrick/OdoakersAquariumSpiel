@@ -30,9 +30,26 @@ Diese Punkte sind Vorschläge und gelten, solange die Feature-Specs nichts ander
 _Wird mit den Eingaben des Auftraggebers gefüllt. Jede Spec bekommt eine ID (F-01, F-02, …),
 damit Umsetzung, Tests und die Abschlussprüfung darauf verweisen können._
 
-| ID  | Feature | Beschreibung | Akzeptanzkriterien |
-| --- | ------- | ------------ | ------------------ |
-| –   | –       | –            | –                  |
+| ID   | Feature                  | Beschreibung                                                                                                                                                              | Akzeptanzkriterien                                                                                         |
+| ---- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| F-01 | Aquarium                 | Das Spiel dreht sich um ein Aquarium.                                                                                                                                     | Nach dem Start ist ein Aquarium mit Wasser zu sehen.                                                       |
+| F-02 | Drei Start-Eier          | Zu Beginn liegen drei Eier im Aquarium, aus denen Tiere schlüpfen.                                                                                                        | Beim Spielstart sind genau drei Eier da, und aus jedem schlüpft ein Tier.                                  |
+| F-03 | Krebs-Ei                 | Rotes Ei; daraus schlüpft ein Krebs.                                                                                                                                      | Rotes Ei → roter Krebs.                                                                                    |
+| F-04 | Fisch-Ei                 | Dunkelblaues Ei mit einem grünen Punkt; daraus schlüpft ein Fisch.                                                                                                        | Dunkelblaues Ei mit grünem Punkt → Fisch.                                                                  |
+| F-05 | Schildkröten-Ei          | Grün-hellblaues Ei mit grünen Streifen; daraus schlüpft eine Schildkröte.                                                                                                 | Hellblaues Ei mit grünen Streifen → Schildkröte.                                                           |
+| F-06 | Junge als Spielfigur     | Der Spieler steuert einen Jungen, der zum Aquarium gehen kann.                                                                                                            | Der Junge lässt sich bewegen und bis zum Aquarium laufen.                                                  |
+| F-07 | Füttern                  | Am Aquarium kann der Junge die Tiere füttern.                                                                                                                             | Steht der Junge am Aquarium, kann er Futter hineingeben, und die Tiere fressen es.                         |
+| F-08 | Geld durchs Füttern      | Gefütterte Tiere geben Geld.                                                                                                                                              | Nach dem Fressen gibt es Geld; der Kontostand ist sichtbar.                                                |
+| F-09 | Mehr Tiere durch Füttern | Wer die Tiere viel füttert, bekommt mehr Tiere.                                                                                                                           | Ab einer bestimmten Futtermenge kommt ein neues Tier dazu.                                                 |
+| F-10 | Wilde Krebse             | Rote Krebse kommen von selbst ins Aquarium und klauen das Futter.                                                                                                         | Ohne Zutun des Spielers tauchen rote Krebse auf und fressen Futter weg, das für die anderen Tiere gedacht ist. |
+
+### Offene Fragen
+
+- Ist der Krebs aus dem roten Ei ein eigenes, braves Haustier, oder gehört er zu den
+  Futter-Dieben aus F-10?
+- Wofür wird das Geld ausgegeben (Futter, neue Eier, Deko fürs Aquarium)?
+- Kann man die klauenden Krebse vertreiben? Wenn ja, wie?
+- Ist das Wasser dunkelblau, oder beschreibt „alles dunkelblau“ nur das Fisch-Ei?
 
 ## 4. Technik (abgeleitet aus AlliumAssault)
 
