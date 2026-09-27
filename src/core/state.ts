@@ -94,6 +94,8 @@ export interface GameState extends Seeded {
   food: Food[];
   boy: Boy;
   care: Care;
+  /** Food eaten by the player's animals since the last laid egg, in BREED_WEIGHT points. */
+  fed: number;
   nextId: number;
 }
 
@@ -111,6 +113,11 @@ export function newBoy(): Boy {
   return { x: STATIONS.rest, task: null, steps: [], workLeft: 0, carry: 'none', queue: [] };
 }
 
+/** The player's own living animals plus their eggs; wild thieves do not count. */
+export function petCount(state: GameState): number {
+  return state.animals.filter((a) => !a.wild && a.deadFor === null).length + state.eggs.length;
+}
+
 /** A fresh game: an empty tank with three eggs on the sand — crab (red), fish and turtle. */
 export function createGame(seed: number = Date.now()): GameState {
   const state: GameState = {
@@ -123,6 +130,7 @@ export function createGame(seed: number = Date.now()): GameState {
     food: [],
     boy: newBoy(),
     care: { glass: 0, sand: 0, water: 0 },
+    fed: 0,
     nextId: 1,
   };
   const order: Species[] = ['crab', 'fish', 'turtle'];

@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { foodOf, requestTask, stepBoy } from './boy';
+import { stepBreeding } from './breeding';
 import { changeWater, clean, soilSand, stepCare } from './care';
 import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
@@ -88,5 +89,6 @@ export class Game {
     stepCare(this.state, dt);
     soilSand(this.state, stepEvents);
     stepMood(this.state, dt, emit);
+    stepBreeding(this.state, stepEvents, emit);
   }
 }

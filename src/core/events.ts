@@ -23,6 +23,8 @@ export type GameEvent =
   | { type: 'cleaned' }
   | { type: 'waterChanged' }
   | { type: 'moodChanged'; id: number; mood: Mood }
-  | { type: 'died'; id: number; species: Species };
+  | { type: 'died'; id: number; species: Species }
+  /** A well fed animal laid an egg. */
+  | { type: 'eggLaid'; id: number; species: Species };
 
 export type Emit = (event: GameEvent) => void;

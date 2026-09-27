@@ -77,3 +77,7 @@ export const RECOVER_RATE = 3;
 export const SAD_SPEED = 0.5;
 /** Seconds a dead animal takes to float up and fade away. */
 export const FADE_SECONDS = 4;
+
+/** Well fed animals lay an egg once they have eaten this much (a pellet counts 1, a treat 3). */
+export const BREED_POINTS = 12;
+export const BREED_WEIGHT = { pellet: 1, treat: 3 } as const;

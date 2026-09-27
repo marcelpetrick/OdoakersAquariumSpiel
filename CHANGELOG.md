@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.7.0] — 2026-09-27
+
+### Added
+
+- Breeding: feeding a lot makes a happy animal lay an egg of its own kind, which hatches after a while. Treats count triple; the tank holds at most twelve pets.
+
 ## [0.6.0] — 2026-09-27
 
 ### Added
