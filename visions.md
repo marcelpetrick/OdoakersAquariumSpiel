@@ -73,7 +73,8 @@ damit Umsetzung, Tests und die Abschlussprüfung darauf verweisen können._
 
 ### Offene Fragen
 
-- Ist das Wasser dunkelblau, oder beschreibt „alles dunkelblau“ nur das Fisch-Ei?
+Alle offenen Fragen stehen, jeweils mit der Annahme, mit der gebaut wird, im
+[Fragenkatalog](docs/FRAGENKATALOG.md).
 
 ## 4. Technik (abgeleitet aus AlliumAssault)
 

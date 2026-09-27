@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.1.1] — 2026-09-27
+
+### Added
+
+- `docs/FRAGENKATALOG.md`: open questions for the game's inventors, each with the assumption the game is built on.
+
 ## [0.1.0] — 2026-09-27
 
 ### Added
