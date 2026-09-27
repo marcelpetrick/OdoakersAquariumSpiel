@@ -43,9 +43,9 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 ## 4. Abschluss
 
 - [ ] Selbstprüfung aller Änderungen (Code-Review), Befunde beheben.
-- [ ] README knapp und übersichtlich: Pitch, Screenshots, Spielen, Schnellstart, Pipeline-Tabelle, Docker,
+- [x] README knapp und übersichtlich: Pitch, Screenshots, Spielen, Schnellstart, Pipeline-Tabelle, Docker,
       Skripte, Lizenz; neue Screenshots (Haie, mehrere Aquarien, Deko).
-- [ ] `AGENTS.md` und `docs/tasks.md` beschreiben die neuen Prüfungen.
+- [x] `AGENTS.md` und `docs/tasks.md` beschreiben die neuen Prüfungen.
 - [ ] Endabnahme gegen `visions.md`, `./localPipeline.sh --noRun` grün, CI und Docker grün.
 - [ ] Schönes Release: Minor-Version mit ausführlichen Release-Notizen (Highlights, Bilder, Spielhinweise
       für Eltern), Tag, Release-Workflow grün, ZIP und Image geprüft.

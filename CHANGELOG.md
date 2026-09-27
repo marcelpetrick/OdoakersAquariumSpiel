@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.7] — 2026-09-27
+
+### Changed
+
+- README rewritten short and scannable: pitch, screenshots up front, what a child does, quick start, one table for every pipeline stage, Docker, scripts, licence. The coverage badge shows the 95 % gate instead of a stale number.
+- New screenshots: a decorated tank, a shark on the hunt and a second aquarium; `npm run screenshots` plays with good care (and blue food for sharks) to get there.
+- `AGENTS.md` and `docs/tasks.md` list the new quality gates.
+
 ## [0.18.6] — 2026-09-27
 
 ### Added

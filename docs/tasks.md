@@ -68,3 +68,6 @@ und den Tests, die sie absichern.
 | Unit-, Integrations- und E2E-Tests                                              | ✅    | `tests/`, `e2e/`                                   |
 | GitHub-Release                                                                  | ✅    | `release.yml`, Tag `vX.Y.Z`                        |
 | Fragenkatalog als Markdown                                                      | ✅    | [`docs/FRAGENKATALOG.md`](FRAGENKATALOG.md)        |
+| ShellCheck, hadolint, actionlint in der Pipeline                                | ✅    | `npm run lint:sh`, Stufen `hadolint`, `actionlint` |
+| Barrierefreiheit geprüft                                                        | ✅    | axe-core, `npm run a11y`, Stufe `a11y`             |
+| Größenbudget, toter Code, Abhängigkeits-Audit                                   | ✅    | Stufen `budget`, `knip`, `audit`                   |
