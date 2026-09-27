@@ -36,9 +36,9 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 - [x] hadolint für das `Dockerfile` (übersprungen ohne Docker).
 - [x] actionlint auch lokal (übersprungen, wenn nicht installiert).
 - [x] Barrierefreiheit: axe-core in Playwright für Startbild, Laden, Verkaufen und Menü.
-- [ ] Größenbudget für `dist/` mit eigenem Skript.
+- [x] Größenbudget für `dist/` mit eigenem Skript.
 - [x] Toter Code und unbenutzte Abhängigkeiten (knip).
-- [ ] `npm audit --omit=dev --audit-level=high` als eigene Stufe (übersprungen ohne Netz).
+- [x] `npm audit --omit=dev --audit-level=high` als eigene Stufe (übersprungen ohne Netz).
 
 ## 4. Abschluss
 

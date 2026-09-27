@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.6] — 2026-09-27
+
+### Added
+
+- Pipeline stage `budget` (`npm run budget`, `scripts/bundle-budget.mjs`): dist/ may be at most 464 KiB gzipped and its largest script 1230 KiB, about 10 % above today.
+- Pipeline stage `audit`: `npm audit --omit=dev --audit-level=high`, skipped when the npm registry cannot be reached.
+
 ## [0.18.5] — 2026-09-27
 
 ### Added

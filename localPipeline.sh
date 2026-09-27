@@ -20,7 +20,9 @@
 #      else its pinned Docker image, else skipped
 #   5. Typecheck with tsc --noEmit, then knip for unused files, exports and dependencies
 #   6. Unit and integration tests with coverage; fails below 95 %
-#   7. Production build with Vite into dist/
+#   6a. npm audit of the runtime dependencies, failing on high or critical advisories
+#      (skipped when the registry cannot be reached)
+#   7. Production build with Vite into dist/, then its size budget (scripts/bundle-budget.mjs)
 #   8. End-to-end tests with Playwright in Google Chrome, then the accessibility checks
 #      (axe-core, fails on serious or critical violations)
 #   9. Docker image build, smoke test and the @smoke E2E tests against the container
@@ -175,7 +177,12 @@ lint_tool "actionlint" actionlint lint_workflows
 run_stage "typecheck" npm run typecheck
 run_stage "knip" npm run knip
 run_stage "coverage" npm run coverage
-run_stage "build" npm run build
+if npm ping >/dev/null 2>&1; then
+    run_stage "audit" npm audit --omit=dev --audit-level=high
+else
+    skip_stage "audit" "npm registry not reachable"
+fi
+run_stage "build" npm run build && run_stage "budget" npm run budget
 
 if [[ ${NO_E2E} -eq 1 ]]; then
     skip_stage "e2e" "--noE2E"
