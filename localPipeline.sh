@@ -16,6 +16,8 @@
 #   3. Lint: ESLint (type-checked), Prettier, Stylelint, markdownlint, SPDX headers,
 #      and ShellCheck over this script and scripts/*.sh
 #   4. REUSE compliance with the official tool (skipped when uv is missing)
+#   4a. hadolint for the Dockerfile and actionlint for the workflows: the installed tool,
+#      else its pinned Docker image, else skipped
 #   5. Typecheck with tsc --noEmit
 #   6. Unit and integration tests with coverage; fails below 95 %
 #   7. Production build with Vite into dist/
@@ -48,6 +50,8 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly PROJECT_ROOT
 readonly LOG_DIR="${PROJECT_ROOT}/.localPipeline"
 readonly IMAGE_TAG="odoakers-aquarium:pipeline"
+readonly HADOLINT_IMAGE="hadolint/hadolint:v2.15.1"
+readonly ACTIONLINT_IMAGE="rhysd/actionlint:1.7.12"
 
 NO_RUN=0
 NO_DOCKER=0
@@ -123,6 +127,35 @@ check_prerequisites() {
     [[ ${major} -ge 24 ]] || { echo "Node.js 24 or newer required"; return 1; }
 }
 
+have_docker() {
+    command -v docker >/dev/null && docker info >/dev/null 2>&1
+}
+
+lint_dockerfile() {
+    if command -v hadolint >/dev/null; then
+        hadolint Dockerfile
+    else
+        docker run --rm -i "${HADOLINT_IMAGE}" <Dockerfile
+    fi
+}
+
+lint_workflows() {
+    if command -v actionlint >/dev/null; then
+        actionlint -color
+    else
+        docker run --rm -v "${PROJECT_ROOT}:/repo" --workdir /repo "${ACTIONLINT_IMAGE}" -color
+    fi
+}
+
+# lint_tool <stage> <tool> <function>: run a linter that may come as a binary or a Docker image.
+lint_tool() {
+    if command -v "$2" >/dev/null || have_docker; then
+        run_stage "$1" "$3"
+    else
+        skip_stage "$1" "neither $2 nor Docker available"
+    fi
+}
+
 # Serve the image on a free port, check page, asset, /healthz and non-root, then run @smoke E2E tests.
 docker_smoke() {
     ./scripts/docker-smoke.sh "${IMAGE_TAG}" --e2e
@@ -136,6 +169,8 @@ if command -v uvx >/dev/null; then
 else
     skip_stage "reuse" "uv not installed"
 fi
+lint_tool "hadolint" hadolint lint_dockerfile
+lint_tool "actionlint" actionlint lint_workflows
 run_stage "typecheck" npm run typecheck
 run_stage "coverage" npm run coverage
 run_stage "build" npm run build
@@ -150,7 +185,7 @@ if [[ ${NO_DOCKER} -eq 1 ]]; then
     skip_stage "docker" "--noDocker"
 elif [[ ! -f Dockerfile ]]; then
     skip_stage "docker" "no Dockerfile yet"
-elif ! command -v docker >/dev/null || ! docker info >/dev/null 2>&1; then
+elif ! have_docker; then
     skip_stage "docker" "Docker not available"
 else
     run_stage "docker build" docker build -t "${IMAGE_TAG}" . && run_stage "docker smoke" docker_smoke

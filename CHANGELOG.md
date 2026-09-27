@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.4] — 2026-09-27
+
+### Added
+
+- Pipeline stages `hadolint` (Dockerfile) and `actionlint` (workflows), so a local run checks what CI checks. Each uses the installed tool, else its pinned Docker image, and is skipped when neither is there.
+
+### Fixed
+
+- The Docker health check uses the JSON form hadolint asks for (DL3025).
+
 ## [0.18.3] — 2026-09-27
 
 ### Added

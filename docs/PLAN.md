@@ -33,8 +33,8 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 ## 3. Qualitätskontrolle in der Pipeline
 
 - [x] shellcheck für `localPipeline.sh` und `scripts/*.sh` (`npm run lint:sh`).
-- [ ] hadolint für das `Dockerfile` (übersprungen ohne Docker).
-- [ ] actionlint auch lokal (übersprungen, wenn nicht installiert).
+- [x] hadolint für das `Dockerfile` (übersprungen ohne Docker).
+- [x] actionlint auch lokal (übersprungen, wenn nicht installiert).
 - [ ] Barrierefreiheit: axe-core in Playwright für Startbild, Laden, Verkaufen und Menü.
 - [ ] Größenbudget für `dist/` mit eigenem Skript.
 - [ ] Toter Code und unbenutzte Abhängigkeiten (knip).
