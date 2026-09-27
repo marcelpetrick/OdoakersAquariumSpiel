@@ -19,6 +19,8 @@ export type GameEvent =
   /** The boy finished a task. `ok` is false when there was nothing to do it with (e.g. no food). */
   | { type: 'taskDone'; task: Task; ok: boolean }
   /** The stock of this food is empty: time to go shopping. */
-  | { type: 'noStock'; food: FoodKind };
+  | { type: 'noStock'; food: FoodKind }
+  | { type: 'cleaned' }
+  | { type: 'waterChanged' };
 
 export type Emit = (event: GameEvent) => void;

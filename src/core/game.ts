@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { foodOf, requestTask, stepBoy } from './boy';
+import { changeWater, clean, soilSand, stepCare } from './care';
 import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
 import { dropFood, stepFood } from './food';
@@ -63,6 +64,8 @@ export class Game {
 
   /** The effect of a task the boy has just finished at `x`. */
   private perform(task: Task, x: number, emit: (e: GameEvent) => void): boolean {
+    if (task === 'clean') clean(this.state, emit);
+    if (task === 'water') changeWater(this.state, emit);
     const food = foodOf(task);
     if (!food) return true;
     if (this.feed(food, x)) return true;
@@ -71,7 +74,9 @@ export class Game {
   }
 
   private step(dt: number): void {
+    const stepEvents: GameEvent[] = [];
     const emit = (event: GameEvent): void => {
+      stepEvents.push(event);
       this.events.push(event);
     };
     this.state.time += dt;
@@ -79,5 +84,7 @@ export class Game {
     stepEggs(this.state, dt, emit);
     stepFood(this.state, dt, emit);
     stepAnimals(this.state, dt, emit);
+    stepCare(this.state, dt);
+    soilSand(this.state, stepEvents);
   }
 }

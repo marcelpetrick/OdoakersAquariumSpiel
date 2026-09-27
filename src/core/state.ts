@@ -46,9 +46,9 @@ export interface Egg {
 }
 
 /** Something the player asks the boy to do. */
-export type Task = 'feed' | 'treat' | 'red' | 'shop';
+export type Task = 'clean' | 'feed' | 'red' | 'shop' | 'treat' | 'water';
 /** What the boy holds while he works; the renderer draws it in his hands. */
-export type Carry = 'none' | 'food' | 'treat' | 'red' | 'bag';
+export type Carry = 'bag' | 'bucket' | 'food' | 'none' | 'red' | 'sponge' | 'treat';
 
 export interface Boy {
   x: number;
@@ -61,6 +61,13 @@ export interface Boy {
   carry: Carry;
   /** Tasks waiting after the current one. */
   queue: Task[];
+}
+
+/** How dirty each part of the tank is: 0 = sparkling clean, 1 = filthy. */
+export interface Care {
+  glass: number;
+  sand: number;
+  water: number;
 }
 
 export interface Stock {
@@ -79,6 +86,7 @@ export interface GameState extends Seeded {
   eggs: Egg[];
   food: Food[];
   boy: Boy;
+  care: Care;
   nextId: number;
 }
 
@@ -107,6 +115,7 @@ export function createGame(seed: number = Date.now()): GameState {
     eggs: [],
     food: [],
     boy: newBoy(),
+    care: { glass: 0, sand: 0, water: 0 },
     nextId: 1,
   };
   const order: Species[] = ['crab', 'fish', 'turtle'];

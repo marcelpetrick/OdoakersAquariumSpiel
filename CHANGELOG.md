@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.5.0] — 2026-09-27
+
+### Added
+
+- Care: the glass grows algae, the sand gets mucky (faster with rotting food) and the water turns cloudy over time.
+- Cleaning: the boy scrubs glass and sand with a sponge. Fresh water: he fills a bucket at the tap and pours it into the tank.
+
 ## [0.4.0] — 2026-09-27
 
 ### Added

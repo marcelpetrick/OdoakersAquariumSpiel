@@ -59,3 +59,8 @@ export const STATIONS = { tankMinX: -6, tankMaxX: 6, tap: 13, door: -13.5, rest:
 export const WORK_SECONDS = { feed: 1, fetch: 1.2, clean: 2.5, pour: 2, shop: 1.5 } as const;
 /** How many tasks the boy remembers; more taps are ignored until he catches up. */
 export const MAX_QUEUE = 3;
+
+/** Seconds until the glass, the sand and the water are completely dirty when nobody cares. */
+export const DIRT_SECONDS = { glass: 180, sand: 240, water: 360 } as const;
+/** Rotting food dirties the sand this much per piece. */
+export const ROT_DIRT = 0.03;

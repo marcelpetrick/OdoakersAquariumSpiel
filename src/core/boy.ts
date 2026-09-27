@@ -19,7 +19,18 @@ export function plan(task: Task, boyX: number): Boy['steps'] {
   const carry: Record<FoodKind, Carry> = { pellet: 'food', treat: 'treat', red: 'red' };
   const food = foodOf(task);
   if (food) return [{ x: atTank, seconds: WORK_SECONDS.feed, carry: carry[food] }];
-  return [{ x: STATIONS.door, seconds: WORK_SECONDS.shop, carry: 'bag' }];
+  switch (task) {
+    case 'clean':
+      return [{ x: atTank, seconds: WORK_SECONDS.clean, carry: 'sponge' }];
+    case 'water':
+      // Fill the bucket at the tap first, then pour it in at the tank.
+      return [
+        { x: STATIONS.tap, seconds: WORK_SECONDS.fetch, carry: 'bucket' },
+        { x: STATIONS.tankMaxX, seconds: WORK_SECONDS.pour, carry: 'bucket' },
+      ];
+    default:
+      return [{ x: STATIONS.door, seconds: WORK_SECONDS.shop, carry: 'bag' }];
+  }
 }
 
 /** Ask the boy to do something. Returns false when he already has too much to do. */
