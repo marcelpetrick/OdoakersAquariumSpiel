@@ -12,9 +12,10 @@ import { Scene } from '@babylonjs/core/scene';
 import type { GameState } from '../core/state';
 import { clampZoom, ZOOM, zoomStep } from '../logic/zoom';
 import { AnimalView, EggView } from './animals';
+import { Sparkles } from './effects';
 import { BoyView } from './boy';
 import { DecorView, FoodView } from './items';
-import { Kit } from './kit';
+import { Kit, toWorld } from './kit';
 import { Room } from './room';
 
 /** Keeps one view per game object: creates new ones, updates the rest, removes the gone. */
@@ -59,6 +60,7 @@ export class World {
   private readonly eggs: ViewSet<GameState['eggs'][number], EggView>;
   private readonly food: ViewSet<GameState['food'][number], FoodView>;
   private readonly decor: ViewSet<GameState['decor'][number], DecorView>;
+  private readonly sparkles: Sparkles;
   private time = 0;
 
   constructor(canvas: HTMLCanvasElement) {
@@ -75,7 +77,12 @@ export class World {
     sun.intensity = 0.35;
     this.kit = new Kit(this.scene);
     this.room = new Room(this.kit);
-    this.animals = new ViewSet((a) => new AnimalView(this.kit, a));
+    this.sparkles = new Sparkles(this.kit);
+    this.animals = new ViewSet((a) => {
+      // A freshly hatched animal arrives with a sparkle; restored ones from a save do not.
+      if (a.age < 1 && !a.wild) this.sparkles.burst(toWorld(a.pos));
+      return new AnimalView(this.kit, a);
+    });
     this.eggs = new ViewSet((e) => new EggView(this.kit, e));
     this.food = new ViewSet((f) => new FoodView(this.kit, f));
     this.decor = new ViewSet((d) => new DecorView(this.kit, d));
@@ -124,6 +131,7 @@ export class World {
     this.time += dt;
     const time = this.time;
     this.room.update(state.care, time);
+    this.sparkles.update(dt);
     this.boy ??= new BoyView(this.kit, state.boy);
     this.boy.update(state.boy, dt, time);
     this.animals.sync(state.animals, (view, animal) => {

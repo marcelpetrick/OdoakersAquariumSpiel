@@ -106,6 +106,12 @@ export class AnimalView {
     return material;
   }
 
+  /** Rosy cheeks on both sides, for extra cuteness. */
+  private cheeks(parent: TransformNode, at: [number, number, number], size: number, spread: number): void {
+    const blush = this.kit.mat('cheek', Color3.FromHexString('#ff8fb1'), 0.5);
+    for (const side of [-1, 1]) this.kit.sphere('cheek', parent, [size, size * 0.6, size * 0.3], [at[0], at[1], at[2] + side * spread], blush);
+  }
+
   private buildFish(id: number): void {
     const kit = this.kit;
     const skin = this.tint(`fish-${id}`, COLORS.fish);
@@ -121,6 +127,7 @@ export class AnimalView {
     kit.sphere('top-fin', this.body, [0.6, 0.35, 0.08], [-0.1, 0.5, 0], spot);
     this.wiggle.push({ node: tail, axis: 'y', speed: 8, amount: 0.5, phase: id });
     kit.eyes(this.body, [0.42, 0.16, 0], 0.3, 0.26);
+    this.cheeks(this.body, [0.42, -0.1, 0], 0.18, 0.3);
     for (const side of [-1, 1]) {
       const mouth = kit.mouth(this.body, [0.62, -0.18, side * 0.26], 0.22);
       mouth.rotation.y = Math.PI / 2;
@@ -146,6 +153,7 @@ export class AnimalView {
     head.position.set(1.05, 0.12, 0);
     kit.sphere('head', head, [0.7, 0.62, 0.62], [0, 0, 0], skin);
     kit.eyes(head, [0.18, 0.12, 0], 0.26, 0.24);
+    this.cheeks(head, [0.12, -0.1, 0], 0.16, 0.28);
     for (const side of [-1, 1]) {
       const mouth = kit.mouth(head, [0.2, -0.12, side * 0.25], 0.2);
       mouth.rotation.y = Math.PI / 2;
@@ -186,6 +194,7 @@ export class AnimalView {
       }
     }
     kit.eyes(this.body, [0.25, 0.8, 0], 0.26, 0.22);
+    this.cheeks(this.body, [0.45, 0.2, 0], 0.18, 0.3);
     const mouth = kit.mouth(this.body, [0.52, 0.08, 0], 0.3);
     this.mouths.push(mouth);
     // Thieves get cheeky slanted eyebrows, so children can tell them apart at a glance.

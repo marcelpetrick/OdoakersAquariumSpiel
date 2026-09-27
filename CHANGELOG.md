@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.0] — 2026-09-27
+
+### Added
+
+- Prettier tank: light dancing on the sand, a glittering water surface, a painted underwater backdrop with light rays, seaweed and rocks, and swaying starter plants and stones.
+- Cute details: rosy cheeks on every animal and a golden sparkle when an egg hatches.
+- Cosy room: a window with sky, sun and clouds, a fish picture on the wall and a round striped rug.
+
 ## [0.15.2] — 2026-09-27
 
 ### Added

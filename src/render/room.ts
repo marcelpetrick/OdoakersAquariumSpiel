@@ -8,6 +8,7 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { SAND_Y, STATIONS, TANK } from '../core/balance';
 import type { Care } from '../core/state';
 import { COLORS, type Kit, TANK_BASE } from './kit';
+import { Scenery } from './scenery';
 
 const GLASS = 0.15;
 const WIDTH = TANK.maxX - TANK.minX + GLASS * 2;
@@ -20,6 +21,7 @@ export class Room {
   private readonly sand: StandardMaterial;
   private readonly algae: Mesh;
   private readonly bubbles: Mesh[] = [];
+  private readonly scenery: Scenery;
 
   constructor(private readonly kit: Kit) {
     const scene = kit.scene;
@@ -29,6 +31,7 @@ export class Room {
     this.buildTable(root);
     this.buildDoor(root);
     this.buildTap(root);
+    this.scenery = new Scenery(kit);
 
     const tank = new TransformNode('tank', scene);
     tank.parent = root;
@@ -119,6 +122,7 @@ export class Room {
 
   /** Dirt shows as algae on the glass, darker sand and greenish, cloudy water. */
   update(care: Care, time: number): void {
+    this.scenery.update(time);
     this.water.diffuseColor = Color3.Lerp(COLORS.water, COLORS.murk, care.water);
     this.water.emissiveColor = this.water.diffuseColor.scale(0.35 * (1 - care.water * 0.6));
     this.water.alpha = 0.3 + care.water * 0.3;
