@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.10.1] — 2026-09-27
+
+### Added
+
+- Interface logic without DOM: German texts with an English catalogue (`?lang=en`), hotkeys F/L/R/P/W/E/M/+/−/Esc, status bar model with warnings, event hints and zoom limits.
+
 ## [0.10.0] — 2026-09-27
 
 ### Added
