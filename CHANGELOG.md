@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.13.3] — 2026-09-27
+
+### Fixed
+
+- CI and release workflows pin `astral-sh/setup-uv` to v10.2.0; the action publishes no floating `v10` tag.
+
 ## [0.13.2] — 2026-09-27
 
 ### Added
