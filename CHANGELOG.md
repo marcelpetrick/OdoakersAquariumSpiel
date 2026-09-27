@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.13.4] — 2026-09-27
+
+### Added
+
+- Vision: selling animals (F-28) and pocket money every ten seconds (F-29).
+
 ## [0.13.3] — 2026-09-27
 
 ### Fixed

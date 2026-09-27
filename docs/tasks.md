@@ -34,6 +34,8 @@ und den Tests, die sie absichern.
 | F-25 | Niedliche Tiere                            | ✅    | 0.11.0 | Szene (`src/render/animals.ts`), Screenshots                                   |
 | F-26 | Zoomen                                     | ✅    | 0.12.0 | `tests/logic.test.ts`, E2E `controls › zooms …`                                |
 | F-27 | Schönes Aquarium                           | ✅    | 0.11.0 | Szene (`src/render/room.ts`), Screenshots                                      |
+| F-28 | Tiere verkaufen                            | ⏳    | –      |                                                                                |
+| F-29 | Taschengeld                                | ⏳    | –      |                                                                                |
 
 ## Leitlinien für ein Kinderspiel (visions.md, Abschnitt 2)
 
