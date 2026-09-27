@@ -2,6 +2,56 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.19.0] — 2026-09-27
+
+**Sharks, blue shark food, as many pretty decorations as you like, and more aquariums**, all wished
+for by the game's young inventors. This release sums up 0.16.6 to 0.18.8.
+
+![A shark swims into the aquarium](https://raw.githubusercontent.com/marcelpetrick/OdoakersAquariumSpiel/v0.19.0/docs/screenshots/shark.png)
+
+### Highlights
+
+- 🦈 **Sharks (F-30):** now and then a shark swims in, circles for a while and then eats a fish.
+  Turtles and crabs are safe. A warning says in time what to do.
+- 🔵 **Blue shark food (F-31):** 20 coins, its own button (key `H`). The shark swells, shrinks and floats
+  belly up; the shop pays 30 coins for it.
+- 🏰 **Decorations without a limit (F-20):** a castle with towers, flags and bubbles, flowering plants,
+  a shell with a pearl, an open treasure chest, a rock with moss and a starfish. Hundreds of them
+  still run smoothly.
+- 🐠 **More aquariums (F-32):** in the shop for 150, then 300 coins. The new tank stands next to the
+  first and starts with three eggs; the ◀ ▶ arrows switch. Every tank lives on, and a blinking arrow
+  calls for help.
+- 🦀 **Crabs in the shop** show their real colour: light red and nice, or red and cheeky. The own crab
+  is now mostly cheeky, as the inventors wanted.
+
+![The second aquarium](https://raw.githubusercontent.com/marcelpetrick/OdoakersAquariumSpiel/v0.19.0/docs/screenshots/tanks.png)
+
+### For parents
+
+- Still no game over, no ads, no tracking and no external requests. The game is German; add
+  `?lang=en` for English.
+- Old saves keep working and load as one aquarium.
+- `prefers-reduced-motion` now calms the 3D scene too.
+- Better contrast and keyboard order, checked with axe-core.
+
+### Quality
+
+- New pipeline stages, the same locally and in CI: ShellCheck, hadolint, actionlint, knip,
+  `npm audit`, a bundle size budget and accessibility checks (axe-core).
+- 112 unit tests (99.9 % statements, 97.6 % branches; the gate is 95 %), 36 end-to-end tests and 3
+  accessibility tests.
+- A self-review found seven bugs and all are fixed. One example: queued tasks could end up in the
+  wrong aquarium.
+
+### Play
+
+```bash
+docker run --rm -p 8080:8080 ghcr.io/marcelpetrick/odoakersaquariumspiel:0.19.0
+```
+
+Or unpack `odoakers-aquarium-v0.19.0.zip` and serve it from any web server. Every intermediate
+version is described in [`CHANGELOG.md`](https://github.com/marcelpetrick/OdoakersAquariumSpiel/blob/v0.19.0/CHANGELOG.md).
+
 ## [0.18.8] — 2026-09-27
 
 ### Fixed

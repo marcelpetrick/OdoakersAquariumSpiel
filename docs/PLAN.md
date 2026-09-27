@@ -1,6 +1,6 @@
 # Plan
 
-Stand: 2026-09-27. F-01 bis F-29 sind umgesetzt (siehe [`docs/tasks.md`](tasks.md)). Neu dazu kommen
+Stand: 2026-09-27. F-01 bis F-32 sind umgesetzt (siehe [`docs/tasks.md`](tasks.md)). Neu dazu kommen
 die Wünsche der Spielerfinder vom 2026-09-27 (F-30 bis F-32 in [`visions.md`](../visions.md)) und die
 Befunde der Endprüfung. Am Ende steht ein schönes Release.
 
@@ -46,6 +46,6 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 - [x] README knapp und übersichtlich: Pitch, Screenshots, Spielen, Schnellstart, Pipeline-Tabelle, Docker,
       Skripte, Lizenz; neue Screenshots (Haie, mehrere Aquarien, Deko).
 - [x] `AGENTS.md` und `docs/tasks.md` beschreiben die neuen Prüfungen.
-- [ ] Endabnahme gegen `visions.md`, `./localPipeline.sh --noRun` grün, CI und Docker grün.
+- [x] Endabnahme gegen `visions.md`, `./localPipeline.sh --noRun` grün, CI und Docker grün.
 - [ ] Schönes Release: Minor-Version mit ausführlichen Release-Notizen (Highlights, Bilder, Spielhinweise
       für Eltern), Tag, Release-Workflow grün, ZIP und Image geprüft.
