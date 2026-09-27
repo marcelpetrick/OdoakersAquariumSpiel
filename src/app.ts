@@ -197,6 +197,8 @@ export class App {
         break;
       case 'prevTank':
       case 'nextTank':
+        // Not behind an open shop: what is bought or sold there belongs to the aquarium it was opened for.
+        if (this.view.dialogOpen) break;
         this.game.show(this.game.state.active + (command === 'prevTank' ? -1 : 1));
         break;
     }

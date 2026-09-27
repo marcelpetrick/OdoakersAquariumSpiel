@@ -445,7 +445,10 @@ export class View {
     nav.hidden = model.tank.count < 2;
     if (nav.hidden) return;
     const { index, count } = model.tank;
-    query('.tank-label', nav).textContent = t('hud.tank', { n: index + 1, count });
+    // Only on a change: the label is read out (aria-live), and a new text node would be read again.
+    const label = query('.tank-label', nav);
+    const text = t('hud.tank', { n: index + 1, count });
+    if (label.textContent !== text) label.textContent = text;
     const prev = query('[data-cmd="prevTank"]', nav) as HTMLButtonElement;
     const next = query('[data-cmd="nextTank"]', nav) as HTMLButtonElement;
     prev.disabled = index === 0;

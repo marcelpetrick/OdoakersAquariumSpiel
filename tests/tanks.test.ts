@@ -90,6 +90,19 @@ describe('further aquariums', () => {
     expect(events.some((e) => e.type === 'ate' && e.tank === 0)).toBe(false);
   });
 
+  it('a queued task stays with the aquarium it was asked for, even after switching or buying', () => {
+    const game = rich();
+    game.state.care.glass = 1;
+    game.request('feed');
+    game.request('clean');
+    game.buy('tank');
+    game.advance(40);
+    // Aquarium 1 was cleaned (and has only begun to get dirty again).
+    expect(game.tank(0).care.glass).toBeLessThan(0.5);
+    const cleaned = game.drainEvents().filter((e) => e.type === 'cleaned');
+    expect(cleaned.map((e) => e.tank)).toEqual([0]);
+  });
+
   it('he runs the long way between aquariums', () => {
     const game = rich();
     game.buy('tank');

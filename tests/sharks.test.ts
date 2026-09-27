@@ -118,6 +118,29 @@ describe('sharks', () => {
     expect(decode(encode(game.state))!.sharks.map((s) => s.id)).toEqual([shark.id]);
   });
 
+  it('the next shark waits its full time after the last one is gone, however long that took', () => {
+    const game = hatched();
+    const shark = spawnShark(game.state);
+    shark.poisoned = 99;
+    game.state.sharkIn = 5;
+    run(game, SHARK.arrival.max);
+    expect(game.state.sharkIn).toBe(5);
+    game.sell(shark.id);
+    const events = run(game, 4);
+    expect(events.some((e) => e.type === 'sharkArrived')).toBe(false);
+    expect(run(game, 2).some((e) => e.type === 'sharkArrived')).toBe(true);
+  });
+
+  it('blue food is not wasted where no shark hunts', () => {
+    const game = hatched();
+    game.state.stock.blue = 1;
+    expect(game.request('blue')).toBe(false);
+    expect(game.drainEvents()).toContainEqual({ type: 'noShark' });
+    expect(game.state.stock.blue).toBe(1);
+    spawnShark(game.state).poisoned = 0;
+    expect(game.request('blue')).toBe(false);
+  });
+
   it('only a dead shark can be sold, and the other animals do not touch blue food', () => {
     const game = hatched();
     const shark = spawnShark(game.state);

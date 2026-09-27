@@ -77,8 +77,11 @@ export const COLORS = {
  * where the rules send them, but nothing wiggles, bobs, sways, bubbles or sparkles for show.
  */
 export function stillness(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return calm?.matches ?? false;
 }
+
+/** Asked once and kept up to date by the browser, since every frame wants to know. */
+const calm = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 
 /** Materials by name, so hundreds of meshes share a handful of them. */
 export class Kit {

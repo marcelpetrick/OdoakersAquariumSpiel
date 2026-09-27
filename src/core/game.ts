@@ -67,8 +67,9 @@ export class Game {
   }
 
   /**
-   * Ask the boy to do a task. Food tasks are refused straight away (with a `noStock` event) when
-   * that food has run out, so the interface can point at the shop.
+   * Ask the boy to do a task in the aquarium in view. Food tasks are refused straight away (with a
+   * `noStock` event) when that food has run out, so the interface can point at the shop; blue food
+   * is refused (`noShark`) when no shark hunts there, so a tap never wastes 20 coins.
    */
   request(task: Task): boolean {
     const food = foodOf(task);
@@ -76,7 +77,11 @@ export class Game {
       this.events.push({ type: 'noStock', food });
       return false;
     }
-    return requestTask(this.state.boy, task);
+    if (food === 'blue' && !this.state.sharks.some((s) => s.poisoned === null)) {
+      this.events.push({ type: 'noShark' });
+      return false;
+    }
+    return requestTask(this.state.boy, task, this.home.active);
   }
 
   /**
@@ -97,7 +102,7 @@ export class Game {
   buy(item: ShopItem): boolean {
     if (!buy(this.state, item, (e) => this.events.push(e))) return false;
     const boy = this.state.boy;
-    if (boy.task !== 'shop' && !boy.queue.includes('shop')) requestTask(boy, 'shop');
+    if (boy.task !== 'shop' && !boy.queue.includes('shop')) requestTask(boy, 'shop', this.home.active);
     return true;
   }
 
@@ -108,7 +113,7 @@ export class Game {
   sell(id: number): number {
     const coins = sell(this.state, id, (e) => this.events.push(e));
     const boy = this.state.boy;
-    if (coins > 0 && boy.task !== 'shop' && !boy.queue.includes('shop')) requestTask(boy, 'shop');
+    if (coins > 0 && boy.task !== 'shop' && !boy.queue.includes('shop')) requestTask(boy, 'shop', this.home.active);
     return coins;
   }
 
@@ -155,7 +160,6 @@ export class Game {
         emitter(home.boy.tank)(e);
       },
       (task, x) => this.perform(task, x, emitter(home.boy.tank)),
-      home.active,
     );
     home.tanks.forEach((_, index) => {
       const state = this.tank(index);

@@ -50,7 +50,7 @@ einer Antwort gebaut wird. Einfach die Antwort dahinterschreiben – dann wird d
    _Annahme:_ Er wird 2 Sekunden lang dick, schrumpft dann 5 Sekunden lang und treibt danach mit dem
    Bauch nach oben an der Wasseroberfläche, bis man ihn im Laden für 30 Münzen verkauft.
 4. **Was kostet blaues Haifutter?**
-   _Annahme:_ 20 Münzen für eine Portion. Ohne Hai sinkt es einfach zu Boden, die anderen Tiere mögen es nicht.
+   _Annahme:_ 20 Münzen für eine Portion. Ohne Hai im Aquarium wird es nicht verfüttert und bleibt im Vorrat; die anderen Tiere mögen es nicht.
 
 ### Weitere Aquarien
 

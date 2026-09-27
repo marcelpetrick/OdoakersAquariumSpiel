@@ -324,6 +324,11 @@ test.describe('aquariums', () => {
     expect((await state(page)).active).toBe(0);
     await page.click('[data-cmd="nextTank"]');
     expect((await state(page)).active).toBe(1);
+    // Not behind the open shop: what is bought there belongs to the aquarium it was opened for.
+    await page.click('[data-cmd="shop"]');
+    await page.keyboard.press('ArrowLeft');
+    expect((await state(page)).active).toBe(1);
+    await page.keyboard.press('Escape');
 
     await page.evaluate(() => {
       window.__aquarium!.save();

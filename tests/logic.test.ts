@@ -124,6 +124,7 @@ describe('hud', () => {
       { type: 'sharkPoisoned', id: 1 },
       { type: 'sharkDied', id: 1 },
       { type: 'sharkLeft', id: 1 },
+      { type: 'noShark' },
     ];
     for (const e of events) expect(hintFor(e)?.text.length).toBeGreaterThan(3);
     expect(hintFor(events[0]!)?.text).toBe('Eine Schildkröte ist geschlüpft!');

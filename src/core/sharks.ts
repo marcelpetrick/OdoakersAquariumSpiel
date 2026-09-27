@@ -111,7 +111,8 @@ function stepShark(state: GameState, shark: Shark, dt: number, emit: Emit): bool
 
 /** Sharks arrive now and then while there are fish, hunt them, and die of blue food. */
 export function stepSharks(state: GameState, dt: number, emit: Emit): void {
-  state.sharkIn -= dt;
+  // The clock for the next shark only runs while there is none, dead or alive.
+  if (state.sharks.length === 0) state.sharkIn -= dt;
   if (state.sharkIn <= 0) {
     if (state.sharks.length === 0 && prey(state).length > 0) {
       state.sharkIn = range(state, SHARK.arrival.min, SHARK.arrival.max);

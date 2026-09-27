@@ -92,6 +92,8 @@ export interface Boy {
   carry: Carry;
   /** Tasks waiting after the current one. */
   queue: Task[];
+  /** For each queued task, the aquarium it was asked for (F-32). */
+  queueTanks: number[];
 }
 
 /** How dirty each part of the tank is: 0 = sparkling clean, 1 = filthy. */
@@ -213,7 +215,7 @@ export function layEgg(state: GameState, species: Species, pos: Vec3, hatchIn = 
 }
 
 export function newBoy(): Boy {
-  return { x: STATIONS.rest, tank: 0, task: null, steps: [], workLeft: 0, carry: 'none', queue: [] };
+  return { x: STATIONS.rest, tank: 0, task: null, steps: [], workLeft: 0, carry: 'none', queue: [], queueTanks: [] };
 }
 
 /** The player's own living animals plus their eggs; wild thieves do not count. */

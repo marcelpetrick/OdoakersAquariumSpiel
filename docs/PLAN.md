@@ -42,7 +42,7 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 
 ## 4. Abschluss
 
-- [ ] Selbstprüfung aller Änderungen (Code-Review), Befunde beheben.
+- [x] Selbstprüfung aller Änderungen (Code-Review), Befunde beheben: sieben gefunden, alle behoben.
 - [x] README knapp und übersichtlich: Pitch, Screenshots, Spielen, Schnellstart, Pipeline-Tabelle, Docker,
       Skripte, Lizenz; neue Screenshots (Haie, mehrere Aquarien, Deko).
 - [x] `AGENTS.md` und `docs/tasks.md` beschreiben die neuen Prüfungen.

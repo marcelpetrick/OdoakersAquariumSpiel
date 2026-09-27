@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.8] — 2026-09-27
+
+### Fixed
+
+- A queued task stays with the aquarium it was asked for; switching the view or buying an aquarium no longer sends the boy to clean or feed the wrong one.
+- After a dead shark is sold, the next one waits its full 4 to 6 minutes instead of coming back within 30 seconds.
+- Blue shark food is refused (with a hint) where no shark hunts, so a tap never wastes 20 coins.
+- The arrow keys do not switch the aquarium behind an open shop.
+- The aquarium number for screen readers is only rewritten when it changes, so it is not read out again and again.
+- Less work per frame: the reduced-motion setting is asked once, and warnings of other aquariums are checked without building views.
+
 ## [0.18.7] — 2026-09-27
 
 ### Changed

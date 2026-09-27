@@ -3,7 +3,7 @@
 
 import { ALLOWANCE, SAD_AT } from '../core/balance';
 import type { GameEvent } from '../core/events';
-import { viewOf, type GameState } from '../core/state';
+import type { GameState, Tank } from '../core/state';
 import { t, type TextKey } from './i18n';
 
 /** What the status bar shows, derived from the game state. Meters run from 0 (bad) to 1 (good). */
@@ -24,7 +24,7 @@ export interface HudModel {
 }
 
 /** What is wrong in one aquarium, most urgent first. */
-function warningsOf(state: GameState): TextKey[] {
+function warningsOf(state: Tank): TextKey[] {
   const pets = state.animals.filter((a) => !a.wild && a.deadFor === null);
   const warnings: TextKey[] = [];
   if (pets.some((a) => a.mood === 'verySad')) warnings.push('warn.verySad');
@@ -37,7 +37,7 @@ function warningsOf(state: GameState): TextKey[] {
 
 export function hudModel(state: GameState): HudModel {
   const pets = state.animals.filter((a) => !a.wild && a.deadFor === null);
-  const calling = state.tanks.flatMap((tank, i) => (i !== state.active && warningsOf(viewOf(state, tank)).length > 0 ? [i + 1] : []));
+  const calling = state.tanks.flatMap((tank, i) => (i !== state.active && warningsOf(tank).length > 0 ? [i + 1] : []));
   return {
     coins: state.coins,
     stock: { ...state.stock },
@@ -76,6 +76,8 @@ function plainHint(event: GameEvent): Hint | null {
       return { text: t('hint.eggLaid'), tone: 'good' };
     case 'noStock':
       return { text: t('hint.noStock', { food: t(`food.${event.food}`) }), tone: 'info' };
+    case 'noShark':
+      return { text: t('hint.noShark'), tone: 'info' };
     case 'noMoney':
       return { text: t('hint.noMoney'), tone: 'info' };
     case 'full':

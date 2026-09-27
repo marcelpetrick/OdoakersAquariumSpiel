@@ -34,20 +34,24 @@ export function plan(task: Task, boyX: number, tank = 0): Boy['steps'] {
   }
 }
 
-/** Ask the boy to do something. Returns false when he already has too much to do. */
-export function requestTask(boy: Boy, task: Task): boolean {
+/**
+ * Ask the boy to do something for aquarium `tank`, the one in view when the player asks. Returns
+ * false when he already has too much to do.
+ */
+export function requestTask(boy: Boy, task: Task, tank = 0): boolean {
   const pending = boy.queue.length + (boy.task ? 1 : 0);
   if (pending >= MAX_QUEUE) return false;
   boy.queue.push(task);
+  boy.queueTanks.push(tank);
   return true;
 }
 
 /**
- * Walk to the current step's spot, work there, then move on to the next step or task. A new task
- * is for aquarium `tank`, the one the player looks at when he starts it. `perform` applies the
- * task's effect once its last step is done and says whether it worked.
+ * Walk to the current step's spot, work there, then move on to the next step or task, each in the
+ * aquarium it was asked for. `perform` applies the task's effect once its last step is done and
+ * says whether it worked.
  */
-export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, x: number) => boolean, tank = 0): void {
+export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, x: number) => boolean): void {
   let time = dt;
   while (time > 0) {
     if (!boy.task) {
@@ -57,8 +61,8 @@ export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, 
         return;
       }
       boy.task = next;
-      boy.tank = tank;
-      boy.steps = plan(next, boy.x, tank);
+      boy.tank = boy.queueTanks.shift() ?? 0;
+      boy.steps = plan(next, boy.x, boy.tank);
       boy.workLeft = boy.steps.at(0)?.seconds ?? 0;
       emit({ type: 'taskStarted', task: next });
     }
