@@ -38,5 +38,7 @@ function hatch(egg: Egg): Animal {
     deadFor: null,
     temperIn: TEMPER_SWITCH.max,
     leaving: false,
+    age: 0,
+    eaten: 0,
   };
 }

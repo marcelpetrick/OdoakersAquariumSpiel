@@ -48,6 +48,7 @@ export function stepAnimals(state: GameState, dt: number, emit: Emit): void {
   for (const animal of state.animals) {
     // Dead animals float up (mood.ts); chased thieves walk out on their own (crabs.ts).
     if (!isAlive(animal) || animal.leaving) continue;
+    animal.age += dt;
     animal.hunger = Math.min(1, animal.hunger + dt / HUNGER_SECONDS);
     const food = animal.hunger > FULL_HUNGER ? nearestFood(state, animal) : undefined;
     if (food) {

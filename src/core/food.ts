@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { COINS_FOR, FILL, FOOD_ROT_SECONDS, PELLETS_PER_PORTION, SAND_Y, SINK_SPEED, TANK } from './balance';
+import { BREED_WEIGHT, COINS_FOR, FILL, FOOD_ROT_SECONDS, PELLETS_PER_PORTION, SAND_Y, SINK_SPEED, TANK } from './balance';
 import type { Emit } from './events';
 import { clamp } from './geometry';
 import { range } from './rng';
@@ -52,6 +52,7 @@ export function eat(state: GameState, animal: Animal, food: Food, emit: Emit): v
   state.food = state.food.filter((f) => f !== food);
   if (food.kind === 'red') return;
   animal.hunger = Math.max(0, animal.hunger - FILL[food.kind]);
+  animal.eaten += BREED_WEIGHT[food.kind];
   if (animal.temper === 'thief') {
     emit({ type: 'stolen', id: animal.id, food: food.kind });
     return;

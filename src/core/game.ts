@@ -8,6 +8,7 @@ import { changeWater, clean, soilSand, stepCare } from './care';
 import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
 import { dropFood, stepFood } from './food';
+import { sell, stepAllowance } from './money';
 import { stepMood } from './mood';
 import { buy, type ShopItem } from './shop';
 import { createGame, type FoodKind, type GameState, type Task } from './state';
@@ -70,6 +71,17 @@ export class Game {
     return true;
   }
 
+  /**
+   * Sell one of the player's animals to the shop. Returns the coins paid, 0 when it cannot be sold.
+   * Like buying, the boy walks to the door and back.
+   */
+  sell(id: number): number {
+    const coins = sell(this.state, id, (e) => this.events.push(e));
+    const boy = this.state.boy;
+    if (coins > 0 && boy.task !== 'shop' && !boy.queue.includes('shop')) requestTask(boy, 'shop');
+    return coins;
+  }
+
   /** Events since the last call, oldest first. */
   drainEvents(): GameEvent[] {
     const out = this.events;
@@ -107,5 +119,6 @@ export class Game {
     soilSand(this.state, stepEvents);
     stepMood(this.state, dt, emit);
     stepBreeding(this.state, stepEvents, emit);
+    stepAllowance(this.state, dt, emit);
   }
 }

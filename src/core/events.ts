@@ -39,6 +39,10 @@ export type GameEvent =
   /** Not enough coins for this item. */
   | { type: 'noMoney'; item: ShopItem }
   /** No room left for another egg or decoration. */
-  | { type: 'full'; item: ShopItem };
+  | { type: 'full'; item: ShopItem }
+  /** An animal was sold to the shop for `coins`. */
+  | { type: 'sold'; id: number; species: Species; coins: number }
+  /** Pocket money arrived. */
+  | { type: 'allowance'; coins: number };
 
 export type Emit = (event: GameEvent) => void;

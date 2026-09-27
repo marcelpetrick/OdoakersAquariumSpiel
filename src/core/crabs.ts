@@ -33,6 +33,8 @@ export function spawnThief(state: GameState): Animal {
     deadFor: null,
     temperIn: 0,
     leaving: false,
+    age: 0,
+    eaten: 0,
   };
   state.animals.push(thief);
   return thief;

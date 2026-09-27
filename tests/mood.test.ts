@@ -110,6 +110,8 @@ describe('mood', () => {
       deadFor: null,
       temperIn: 10,
       leaving: false,
+      age: 0,
+      eaten: 0,
     });
     stepMood(state, DEATH_NEGLECT + 1, () => undefined);
     expect(state.animals[0]?.mood).toBe('happy');

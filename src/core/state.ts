@@ -38,6 +38,10 @@ export interface Animal {
   temperIn: number;
   /** A thief chased away by red food, on its way out of the tank. */
   leaving: boolean;
+  /** Seconds since it hatched; older animals are worth more in the shop. */
+  age: number;
+  /** Food points eaten so far (a pellet counts 1, a treat 3); well fed animals are worth more. */
+  eaten: number;
 }
 
 export interface Food {
@@ -112,6 +116,8 @@ export interface GameState extends Seeded {
   /** Seconds until the next wild thief crab sneaks in. */
   thiefIn: number;
   decor: Decoration[];
+  /** Seconds collected towards the next coin of pocket money. */
+  allowance: number;
   nextId: number;
 }
 
@@ -149,6 +155,7 @@ export function createGame(seed: number = Date.now()): GameState {
     fed: 0,
     thiefIn: THIEF_ARRIVAL.max,
     decor: [],
+    allowance: 0,
     nextId: 1,
   };
   const order: Species[] = ['crab', 'fish', 'turtle'];

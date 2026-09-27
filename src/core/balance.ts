@@ -109,3 +109,12 @@ export const SHOP = {
 } as const;
 /** At most this many decorations fit on the sand. */
 export const MAX_DECOR = 10;
+
+/**
+ * What the shop pays for an animal: a base price per kind, plus a coin per minute of age and half a
+ * coin per food point eaten (a pellet counts 1, a treat 3), up to a maximum.
+ */
+export const SELL = { base: { crab: 5, fish: 6, turtle: 8 }, perMinute: 1, perFood: 0.5, max: 60 } as const;
+
+/** Pocket money: one coin every ten seconds, so the player can always buy food again. */
+export const ALLOWANCE = { seconds: 10, coins: 1 } as const;

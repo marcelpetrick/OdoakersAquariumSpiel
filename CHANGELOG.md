@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.14.0] — 2026-09-27
+
+### Added
+
+- Selling: animals grow older and remember what they ate; the shop buys the player's animals for a base price plus a coin per minute of age and half a coin per food point, up to 60 coins.
+- Pocket money: a coin every ten seconds, so the player can always buy food again.
+- Saves keep age, food eaten and pocket money progress; older saves still load.
+
 ## [0.13.4] — 2026-09-27
 
 ### Added

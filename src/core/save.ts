@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { MAX_DECOR, MAX_PETS, SAND_Y, TANK, TEMPER_SWITCH, THIEF_ARRIVAL } from './balance';
+import { ALLOWANCE, MAX_DECOR, MAX_PETS, SAND_Y, TANK, TEMPER_SWITCH, THIEF_ARRIVAL } from './balance';
 import { clamp } from './geometry';
 import { createGame, newBoy, type Animal, type DecorKind, type GameState, type Species } from './state';
 
@@ -17,7 +17,20 @@ export const SAVE_KEY = 'odoakers-aquarium/save';
 /** Seconds between two automatic saves. */
 export const AUTOSAVE_SECONDS = 5;
 
-type AnimalRow = [id: number, species: string, thief: number, wild: number, x: number, y: number, z: number, hunger: number, neglect: number, temperIn: number];
+type AnimalRow = [
+  id: number,
+  species: string,
+  thief: number,
+  wild: number,
+  x: number,
+  y: number,
+  z: number,
+  hunger: number,
+  neglect: number,
+  temperIn: number,
+  age: number,
+  eaten: number,
+];
 type EggRow = [id: number, species: string, x: number, z: number, hatchIn: number];
 type DecorRow = [id: number, kind: string, x: number, z: number];
 
@@ -35,6 +48,8 @@ interface SaveData {
   a: AnimalRow[];
   e: EggRow[];
   o: DecorRow[];
+  /** Pocket money progress; missing in saves from before selling existed. */
+  al?: number;
 }
 
 const SPECIES_CODE: Record<Species, string> = { crab: 'c', fish: 'f', turtle: 't' };
@@ -70,9 +85,12 @@ export function encode(state: GameState): string {
         r2(a.hunger),
         Math.round(a.neglect),
         Math.round(a.temperIn),
+        Math.round(a.age),
+        a.eaten,
       ]),
     e: state.eggs.map((e) => [e.id, SPECIES_CODE[e.species], r1(e.pos.x), r1(e.pos.z), r1(e.hatchIn)]),
     o: state.decor.map((d) => [d.id, d.kind, r1(d.x), r1(d.z)]),
+    al: r1(state.allowance),
   };
   return JSON.stringify(data);
 }
@@ -103,7 +121,8 @@ function species(code: unknown): Species {
 }
 
 function decodeAnimal(row: unknown): Animal {
-  const [id, sp, thief, wild, x, y, z, hunger, neglect, temperIn] = list(row, 10);
+  // Saves from before selling existed have no age and eaten columns; those animals start at 0.
+  const [id, sp, thief, wild, x, y, z, hunger, neglect, temperIn, age = 0, eaten = 0] = list(row, 12);
   const pos = { x: num(x, TANK.minX, TANK.maxX), y: num(y, SAND_Y, TANK.maxY), z: num(z, TANK.minZ, TANK.maxZ) };
   return {
     id: num(id, 0),
@@ -118,6 +137,8 @@ function decodeAnimal(row: unknown): Animal {
     deadFor: null,
     temperIn: num(temperIn, 0, TEMPER_SWITCH.max),
     leaving: false,
+    age: num(age, 0),
+    eaten: num(eaten, 0),
   };
 }
 
@@ -136,6 +157,7 @@ export function decode(text: string | null): GameState | null {
     state.care = { glass, sand, water };
     state.fed = num(raw.f, 0);
     state.thiefIn = num(raw.ti, 0, THIEF_ARRIVAL.max);
+    state.allowance = raw.al === undefined ? 0 : num(raw.al, 0, ALLOWANCE.seconds);
     state.boy = newBoy();
     state.boy.x = num(raw.b, -20, 20);
     state.animals = list(raw.a, MAX_PETS + 10).map(decodeAnimal);

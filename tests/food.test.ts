@@ -55,7 +55,8 @@ describe('feeding', () => {
     const events = game.drainEvents();
     const ate = events.filter((e): e is Extract<GameEvent, { type: 'ate' }> => e.type === 'ate');
     expect(ate.length).toBeGreaterThan(0);
-    expect(game.state.coins).toBe(before + ate.reduce((sum, e) => sum + e.coins, 0));
+    const pocket = events.filter((e) => e.type === 'allowance').length;
+    expect(game.state.coins).toBe(before + ate.reduce((sum, e) => sum + e.coins, 0) + pocket);
   });
 
   it('treats pay more than pellets', () => {
