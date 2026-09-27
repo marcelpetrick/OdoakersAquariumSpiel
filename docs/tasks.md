@@ -41,7 +41,7 @@ und den Tests, die sie absichern.
 
 | Leitlinie           | Stand | Umsetzung                                                                                      |
 | ------------------- | ----- | ---------------------------------------------------------------------------------------------- |
-| Bedienung           | ✅    | Knöpfe ≥ 64 px (Handy ≥ 56 px), Touch und Maus, Hotkeys als Zusatz                             |
+| Bedienung           | ✅    | Knöpfe ≥ 64 px (Handy hochkant ≥ 56 px, quer ≥ 48 px), Touch und Maus, Hotkeys als Zusatz      |
 | Wenig Text          | ✅    | Symbol plus ein Wort pro Knopf; kurze Hinweise; Texte in `src/logic/i18n.ts`                   |
 | Kein Frust          | ✅    | kein Game Over, lange Vorwarnung vor dem Tod, Eier im Laden jederzeit                          |
 | Freundliche Inhalte | ✅    | sanftes Verblassen statt Gewalt; leise Töne, stumm schaltbar                                   |

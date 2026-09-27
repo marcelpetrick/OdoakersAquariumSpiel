@@ -2,7 +2,7 @@
 
 Stand: 2026-09-27. Alle Features aus [`visions.md`](../visions.md) (F-01 bis F-29)
 sind umgesetzt und getestet, siehe [`docs/tasks.md`](tasks.md). Die Verschönerung ist erledigt;
-offen ist der Abschluss.
+offen ist nur noch das Release.
 
 ## 1. Verschönerung („make it pretty“)
 
@@ -22,9 +22,11 @@ dem Handy ruckelt und ohne dass Tiere verdeckt werden.
 
 ## 2. Abschluss
 
-- [ ] Endabnahme: jeden Punkt in `visions.md` gegen Spiel, Code und Tests prüfen.
-- [ ] Komplette lokale Pipeline (`./localPipeline.sh --noRun`) grün.
-- [ ] GitHub Actions (CI, Docker) grün; veröffentlichtes Image auf GHCR geprüft.
+- [x] Endabnahme: jeden Punkt in `visions.md` gegen Spiel, Code und Tests prüfen. Gefunden und
+      behoben: Querformat auf dem Handy verdeckte das Aquarium (F-17); die Meldung ohne WebGL lief nicht
+      über i18n.
+- [x] Komplette lokale Pipeline (`./localPipeline.sh --noRun`) grün.
+- [x] GitHub Actions (CI, Docker) grün; veröffentlichtes Image auf GHCR geprüft.
 - [ ] GitHub-Release `vX.Y.Z` taggen; Release-Workflow grün, ZIP und Notizen vorhanden.
 - [ ] Alles gepusht, Arbeitsverzeichnis sauber.
 

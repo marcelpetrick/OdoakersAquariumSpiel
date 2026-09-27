@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.5] — 2026-09-27
+
+### Changed
+
+- `docs/PLAN.md`: final check done; `docs/tasks.md`: button sizes per orientation.
+
 ## [0.16.4] — 2026-09-27
 
 ### Fixed
