@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.3] — 2026-09-27
+
+### Fixed
+
+- Phones held sideways: compact action buttons and hints at the side, so the tank, the animals and the boy stay visible (F-17 asks for upright and sideways).
+
 ## [0.16.2] — 2026-09-27
 
 ### Changed

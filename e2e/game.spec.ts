@@ -278,6 +278,22 @@ test.describe('controls', () => {
     await context.close();
   });
 
+  test('plays on a phone held sideways', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await open(page);
+    for (const cmd of ['feed', 'treat', 'red', 'clean', 'water', 'shop']) {
+      const box = await page.locator(`.actions [data-cmd="${cmd}"]`).boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x + box!.width).toBeLessThanOrEqual(844);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(390);
+      expect(box!.height).toBeGreaterThanOrEqual(48);
+      // The buttons leave most of the screen to the aquarium.
+      expect(box!.height).toBeLessThanOrEqual(70);
+    }
+    await context.close();
+  });
+
   test('speaks English with ?lang=en', async ({ page }) => {
     await open(page, '/?lang=en');
     await expect(page.locator('[data-cmd="feed"]')).toContainText('Feed');

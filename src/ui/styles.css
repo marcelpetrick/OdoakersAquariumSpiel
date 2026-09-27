@@ -634,3 +634,40 @@ body {
     width: 28px;
   }
 }
+
+/* Phones held sideways: little height, so compact buttons and hints at the side */
+
+@media (height <= 500px) {
+  .actions .btn {
+    min-height: 54px;
+    padding: 2px 6px;
+    flex-direction: row;
+    gap: 6px;
+  }
+
+  .actions .btn .icon {
+    font-size: 1.4rem;
+  }
+
+  .actions .btn .label {
+    font-size: 0.85rem;
+  }
+
+  .btn.round {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .hints {
+    position: absolute;
+    top: 64px;
+    left: 12px;
+    align-items: flex-start;
+    max-width: 260px;
+  }
+
+  .hint {
+    font-size: 0.9rem;
+    padding: 4px 10px;
+  }
+}
