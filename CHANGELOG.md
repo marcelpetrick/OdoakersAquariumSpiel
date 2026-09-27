@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.10.0] — 2026-09-27
+
+### Added
+
+- Saving: a compact, versioned snapshot (animals, eggs, decorations, coins, stock, dirt, boy) of a few hundred bytes. Loading clamps values into the tank and treats any malformed save as no save.
+
 ## [0.9.0] — 2026-09-27
 
 ### Added

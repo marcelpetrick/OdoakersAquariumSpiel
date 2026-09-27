@@ -1,0 +1,128 @@
+// SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import { describe, expect, it } from 'vitest';
+import { spawnThief } from '../src/core/crabs';
+import { Game } from '../src/core/game';
+import { clearSave, decode, encode, loadGame, SAVE_KEY, saveGame, type SaveStorage } from '../src/core/save';
+import { createGame } from '../src/core/state';
+
+function memory(): SaveStorage & { data: Map<string, string> } {
+  const data = new Map<string, string>();
+  return {
+    data,
+    getItem: (k) => data.get(k) ?? null,
+    setItem: (k, v) => void data.set(k, v),
+    removeItem: (k) => void data.delete(k),
+  };
+}
+
+function played(): Game {
+  const game = new Game(createGame(21));
+  game.state.coins = 500;
+  game.advance(8);
+  game.buy('castle');
+  game.buy('fishEgg');
+  game.request('feed');
+  game.advance(12);
+  spawnThief(game.state);
+  return game;
+}
+
+describe('saving', () => {
+  it('restores animals, eggs, decorations, coins, stock, dirt and the boy approximately', () => {
+    const game = played();
+    const state = decode(encode(game.state))!;
+    expect(state).not.toBeNull();
+    expect(state.coins).toBe(game.state.coins);
+    expect(state.stock).toEqual(game.state.stock);
+    expect(state.animals.map((a) => [a.id, a.species, a.temper, a.wild])).toEqual(game.state.animals.map((a) => [a.id, a.species, a.temper, a.wild]));
+    for (const [i, a] of state.animals.entries()) {
+      expect(a.pos.x).toBeCloseTo(game.state.animals[i].pos.x, 0);
+      expect(a.hunger).toBeCloseTo(game.state.animals[i].hunger, 1);
+    }
+    expect(state.eggs.map((e) => e.species)).toEqual(['fish']);
+    expect(state.decor.map((d) => d.kind)).toEqual(['castle']);
+    expect(state.care.glass).toBeCloseTo(game.state.care.glass, 1);
+    expect(state.boy.x).toBeCloseTo(game.state.boy.x, 0);
+    expect(state.food).toEqual([]);
+    expect(state.nextId).toBeGreaterThan(Math.max(...state.animals.map((a) => a.id)));
+  });
+
+  it('is small', () => {
+    expect(encode(played().state).length).toBeLessThan(1000);
+  });
+
+  it('leaves out dead animals and chased thieves', () => {
+    const game = played();
+    game.state.animals[0].deadFor = 1;
+    game.state.animals[1].leaving = true;
+    expect(decode(encode(game.state))!.animals).toHaveLength(game.state.animals.length - 2);
+  });
+
+  it('a restored game keeps running', () => {
+    const game = new Game(decode(encode(played().state))!);
+    game.advance(30);
+    expect(game.state.animals.length).toBeGreaterThan(0);
+  });
+
+  it('rejects anything that is not a valid save', () => {
+    const good = JSON.parse(encode(played().state)) as Record<string, unknown>;
+    const broken = (patch: Record<string, unknown>) => JSON.stringify({ ...good, ...patch });
+    for (const text of [
+      null,
+      '',
+      'not json',
+      'null',
+      '42',
+      broken({ v: 99 }),
+      broken({ c: 'lots' }),
+      broken({ k: [1, 2] }),
+      broken({ d: [0, 0] }),
+      broken({ a: 'x' }),
+      broken({ a: [[1, 'x', 0, 0, 0, 1, 0, 0, 0, 0]] }),
+      broken({ e: [[1, 5, 0, 0, 1]] }),
+      broken({ o: [[1, 'spaceship', 0, 0]] }),
+      broken({ o: new Array(50).fill([1, 'rock', 0, 0]) }),
+    ])
+      expect(decode(text)).toBeNull();
+  });
+
+  it('clamps numbers into the tank', () => {
+    const good = JSON.parse(encode(played().state)) as { a: unknown[][] };
+    good.a[0][4] = 999;
+    good.a[0][7] = 5;
+    const state = decode(JSON.stringify(good))!;
+    expect(state.animals[0].pos.x).toBe(9);
+    expect(state.animals[0].hunger).toBe(1);
+  });
+
+  it('stores, loads and clears through the storage', () => {
+    const storage = memory();
+    expect(loadGame(storage)).toBeNull();
+    expect(saveGame(storage, played().state)).toBe(true);
+    expect(storage.data.has(SAVE_KEY)).toBe(true);
+    expect(loadGame(storage)?.decor).toHaveLength(1);
+    clearSave(storage);
+    expect(loadGame(storage)).toBeNull();
+  });
+
+  it('survives a blocked or full storage', () => {
+    const blocked: SaveStorage = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('quota');
+      },
+      removeItem: () => {
+        throw new Error('blocked');
+      },
+    };
+    expect(saveGame(blocked, createGame(1))).toBe(false);
+    expect(loadGame(blocked)).toBeNull();
+    expect(() => {
+      clearSave(blocked);
+    }).not.toThrow();
+  });
+});
