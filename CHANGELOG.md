@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.2.0] — 2026-09-27
+
+### Added
+
+- Game core: three eggs (red crab, dark blue fish with a green dot, striped turtle) hatch one after the other.
+- Seeded random numbers so saved games and tests are deterministic.
+- `scripts/commit.sh`: format, verify, commit and push in one go.
+
 ## [0.1.1] — 2026-09-27
 
 ### Added
