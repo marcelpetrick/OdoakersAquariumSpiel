@@ -34,7 +34,7 @@ damit Umsetzung, Tests und die Abschlussprüfung darauf verweisen können._
 | ---- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | F-01 | Aquarium                 | Das Spiel dreht sich um ein Aquarium.                                                                                                                                     | Nach dem Start ist ein Aquarium mit Wasser zu sehen.                                                       |
 | F-02 | Drei Start-Eier          | Zu Beginn liegen drei Eier im Aquarium, aus denen Tiere schlüpfen.                                                                                                        | Beim Spielstart sind genau drei Eier da, und aus jedem schlüpft ein Tier.                                  |
-| F-03 | Krebs-Ei                 | Rotes Ei; daraus schlüpft ein Krebs.                                                                                                                                      | Rotes Ei → roter Krebs.                                                                                    |
+| F-03 | Krebs-Ei                 | Rotes Ei; daraus schlüpft ein Krebs.                                                                                                                                      | Rotes Ei → roter Krebs. Er klaut meistens Futter, ist aber manchmal lieb; seine Stimmung ist sichtbar.   |
 | F-04 | Fisch-Ei                 | Dunkelblaues Ei mit einem grünen Punkt; daraus schlüpft ein Fisch.                                                                                                        | Dunkelblaues Ei mit grünem Punkt → Fisch.                                                                  |
 | F-05 | Schildkröten-Ei          | Grün-hellblaues Ei mit grünen Streifen; daraus schlüpft eine Schildkröte.                                                                                                 | Hellblaues Ei mit grünen Streifen → Schildkröte.                                                           |
 | F-06 | Junge als Spielfigur     | Ein Junge erledigt alle Aufgaben. Tippt man auf einen Aktionsknopf, läuft er selbst zum Aquarium bzw. zum Ort der Aufgabe und führt sie aus.                             | Nach einem Tipp auf eine Aktion läuft der Junge sichtbar zum Ziel, macht die Aktion und bleibt dann dort stehen. |
@@ -52,10 +52,13 @@ damit Umsetzung, Tests und die Abschlussprüfung darauf verweisen können._
 | F-18 | Hotkeys                  | Zusätzlich ein paar Tastenkürzel; die Hauptbedienung bleibt der Bildschirm.                                                                                               | Vorschlag: `F` Füttern, `L` Leckerli, `P` Putzen, `W` Wasser wechseln, `E` Einkaufen, `M` Ton an/aus. Die Kürzel stehen auf den Knöpfen. |
 | F-19 | Spielstand speichern     | Der Spielstand wird pro Browser gespeichert, etwa alle 5 Sekunden, und beim nächsten Öffnen wiederhergestellt. Es muss nicht exakt sein, soll aber wenig Speicher brauchen. | Gespeichert werden Tiere (Art, Anzahl, ungefähre Position), Geld, Vorrat, Schmutz, Wasser und Junge. Nach dem Neuladen ist der Stand ungefähr wie vorher. Das Format ist kompakt und versioniert, und ein kaputter Spielstand führt zu einem Neustart statt zum Absturz. |
 
+### Geklärte Fragen
+
+- Krebs aus dem roten Ei (F-03): Er ist ein Futter-Dieb, aber manchmal auch lieb. Er wechselt
+  also zwischen zwei Stimmungen. Was er tut, wenn er lieb ist, ist noch offen.
+
 ### Offene Fragen
 
-- Ist der Krebs aus dem roten Ei ein eigenes, braves Haustier, oder gehört er zu den
-  Futter-Dieben aus F-10?
 - Gibt es außer Futter noch mehr zu kaufen (neue Eier, Deko)?
 - Kann man die klauenden Krebse vertreiben? Wenn ja, wie?
 - Ist das Wasser dunkelblau, oder beschreibt „alles dunkelblau“ nur das Fisch-Ei?
