@@ -81,6 +81,15 @@ export interface Care {
   water: number;
 }
 
+export type DecorKind = 'castle' | 'chest' | 'plant' | 'rock' | 'shell';
+
+export interface Decoration {
+  id: number;
+  kind: DecorKind;
+  x: number;
+  z: number;
+}
+
 export interface Stock {
   pellet: number;
   treat: number;
@@ -102,6 +111,7 @@ export interface GameState extends Seeded {
   fed: number;
   /** Seconds until the next wild thief crab sneaks in. */
   thiefIn: number;
+  decor: Decoration[];
   nextId: number;
 }
 
@@ -138,6 +148,7 @@ export function createGame(seed: number = Date.now()): GameState {
     care: { glass: 0, sand: 0, water: 0 },
     fed: 0,
     thiefIn: THIEF_ARRIVAL.max,
+    decor: [],
     nextId: 1,
   };
   const order: Species[] = ['crab', 'fish', 'turtle'];

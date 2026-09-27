@@ -9,6 +9,7 @@ import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
 import { dropFood, stepFood } from './food';
 import { stepMood } from './mood';
+import { buy, type ShopItem } from './shop';
 import { createGame, type FoodKind, type GameState, type Task } from './state';
 import { stepAnimals } from './swim';
 
@@ -55,6 +56,17 @@ export class Game {
     if (this.state.stock[kind] <= 0) return false;
     this.state.stock[kind] -= 1;
     dropFood(this.state, kind, x);
+    return true;
+  }
+
+  /**
+   * Buy something in the shop. It arrives at once; the boy still walks to the door and back with a
+   * shopping bag, so the purchase can be seen.
+   */
+  buy(item: ShopItem): boolean {
+    if (!buy(this.state, item, (e) => this.events.push(e))) return false;
+    const boy = this.state.boy;
+    if (boy.task !== 'shop' && !boy.queue.includes('shop')) requestTask(boy, 'shop');
     return true;
   }
 

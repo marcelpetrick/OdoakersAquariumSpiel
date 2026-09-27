@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.9.0] — 2026-09-27
+
+### Added
+
+- Shop: food packs, treats and red food for the stock, eggs of every kind (hatch after 20 s) and five decorations (plant, rock, shell, treasure chest, castle). The boy walks to the door and back with a shopping bag.
+
 ## [0.8.0] — 2026-09-27
 
 ### Added

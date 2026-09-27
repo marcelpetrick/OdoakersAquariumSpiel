@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import type { ShopItem } from './shop';
 import type { FoodKind, Mood, Species, Task, Temper } from './state';
 
 /**
@@ -33,6 +34,11 @@ export type GameEvent =
   /** Red food chased `count` thieves away. */
   | { type: 'thievesFled'; count: number }
   /** A chased thief has left the tank. */
-  | { type: 'thiefLeft'; id: number };
+  | { type: 'thiefLeft'; id: number }
+  | { type: 'bought'; item: ShopItem }
+  /** Not enough coins for this item. */
+  | { type: 'noMoney'; item: ShopItem }
+  /** No room left for another egg or decoration. */
+  | { type: 'full'; item: ShopItem };
 
 export type Emit = (event: GameEvent) => void;

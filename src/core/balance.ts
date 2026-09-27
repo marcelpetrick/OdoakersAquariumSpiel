@@ -92,3 +92,20 @@ export const TEMPER_SWITCH = { min: 40, max: 80 } as const;
 export const RED_CALM_SECONDS = 90;
 /** A nice crab alone cleans completely dirty sand in this many seconds. */
 export const CRAB_CLEAN_SECONDS = 200;
+
+/** Everything in the shop and its price in coins. Food comes in packs of `amount` portions. */
+export const SHOP = {
+  pellet: { price: 8, amount: 5 },
+  treat: { price: 5, amount: 1 },
+  red: { price: 6, amount: 1 },
+  crabEgg: { price: 25 },
+  fishEgg: { price: 25 },
+  turtleEgg: { price: 25 },
+  plant: { price: 10 },
+  rock: { price: 10 },
+  shell: { price: 15 },
+  chest: { price: 30 },
+  castle: { price: 40 },
+} as const;
+/** At most this many decorations fit on the sand. */
+export const MAX_DECOR = 10;

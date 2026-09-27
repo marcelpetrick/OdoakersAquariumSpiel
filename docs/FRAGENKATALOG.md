@@ -41,11 +41,11 @@ einer Antwort gebaut wird. Einfach die Antwort dahinterschreiben – dann wird d
 1. **Wie heißt das Geld?** Münzen, Taler, Perlen?
    _Annahme:_ Goldmünzen.
 2. **Was soll es an Deko geben?**
-   _Annahme:_ Pflanze, Stein, Muschel, Schatztruhe und Burg.
+   _Annahme:_ Pflanze, Stein, Muschel, Schatztruhe und Burg, höchstens 10 Stück.
 3. **Was kostet was?**
-   _Annahme:_ Futter 5, Leckerli 10, rotes Futter 15, ein Ei 30, Deko 20 bis 60 Münzen.
+   _Annahme:_ 5 Portionen Futter 8, ein Leckerli 5, rotes Futter 6, ein Ei 25, Deko 10 bis 40 Münzen.
 4. **Wie viel Geld gibt ein Tier fürs Fressen?**
-   _Annahme:_ 1 Münze pro Futterkugel und 3 Münzen pro Leckerli.
+   _Annahme:_ 1 Münze pro Futterkugel und 8 Münzen pro Leckerli. Eine Portion Futter besteht aus 4 Kugeln.
 
 ### Putzen und Wasser
 
