@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 /** Camera distance limits: close enough to see faces, far enough to see the whole room. */
-export const ZOOM = { min: 9, max: 34, start: 24, step: 4 } as const;
+export const ZOOM = { min: 10, max: 38, start: 28, step: 4 } as const;
 
 /** Clamp a camera distance into the allowed range. */
 export function clampZoom(distance: number): number {

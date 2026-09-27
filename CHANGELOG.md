@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.11.0] — 2026-09-27
+
+### Added
+
+- 3D scene with Babylon.js: a cosy room with the aquarium on a table, sand with pebbles, bubbles, the shop door and the tap.
+- Cute animals with big eyes and a smile: a dark blue fish with green spots, a turtle with a green shell and light blue stripes, a crab that is light red when nice and red with cheeky eyebrows when it is a thief. Sad animals frown and turn pale, very sad ones cry, dead ones fade away.
+- The boy walks, turns to the tank and carries food, treat, red food, sponge, bucket or shopping bag.
+- Painted eggs that wobble before hatching, sinking food, and decorations (swaying plant, rock, shell, treasure chest, castle).
+- Dirt shows as algae on the glass, muddy sand and cloudy water. Zoom by pinch, mouse wheel or buttons within limits.
+
 ## [0.10.2] — 2026-09-27
 
 ### Changed
