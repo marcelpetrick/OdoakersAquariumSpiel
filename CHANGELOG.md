@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.13.2] — 2026-09-27
+
+### Added
+
+- README with badges, screenshots, features, controls, setup, tests, pipeline, Docker, architecture, scripts and versioning (German, like the game).
+- `AGENTS.md` with the working rules, `docs/tasks.md` with every requirement, its status and its tests.
+- `scripts/capture-screenshots.mjs` (`npm run screenshots`) takes the README screenshots from a running build.
+
 ## [0.13.1] — 2026-09-27
 
 ### Added

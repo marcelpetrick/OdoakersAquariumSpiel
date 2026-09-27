@@ -1,0 +1,65 @@
+# Aufgaben und Stand
+
+Jede Anforderung aus [`visions.md`](../visions.md) und aus dem Arbeitsauftrag, mit Stand, Version
+und den Tests, die sie absichern.
+
+## Features (visions.md)
+
+| ID   | Anforderung                                | Stand | Seit   | Abgesichert durch                                                              |
+| ---- | ------------------------------------------ | ----- | ------ | ------------------------------------------------------------------------------ |
+| F-01 | Aquarium                                   | ✅    | 0.11.0 | E2E `start › shows the aquarium …`, Screenshots                                |
+| F-02 | Drei Start-Eier                            | ✅    | 0.2.0  | `tests/eggs.test.ts`, E2E `start › shows the aquarium …`                       |
+| F-03 | Krebs-Ei (rot)                             | ✅    | 0.2.0  | `tests/eggs.test.ts`, `src/render/animals.ts` (`eggMaterial`), Laden-Icon      |
+| F-04 | Fisch-Ei (dunkelblau, grüner Punkt)        | ✅    | 0.2.0  | wie F-03                                                                       |
+| F-05 | Schildkröten-Ei (hellblau, grüne Streifen) | ✅    | 0.2.0  | wie F-03                                                                       |
+| F-06 | Junge als Spielfigur                       | ✅    | 0.4.0  | `tests/boy.test.ts`, E2E `caring › feeding …`, `controls › hotkeys …`          |
+| F-07 | Füttern                                    | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › feeding …`                                 |
+| F-08 | Geld durchs Füttern                        | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › feeding …`                                 |
+| F-09 | Mehr Tiere durch Füttern                   | ✅    | 0.7.0  | `tests/breeding.test.ts`, E2E `caring › much food brings a new egg`            |
+| F-10 | Wilde Krebse klauen                        | ✅    | 0.8.0  | `tests/crabs.test.ts`, E2E `caring › thief crabs …`                            |
+| F-11 | Futtersorten                               | ✅    | 0.3.0  | `tests/food.test.ts`, E2E `caring › treats …`                                  |
+| F-12 | Freies Schwimmen                           | ✅    | 0.3.0  | `tests/swim.test.ts`                                                           |
+| F-13 | Einkaufen                                  | ✅    | 0.9.0  | `tests/shop.test.ts`, E2E `shop › …`, `caring › without food …`                |
+| F-14 | Putzen                                     | ✅    | 0.5.0  | `tests/care.test.ts`, E2E `caring › cleaning …`                                |
+| F-15 | Wasserwechsel                              | ✅    | 0.5.0  | `tests/care.test.ts`, E2E `caring › cleaning …`                                |
+| F-16 | Sand                                       | ✅    | 0.5.0  | `tests/care.test.ts`, Szene (`src/render/room.ts`)                             |
+| F-17 | Touch-Bedienung                            | ✅    | 0.12.0 | E2E `start › every action has a big button …`, `controls › plays on a phone …` |
+| F-18 | Hotkeys                                    | ✅    | 0.12.0 | `tests/logic.test.ts`, E2E `controls › hotkeys …`                              |
+| F-19 | Spielstand speichern                       | ✅    | 0.12.0 | `tests/save.test.ts`, E2E `saving › …`                                         |
+| F-20 | Deko kaufen                                | ✅    | 0.9.0  | `tests/shop.test.ts`, E2E `shop › buys food, eggs and decorations …`           |
+| F-21 | Eier kaufen                                | ✅    | 0.9.0  | `tests/shop.test.ts`, E2E `shop › eggs bought in the shop hatch …`             |
+| F-22 | Krebs-Farben                               | ✅    | 0.8.0  | `tests/crabs.test.ts`, Szene (hellrot/rot, freche Augenbrauen)                 |
+| F-23 | Krebse vertreiben                          | ✅    | 0.8.0  | `tests/crabs.test.ts`, E2E `caring › thief crabs …`                            |
+| F-24 | Traurig, dann tot                          | ✅    | 0.6.0  | `tests/mood.test.ts`, E2E `mood › …`                                           |
+| F-25 | Niedliche Tiere                            | ✅    | 0.11.0 | Szene (`src/render/animals.ts`), Screenshots                                   |
+| F-26 | Zoomen                                     | ✅    | 0.12.0 | `tests/logic.test.ts`, E2E `controls › zooms …`                                |
+| F-27 | Schönes Aquarium                           | ✅    | 0.11.0 | Szene (`src/render/room.ts`), Screenshots                                      |
+
+## Leitlinien für ein Kinderspiel (visions.md, Abschnitt 2)
+
+| Leitlinie           | Stand | Umsetzung                                                                                      |
+| ------------------- | ----- | ---------------------------------------------------------------------------------------------- |
+| Bedienung           | ✅    | Knöpfe ≥ 64 px (Handy ≥ 56 px), Touch und Maus, Hotkeys als Zusatz                             |
+| Wenig Text          | ✅    | Symbol plus ein Wort pro Knopf; kurze Hinweise; Texte in `src/logic/i18n.ts`                   |
+| Kein Frust          | ✅    | kein Game Over, lange Vorwarnung vor dem Tod, Eier im Laden jederzeit                          |
+| Freundliche Inhalte | ✅    | sanftes Verblassen statt Gewalt; leise Töne, stumm schaltbar                                   |
+| Sicher und privat   | ✅    | keine Werbung, kein Tracking, keine Konten, keine externen Anfragen (CSP `default-src 'self'`) |
+| Barrierearm         | ✅    | `aria-label`s, Meter mit `role="meter"`, `prefers-reduced-motion`, Hinweise `aria-live`        |
+| Offline-fähig       | ✅    | statische Seite, keine externen Ressourcen, läuft aus dem Docker-Image                         |
+
+## Arbeitsauftrag
+
+| Anforderung                                                                     | Stand | Umsetzung                                          |
+| ------------------------------------------------------------------------------- | ----- | -------------------------------------------------- |
+| Gleicher Stack wie AlliumAssault                                                | ✅    | TypeScript, Babylon.js 9, Vite, Vitest, Playwright |
+| Direkt auf `main`, atomare Conventional Commits, SemVer je Commit               | ✅    | `scripts/bump-version.sh`, `scripts/commit.sh`     |
+| `localPipeline.sh` mit Tests, Lint, Format, Typen, Coverage, Build, E2E, Docker | ✅    | [`localPipeline.sh`](../localPipeline.sh)          |
+| Coverage ≥ 95 %                                                                 | ✅    | Schwelle in `vite.config.ts`                       |
+| GitHub Actions spiegeln die Pipeline                                            | ✅    | `ci.yml` ruft `localPipeline.sh --noRun`           |
+| Kleine, dokumentierte Skripte                                                   | ✅    | `scripts/`, README „Skripte“                       |
+| Docker, Build und Veröffentlichung auf GHCR                                     | ✅    | `Dockerfile`, `docker.yml`                         |
+| GPLv3 mit `LICENSE` und Headern                                                 | ✅    | SPDX/REUSE, `npm run lint:spdx`, `uvx reuse lint`  |
+| README mit Badges, Setup, Tests, Pipeline, Docker, Nutzung, Screenshot          | ✅    | [`README.md`](../README.md)                        |
+| Unit-, Integrations- und E2E-Tests                                              | ✅    | `tests/`, `e2e/`                                   |
+| GitHub-Release                                                                  | ✅    | `release.yml`, Tag `vX.Y.Z`                        |
+| Fragenkatalog als Markdown                                                      | ✅    | [`docs/FRAGENKATALOG.md`](FRAGENKATALOG.md)        |

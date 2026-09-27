@@ -1,0 +1,69 @@
+# AGENTS.md
+
+Guidance for coding agents (and humans) working on Odoakers Aquarium.
+
+## Project
+
+A cute 3D aquarium game for children that runs in the browser, on phones too. The requirements
+live in [`visions.md`](visions.md) (German, with IDs F-01 …), their status in
+[`docs/tasks.md`](docs/tasks.md), open questions and working assumptions in
+[`docs/FRAGENKATALOG.md`](docs/FRAGENKATALOG.md).
+
+- Stack: TypeScript (strict, `noUncheckedIndexedAccess`), Babylon.js 9 (`@babylonjs/core`), Vite 8,
+  Vitest 5, Playwright on Google Chrome; ESLint (typescript-eslint type-checked), Prettier,
+  Stylelint, markdownlint. Dependencies are pinned to exact versions. Same stack as AlliumAssault.
+- Player-facing language is German; English exists via `?lang=en`. Code, comments, commits and
+  CHANGELOG are English.
+- Children are the audience: big touch targets, few words, no ads, no tracking, no external
+  requests, gentle presentation of sadness and death, quiet sounds.
+
+## Layout
+
+| Path                  | Contents                                                                                 | Rule                                                       |
+| --------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| `src/core/`           | Game rules: state, eggs, swimming, food, boy, care, mood, breeding, crabs, shop, save    | Pure TypeScript — no Babylon, no DOM. Unit tested, ≥ 95 %. |
+| `src/core/balance.ts` | Every tuning number                                                                      | Values follow the question catalogue's assumptions         |
+| `src/logic/`          | DOM-free interface logic: i18n, hotkeys, HUD model and hints, zoom limits                | Unit tested                                                |
+| `src/render/`         | Babylon.js scene: room, tank, animals, boy, items                                        | Reads core state, never changes rules                      |
+| `src/ui/`             | HTML/CSS overlay: status bar, buttons, shop, menu, hints                                 | Shows state, reports commands                              |
+| `src/audio.ts`        | Web Audio synthesizer; no audio files                                                    |                                                            |
+| `src/app.ts`          | Frame loop, commands, events → sounds and hints, autosave, `window.__aquarium` test hook |                                                            |
+| `tests/`              | Vitest unit and integration tests                                                        |                                                            |
+| `e2e/`                | Playwright tests; `@smoke` ones also run against the Docker image                        | Every user-visible feature gets an E2E test                |
+| `scripts/`            | Pipeline helpers, see README "Skripte"                                                   | Every script documents itself in its header                |
+| `docker/`             | nginx configuration of the image                                                         |                                                            |
+
+The core emits `GameEvent`s; the interface and sounds consume them. The renderer reads the state
+every frame. `src/core` never holds a sentence: player-facing text goes through `t()` in
+`src/logic/i18n.ts`, and a new key goes into both catalogues (a test checks).
+
+## Commands
+
+```bash
+npm ci
+npm run dev                     # http://localhost:5173
+npm run lint                    # ESLint, Prettier, Stylelint, markdownlint, SPDX
+npm run typecheck
+npm test                        # Vitest
+npm run coverage                # with the 95 % gate
+npm run e2e                     # Playwright, builds and serves on :4173
+./localPipeline.sh --noRun      # everything CI runs, including Docker
+npm run screenshots -- http://localhost:4173   # README screenshots from a preview build
+```
+
+## Working rules
+
+- **Green commits:** every commit passes the pipeline. `scripts/commit.sh [--full] "<message>"`
+  formats, verifies, commits and pushes; use `--full` for anything the browser or Docker sees.
+- **Versioning:** every commit bumps the version with `scripts/bump-version.sh` (patch for fixes,
+  docs, tooling; minor for features) and adds the matching CHANGELOG section.
+- **Commits:** small, atomic, Conventional Commits (`feat(core): …`, `fix(render): …`, `docs: …`)
+  with a body saying why.
+- **Tasks:** update `docs/tasks.md` when a requirement is added or done.
+- **E2E in headless Chrome** renders at a few frames per second: drive time through
+  `window.__aquarium` (`advance`, `command`, `buy`, `state`) instead of waiting.
+- **Babylon imports:** always from the symbol's own module, never from the package root.
+- **Licensing:** every file carries SPDX headers (GPL-3.0-or-later) or is covered by `REUSE.toml`;
+  `npm run spdx:fix` adds them.
+- **Releases:** tag `vX.Y.Z` matching `package.json` and push the tag; the release and Docker
+  workflows do the rest.
