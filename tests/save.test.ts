@@ -38,8 +38,8 @@ describe('saving', () => {
     expect(state.stock).toEqual(game.state.stock);
     expect(state.animals.map((a) => [a.id, a.species, a.temper, a.wild])).toEqual(game.state.animals.map((a) => [a.id, a.species, a.temper, a.wild]));
     for (const [i, a] of state.animals.entries()) {
-      expect(a.pos.x).toBeCloseTo(game.state.animals[i].pos.x, 0);
-      expect(a.hunger).toBeCloseTo(game.state.animals[i].hunger, 1);
+      expect(a.pos.x).toBeCloseTo(game.state.animals[i]!.pos.x, 0);
+      expect(a.hunger).toBeCloseTo(game.state.animals[i]!.hunger, 1);
     }
     expect(state.eggs.map((e) => e.species)).toEqual(['fish']);
     expect(state.decor.map((d) => d.kind)).toEqual(['castle']);
@@ -55,8 +55,8 @@ describe('saving', () => {
 
   it('leaves out dead animals and chased thieves', () => {
     const game = played();
-    game.state.animals[0].deadFor = 1;
-    game.state.animals[1].leaving = true;
+    game.state.animals[0]!.deadFor = 1;
+    game.state.animals[1]!.leaving = true;
     expect(decode(encode(game.state))!.animals).toHaveLength(game.state.animals.length - 2);
   });
 
@@ -90,11 +90,11 @@ describe('saving', () => {
 
   it('clamps numbers into the tank', () => {
     const good = JSON.parse(encode(played().state)) as { a: unknown[][] };
-    good.a[0][4] = 999;
-    good.a[0][7] = 5;
+    good.a[0]![4] = 999;
+    good.a[0]![7] = 5;
     const state = decode(JSON.stringify(good))!;
-    expect(state.animals[0].pos.x).toBe(9);
-    expect(state.animals[0].hunger).toBe(1);
+    expect(state.animals[0]!.pos.x).toBe(9);
+    expect(state.animals[0]!.hunger).toBe(1);
   });
 
   it('stores, loads and clears through the storage', () => {

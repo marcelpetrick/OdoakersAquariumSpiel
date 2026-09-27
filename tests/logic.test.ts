@@ -82,9 +82,9 @@ describe('hud', () => {
     const game = new Game(createGame(1));
     game.advance(8);
     const [a, b] = game.state.animals;
-    a.hunger = SAD_AT;
-    a.mood = 'verySad';
-    b.mood = 'sad';
+    a!.hunger = SAD_AT;
+    a!.mood = 'verySad';
+    b!.mood = 'sad';
     game.state.care.glass = SAD_AT;
     game.state.care.water = SAD_AT;
     const model = hudModel(game.state);
@@ -108,9 +108,9 @@ describe('hud', () => {
       { type: 'died', id: 1, species: 'crab' },
     ];
     for (const e of events) expect(hintFor(e)?.text.length).toBeGreaterThan(3);
-    expect(hintFor(events[0])?.text).toBe('Eine Schildkröte ist geschlüpft!');
-    expect(hintFor(events[10])?.text).toBe('Oh nein! Ein Krebs ist gestorben.');
-    expect(hintFor(events[9])?.text).toBe('Gekauft: Schatztruhe');
+    expect(hintFor(events[0]!)?.text).toBe('Eine Schildkröte ist geschlüpft!');
+    expect(hintFor(events[10]!)?.text).toBe('Oh nein! Ein Krebs ist gestorben.');
+    expect(hintFor(events[9]!)?.text).toBe('Gekauft: Schatztruhe');
     expect(hintFor({ type: 'thievesFled', count: 0 })).toBeNull();
     expect(hintFor({ type: 'cleaned' })?.tone).toBe('good');
     expect(hintFor({ type: 'died', id: 1, species: 'fish' })?.tone).toBe('bad');

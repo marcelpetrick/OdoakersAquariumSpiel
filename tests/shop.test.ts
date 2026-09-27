@@ -44,7 +44,7 @@ describe('shop', () => {
     for (const item of ['plant', 'rock', 'shell', 'chest', 'castle'] as const) expect(game.buy(item)).toBe(true);
     expect(game.state.decor.map((d) => d.kind)).toEqual(['plant', 'rock', 'shell', 'chest', 'castle']);
     const [a, b] = game.state.decor;
-    expect(Math.hypot(a.x - b.x, a.z - b.z)).toBeGreaterThan(1);
+    expect(Math.hypot(a!.x - b!.x, a!.z - b!.z)).toBeGreaterThan(1);
   });
 
   it('refuses without enough coins and says so', () => {

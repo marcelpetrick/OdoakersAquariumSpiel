@@ -113,6 +113,6 @@ describe('mood', () => {
     });
     stepMood(state, DEATH_NEGLECT + 1, () => undefined);
     expect(state.animals[0]?.mood).toBe('happy');
-    expect(isAlive(state.animals[0])).toBe(true);
+    expect(isAlive(state.animals[0]!)).toBe(true);
   });
 });

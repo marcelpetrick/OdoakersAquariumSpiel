@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.10.2] — 2026-09-27
+
+### Changed
+
+- TypeScript checks every array and record lookup for `undefined` (`noUncheckedIndexedAccess`).
+
 ## [0.10.1] — 2026-09-27
 
 ### Added

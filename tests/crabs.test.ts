@@ -25,8 +25,8 @@ describe('crabs', () => {
     const arrived = game.drainEvents().filter((e) => e.type === 'thiefArrived');
     expect(arrived.length).toBeGreaterThanOrEqual(1);
     const [thief] = wild(game.state);
-    expect(thief.temper).toBe('thief');
-    expect(thief.pos.y).toBeCloseTo(WALK_Y);
+    expect(thief!.temper).toBe('thief');
+    expect(thief!.pos.y).toBeCloseTo(WALK_Y);
   });
 
   it('never more than two thieves, and none without pets', () => {

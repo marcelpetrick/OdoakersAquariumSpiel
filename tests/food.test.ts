@@ -65,7 +65,7 @@ describe('feeding', () => {
     game.state.food = [];
     const [treat] = dropFood(game.state, 'treat', 0);
     const coins = game.state.coins;
-    eat(game.state, fish, treat, () => undefined);
+    eat(game.state, fish, treat!, () => undefined);
     expect(game.state.coins).toBe(coins + COINS_FOR.treat);
     expect(game.state.food).toEqual([]);
   });
@@ -76,24 +76,24 @@ describe('feeding', () => {
     const events: GameEvent[] = [];
     const [pellet] = dropFood(game.state, 'pellet', 0);
     const coins = game.state.coins;
-    eat(game.state, crab, pellet, (e) => events.push(e));
+    eat(game.state, crab, pellet!, (e) => events.push(e));
     expect(game.state.coins).toBe(coins);
     expect(events).toEqual([{ type: 'stolen', id: crab.id, food: 'pellet' }]);
     const [red] = dropFood(game.state, 'red', 0);
     const hunger = crab.hunger;
-    eat(game.state, crab, red, (e) => events.push(e));
+    eat(game.state, crab, red!, (e) => events.push(e));
     expect(crab.hunger).toBe(hunger);
     expect(events).toHaveLength(1);
-    expect(canEat(red, true)).toBe(false);
+    expect(canEat(red!, true)).toBe(false);
   });
 
   it('crabs only reach food on the sand, swimmers reach it anywhere', () => {
     const state = createGame(1);
     const [pellet] = dropFood(state, 'pellet', 0);
-    expect(canEat(pellet, false)).toBe(false);
-    expect(canEat(pellet, true)).toBe(true);
-    pellet.pos.y = SAND_Y;
-    expect(canEat(pellet, false)).toBe(true);
+    expect(canEat(pellet!, false)).toBe(false);
+    expect(canEat(pellet!, true)).toBe(true);
+    pellet!.pos.y = SAND_Y;
+    expect(canEat(pellet!, false)).toBe(true);
   });
 
   it('food sinks to the sand and rots there after a while', () => {
