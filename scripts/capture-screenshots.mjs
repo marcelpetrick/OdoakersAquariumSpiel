@@ -7,8 +7,8 @@
  *   npm run build && npm run preview &          # or: docker run -p 4173:8080 …
  *   node scripts/capture-screenshots.mjs [base-url]   (default http://localhost:4173)
  *
- * Writes docs/screenshots/aquarium.png (desktop, animals eating), shop.png (the shop) and
- * phone.png (a phone held upright). Drives the game through the `window.__aquarium` test hook,
+ * Writes docs/screenshots/aquarium.png (desktop, animals eating), shop.png (the shop), sell.png
+ * (selling animals) and phone.png (a phone held upright). Drives the game through the `window.__aquarium` test hook,
  * so the pictures are real renders of real game states. Needs Google Chrome (Playwright channel).
  */
 import { chromium } from '@playwright/test';
@@ -47,13 +47,16 @@ async function settle(page, ms = 2500) {
     window.__aquarium.command('treat');
     window.__aquarium.advance(3.2);
     window.__aquarium.command('feed');
-    window.__aquarium.advance(2.6);
+    window.__aquarium.advance(4);
   });
   await settle(page);
   await page.screenshot({ path: `${out}/aquarium.png` });
   await page.click('[data-cmd="shop"]');
   await settle(page, 800);
   await page.screenshot({ path: `${out}/shop.png` });
+  await page.click('[data-tab="sell"]');
+  await settle(page, 800);
+  await page.screenshot({ path: `${out}/sell.png` });
   await context.close();
 }
 

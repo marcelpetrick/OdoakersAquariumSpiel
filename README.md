@@ -32,8 +32,11 @@ sie mit rotem Futter vertreibt.
 
 <table>
   <tr>
-    <td width="62%"><img src="docs/screenshots/shop.png" alt="Der Laden mit Futter, bemalten Eiern und Deko"></td>
-    <td width="38%"><img src="docs/screenshots/phone.png" alt="Das Spiel auf einem Handy im Hochformat"></td>
+    <td width="50%"><img src="docs/screenshots/shop.png" alt="Der Laden mit Futter, bemalten Eiern und Deko"></td>
+    <td width="50%"><img src="docs/screenshots/sell.png" alt="Der Reiter Verkaufen mit den eigenen Tieren und ihren Preisen"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/screenshots/phone.png" alt="Das Spiel auf einem Handy im Hochformat" width="40%"></td>
   </tr>
 </table>
 

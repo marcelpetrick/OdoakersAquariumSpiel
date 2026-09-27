@@ -1,24 +1,24 @@
 # Plan
 
-Stand: 2026-09-27, Version 0.15.1. Alle Features aus [`visions.md`](../visions.md) (F-01 bis F-29)
-sind umgesetzt und getestet, siehe [`docs/tasks.md`](tasks.md). Offen sind die Verschönerung und
-der Abschluss.
+Stand: 2026-09-27. Alle Features aus [`visions.md`](../visions.md) (F-01 bis F-29)
+sind umgesetzt und getestet, siehe [`docs/tasks.md`](tasks.md). Die Verschönerung ist erledigt;
+offen ist der Abschluss.
 
 ## 1. Verschönerung („make it pretty“)
 
 Ziel: Das Aquarium soll auf den ersten Blick schön, lebendig und gemütlich aussehen, ohne dass es auf
 dem Handy ruckelt und ohne dass Tiere verdeckt werden.
 
-- [ ] **Wasser:** Lichtspiel (Kaustiken) auf dem Sand, glitzernde Wasseroberfläche, sanfter Verlauf
+- [x] **Wasser:** Lichtspiel (Kaustiken) auf dem Sand, glitzernde Wasseroberfläche, sanfter Verlauf
       von hell oben nach dunkel unten.
-- [ ] **Aquarium-Rückwand:** gemalter Unterwasser-Hintergrund mit Tang und Felsen, damit das Becken
+- [x] **Aquarium-Rückwand:** gemalter Unterwasser-Hintergrund mit Tang und Felsen, damit das Becken
       nicht leer wirkt.
-- [ ] **Grundausstattung:** ein paar Wasserpflanzen und Steine von Anfang an (zählen nicht zur Deko-Grenze).
-- [ ] **Tiere:** rosa Bäckchen, glänzende Augen; ein Funkeln, wenn ein Ei schlüpft.
-- [ ] **Zimmer:** Fenster mit Himmel und Sonne, Teppich, ein Bild an der Wand – gemütliches Kinderzimmer.
-- [ ] **Oberfläche:** Münzen hüpfen, wenn Geld kommt; „+1“ fliegt zum Münzzähler; Hinweise seitlich,
+- [x] **Grundausstattung:** ein paar Wasserpflanzen und Steine von Anfang an (zählen nicht zur Deko-Grenze).
+- [x] **Tiere:** rosa Bäckchen, glänzende Augen; ein Funkeln, wenn ein Ei schlüpft.
+- [x] **Zimmer:** Fenster mit Himmel und Sonne, Teppich, ein Bild an der Wand – gemütliches Kinderzimmer.
+- [x] **Oberfläche:** Münzen hüpfen, wenn Geld kommt; „+1“ fliegt zum Münzzähler; Hinweise seitlich,
       damit sie das Aquarium nicht verdecken.
-- [ ] Screenshots in der README neu aufnehmen.
+- [x] Screenshots in der README neu aufnehmen.
 
 ## 2. Abschluss
 

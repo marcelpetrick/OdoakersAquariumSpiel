@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.2] — 2026-09-27
+
+### Changed
+
+- README screenshots retaken with the prettier tank, plus a new one of selling animals; `npm run screenshots` also captures `sell.png`.
+- `docs/PLAN.md`: polishing is done.
+
 ## [0.16.1] — 2026-09-27
 
 ### Changed
