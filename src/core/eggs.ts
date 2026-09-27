@@ -24,5 +24,16 @@ export function stepEggs(state: GameState, dt: number, emit: Emit): void {
 function hatch(egg: Egg): Animal {
   // A freshly hatched crab from the red egg starts as the cheeky thief it mostly is.
   const temper = egg.species === 'crab' ? 'thief' : 'nice';
-  return { id: egg.id, species: egg.species, temper, wild: false, pos: { ...egg.pos }, target: { ...egg.pos }, hunger: 0.3 };
+  return {
+    id: egg.id,
+    species: egg.species,
+    temper,
+    wild: false,
+    pos: { ...egg.pos },
+    target: { ...egg.pos },
+    hunger: 0.3,
+    mood: 'happy',
+    neglect: 0,
+    deadFor: null,
+  };
 }

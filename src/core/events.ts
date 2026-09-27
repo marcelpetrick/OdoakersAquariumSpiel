@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import type { FoodKind, Species, Task } from './state';
+import type { FoodKind, Mood, Species, Task } from './state';
 
 /**
  * What happened during a step. The core only emits ids and numbers; the interface turns them into
@@ -21,6 +21,8 @@ export type GameEvent =
   /** The stock of this food is empty: time to go shopping. */
   | { type: 'noStock'; food: FoodKind }
   | { type: 'cleaned' }
-  | { type: 'waterChanged' };
+  | { type: 'waterChanged' }
+  | { type: 'moodChanged'; id: number; mood: Mood }
+  | { type: 'died'; id: number; species: Species };
 
 export type Emit = (event: GameEvent) => void;

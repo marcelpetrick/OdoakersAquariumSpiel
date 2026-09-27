@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { EAT_DISTANCE, FULL_HUNGER, HUNGER_SECONDS, SAND_Y, SPECIES, TANK, THIEF_SPEED } from './balance';
+import { EAT_DISTANCE, FULL_HUNGER, HUNGER_SECONDS, SAD_SPEED, SAND_Y, SPECIES, TANK, THIEF_SPEED } from './balance';
 import type { Emit } from './events';
 import { canEat, eat } from './food';
+import { isAlive } from './mood';
 import { distance, moveTowards } from './geometry';
 import { range } from './rng';
 import type { Animal, Food, GameState, Vec3 } from './state';
@@ -12,7 +13,8 @@ import type { Animal, Food, GameState, Vec3 } from './state';
 export const WALK_Y = SAND_Y + 0.25;
 
 export function speedOf(animal: Animal): number {
-  return animal.temper === 'thief' ? THIEF_SPEED : SPECIES[animal.species].speed;
+  const speed = animal.temper === 'thief' ? THIEF_SPEED : SPECIES[animal.species].speed;
+  return animal.mood === 'happy' ? speed : speed * SAD_SPEED;
 }
 
 /** A new place to wander to: anywhere in the water for swimmers, somewhere on the sand for crabs. */
@@ -44,6 +46,7 @@ function nearestFood(state: GameState, animal: Animal): Food | undefined {
  */
 export function stepAnimals(state: GameState, dt: number, emit: Emit): void {
   for (const animal of state.animals) {
+    if (!isAlive(animal)) continue;
     animal.hunger = Math.min(1, animal.hunger + dt / HUNGER_SECONDS);
     const food = animal.hunger > FULL_HUNGER ? nearestFood(state, animal) : undefined;
     if (food) {

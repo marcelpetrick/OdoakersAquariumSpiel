@@ -9,6 +9,8 @@ export type Species = 'crab' | 'fish' | 'turtle';
 export type Temper = 'nice' | 'thief';
 /** Pellets are the everyday food, treats the long sticks, red food drives thieves away. */
 export type FoodKind = 'pellet' | 'red' | 'treat';
+/** How an animal feels: happy, sad, or so sad the game warns about it. */
+export type Mood = 'happy' | 'sad' | 'verySad';
 
 export interface Vec3 {
   x: number;
@@ -27,6 +29,11 @@ export interface Animal {
   target: Vec3;
   /** 0 = full, 1 = starving. */
   hunger: number;
+  mood: Mood;
+  /** Seconds of sadness in a row; too much and the animal dies. */
+  neglect: number;
+  /** Seconds since it died, or null while alive. A dead animal floats up and fades away. */
+  deadFor: number | null;
 }
 
 export interface Food {

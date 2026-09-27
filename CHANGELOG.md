@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.6.0] — 2026-09-27
+
+### Added
+
+- Mood: hungry animals or a dirty tank make animals visibly sad and slow; care makes them happy again.
+- After a very long neglect (about half an hour of play) the game first warns that an animal is very sad; only then it dies, floats up gently and fades away.
+
 ## [0.5.0] — 2026-09-27
 
 ### Added

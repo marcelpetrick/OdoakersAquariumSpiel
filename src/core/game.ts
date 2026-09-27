@@ -6,6 +6,7 @@ import { changeWater, clean, soilSand, stepCare } from './care';
 import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
 import { dropFood, stepFood } from './food';
+import { stepMood } from './mood';
 import { createGame, type FoodKind, type GameState, type Task } from './state';
 import { stepAnimals } from './swim';
 
@@ -86,5 +87,6 @@ export class Game {
     stepAnimals(this.state, dt, emit);
     stepCare(this.state, dt);
     soilSand(this.state, stepEvents);
+    stepMood(this.state, dt, emit);
   }
 }

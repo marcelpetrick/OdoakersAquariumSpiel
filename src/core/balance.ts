@@ -64,3 +64,16 @@ export const MAX_QUEUE = 3;
 export const DIRT_SECONDS = { glass: 180, sand: 240, water: 360 } as const;
 /** Rotting food dirties the sand this much per piece. */
 export const ROT_DIRT = 0.03;
+
+/** An animal is sad when it is this hungry or its home is this dirty. */
+export const SAD_AT = 0.7;
+/** Seconds of sadness in a row before an animal dies (roughly half an hour of play without care). */
+export const DEATH_NEGLECT = 1500;
+/** From this much neglect on, the game warns that an animal is very sad. */
+export const WARN_NEGLECT = 900;
+/** A happy animal forgets neglect this many times faster than it built up. */
+export const RECOVER_RATE = 3;
+/** Sad animals move at this fraction of their speed. */
+export const SAD_SPEED = 0.5;
+/** Seconds a dead animal takes to float up and fade away. */
+export const FADE_SECONDS = 4;
