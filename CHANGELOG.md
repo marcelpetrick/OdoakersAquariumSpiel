@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.4.0] — 2026-09-27
+
+### Added
+
+- The boy: every task walks him to the right place (tank or shop door), he works there with the matching item in his hands and then stays put. Up to three taps are queued; food tasks without stock are refused with a hint.
+
 ## [0.3.0] — 2026-09-27
 
 ### Added

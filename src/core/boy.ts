@@ -1,0 +1,73 @@
+// SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import { BOY_SPEED, MAX_QUEUE, STATIONS, WORK_SECONDS } from './balance';
+import type { Emit } from './events';
+import { clamp } from './geometry';
+import type { Boy, Carry, FoodKind, Task } from './state';
+
+/** A food task names the food it uses. */
+export function foodOf(task: Task): FoodKind | null {
+  if (task === 'feed') return 'pellet';
+  if (task === 'treat' || task === 'red') return task;
+  return null;
+}
+
+/** Where the boy goes and what he carries for a task. He feeds from the spot nearest to him. */
+export function plan(task: Task, boyX: number): Boy['steps'] {
+  const atTank = clamp(boyX, STATIONS.tankMinX, STATIONS.tankMaxX);
+  const carry: Record<FoodKind, Carry> = { pellet: 'food', treat: 'treat', red: 'red' };
+  const food = foodOf(task);
+  if (food) return [{ x: atTank, seconds: WORK_SECONDS.feed, carry: carry[food] }];
+  return [{ x: STATIONS.door, seconds: WORK_SECONDS.shop, carry: 'bag' }];
+}
+
+/** Ask the boy to do something. Returns false when he already has too much to do. */
+export function requestTask(boy: Boy, task: Task): boolean {
+  const pending = boy.queue.length + (boy.task ? 1 : 0);
+  if (pending >= MAX_QUEUE) return false;
+  boy.queue.push(task);
+  return true;
+}
+
+/**
+ * Walk to the current step's spot, work there, then move on to the next step or task. `perform`
+ * applies the task's effect once its last step is done and says whether it worked.
+ */
+export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, x: number) => boolean): void {
+  let time = dt;
+  while (time > 0) {
+    if (!boy.task) {
+      const next = boy.queue.shift();
+      if (!next) {
+        boy.carry = 'none';
+        return;
+      }
+      boy.task = next;
+      boy.steps = plan(next, boy.x);
+      boy.workLeft = boy.steps.at(0)?.seconds ?? 0;
+      emit({ type: 'taskStarted', task: next });
+    }
+    const step = boy.steps.at(0);
+    if (!step) throw new Error('a task always has at least one step');
+    boy.carry = step.carry;
+    const gap = step.x - boy.x;
+    const walk = Math.min(Math.abs(gap), BOY_SPEED * time);
+    boy.x += Math.sign(gap) * walk;
+    time -= walk / BOY_SPEED;
+    if (Math.abs(step.x - boy.x) > 1e-9) return;
+    const work = Math.min(boy.workLeft, time);
+    boy.workLeft -= work;
+    time -= work;
+    if (boy.workLeft > 1e-9) return;
+    boy.steps.shift();
+    const following = boy.steps.at(0);
+    if (following) {
+      boy.workLeft = following.seconds;
+      continue;
+    }
+    const task = boy.task;
+    boy.task = null;
+    emit({ type: 'taskDone', task, ok: perform(task, boy.x) });
+  }
+}

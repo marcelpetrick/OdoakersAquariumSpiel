@@ -49,3 +49,13 @@ export const FOOD_ROT_SECONDS = 25;
 export const COINS_FOR = { pellet: 1, treat: 8 } as const;
 /** How much a piece fills an animal up. */
 export const FILL = { pellet: 0.15, treat: 0.5 } as const;
+
+/** The boy walks on the floor in front of the tank, along x. */
+export const ROOM = { minX: -15, maxX: 15 } as const;
+export const BOY_SPEED = 5;
+/** Where the boy stands for each place: at the tank he stays near his current spot. */
+export const STATIONS = { tankMinX: -6, tankMaxX: 6, tap: 13, door: -13.5, rest: 3 } as const;
+/** Seconds of work per task step. */
+export const WORK_SECONDS = { feed: 1, fetch: 1.2, clean: 2.5, pour: 2, shop: 1.5 } as const;
+/** How many tasks the boy remembers; more taps are ignored until he catches up. */
+export const MAX_QUEUE = 3;

@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { foodOf, requestTask, stepBoy } from './boy';
 import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
 import { dropFood, stepFood } from './food';
-import { createGame, type FoodKind, type GameState } from './state';
+import { createGame, type FoodKind, type GameState, type Task } from './state';
 import { stepAnimals } from './swim';
 
 /** Longest step the rules take at once; longer frames are split so nothing tunnels. */
@@ -30,6 +31,19 @@ export class Game {
   }
 
   /**
+   * Ask the boy to do a task. Food tasks are refused straight away (with a `noStock` event) when
+   * that food has run out, so the interface can point at the shop.
+   */
+  request(task: Task): boolean {
+    const food = foodOf(task);
+    if (food && this.state.stock[food] <= 0) {
+      this.events.push({ type: 'noStock', food });
+      return false;
+    }
+    return requestTask(this.state.boy, task);
+  }
+
+  /**
    * Put food into the tank right now, taking one portion from the stock. Returns false when the
    * stock is empty. The boy calls this once he stands at the tank.
    */
@@ -47,11 +61,21 @@ export class Game {
     return out;
   }
 
+  /** The effect of a task the boy has just finished at `x`. */
+  private perform(task: Task, x: number, emit: (e: GameEvent) => void): boolean {
+    const food = foodOf(task);
+    if (!food) return true;
+    if (this.feed(food, x)) return true;
+    emit({ type: 'noStock', food });
+    return false;
+  }
+
   private step(dt: number): void {
     const emit = (event: GameEvent): void => {
       this.events.push(event);
     };
     this.state.time += dt;
+    stepBoy(this.state.boy, dt, emit, (task, x) => this.perform(task, x, emit));
     stepEggs(this.state, dt, emit);
     stepFood(this.state, dt, emit);
     stepAnimals(this.state, dt, emit);

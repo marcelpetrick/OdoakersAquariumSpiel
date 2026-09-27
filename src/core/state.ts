@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { LAID_EGG_HATCH, SAND_Y, START_COINS, START_HATCH_TIMES, START_STOCK } from './balance';
+import { LAID_EGG_HATCH, SAND_Y, START_COINS, START_HATCH_TIMES, START_STOCK, STATIONS } from './balance';
 import type { Seeded } from './rng';
 
 export type Species = 'crab' | 'fish' | 'turtle';
@@ -45,6 +45,24 @@ export interface Egg {
   hatchIn: number;
 }
 
+/** Something the player asks the boy to do. */
+export type Task = 'feed' | 'treat' | 'red' | 'shop';
+/** What the boy holds while he works; the renderer draws it in his hands. */
+export type Carry = 'none' | 'food' | 'treat' | 'red' | 'bag';
+
+export interface Boy {
+  x: number;
+  /** Task he works on, or null when idle. */
+  task: Task | null;
+  /** Remaining steps of the current task: walk to x, then work for `seconds`. */
+  steps: { x: number; seconds: number; carry: Carry }[];
+  /** Seconds of work left at the current step once he has arrived. */
+  workLeft: number;
+  carry: Carry;
+  /** Tasks waiting after the current one. */
+  queue: Task[];
+}
+
 export interface Stock {
   pellet: number;
   treat: number;
@@ -60,6 +78,7 @@ export interface GameState extends Seeded {
   animals: Animal[];
   eggs: Egg[];
   food: Food[];
+  boy: Boy;
   nextId: number;
 }
 
@@ -73,9 +92,23 @@ export function layEgg(state: GameState, species: Species, pos: Vec3, hatchIn = 
   return egg;
 }
 
+export function newBoy(): Boy {
+  return { x: STATIONS.rest, task: null, steps: [], workLeft: 0, carry: 'none', queue: [] };
+}
+
 /** A fresh game: an empty tank with three eggs on the sand — crab (red), fish and turtle. */
 export function createGame(seed: number = Date.now()): GameState {
-  const state: GameState = { seed: seed >>> 0, time: 0, coins: START_COINS, stock: { ...START_STOCK }, animals: [], eggs: [], food: [], nextId: 1 };
+  const state: GameState = {
+    seed: seed >>> 0,
+    time: 0,
+    coins: START_COINS,
+    stock: { ...START_STOCK },
+    animals: [],
+    eggs: [],
+    food: [],
+    boy: newBoy(),
+    nextId: 1,
+  };
   const order: Species[] = ['crab', 'fish', 'turtle'];
   order.forEach((species, i) => {
     layEgg(state, species, { x: -4 + i * 4, y: SAND_Y, z: 0.5 }, START_HATCH_TIMES[i]);

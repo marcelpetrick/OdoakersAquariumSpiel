@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import type { FoodKind, Species } from './state';
+import type { FoodKind, Species, Task } from './state';
 
 /**
  * What happened during a step. The core only emits ids and numbers; the interface turns them into
@@ -13,6 +13,12 @@ export type GameEvent =
   | { type: 'ate'; id: number; food: FoodKind; coins: number }
   /** A thief crab ate food that was meant for the others. */
   | { type: 'stolen'; id: number; food: FoodKind }
-  | { type: 'foodRotted'; id: number };
+  | { type: 'foodRotted'; id: number }
+  /** The boy starts a task (he may still have to walk there). */
+  | { type: 'taskStarted'; task: Task }
+  /** The boy finished a task. `ok` is false when there was nothing to do it with (e.g. no food). */
+  | { type: 'taskDone'; task: Task; ok: boolean }
+  /** The stock of this food is empty: time to go shopping. */
+  | { type: 'noStock'; food: FoodKind };
 
 export type Emit = (event: GameEvent) => void;
