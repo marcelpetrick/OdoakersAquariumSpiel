@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.12.0] — 2026-09-27
+
+### Added
+
+- Playable in the browser: big touch buttons with picture, word and hotkey (Füttern, Leckerli, Rotes Futter, Putzen, Wasser, Laden), coin counter, stock badges and meters for cleanliness, water and mood.
+- Shop dialog with painted eggs, decorations and food packs; items the coins do not cover are greyed out.
+- Menu with a new game after a safety question, the list of hotkeys, zoom buttons and a sound switch.
+- Hints for hatching, new eggs, thieves, cleaning, shopping and deaths; warnings for hunger, dirt, cloudy water and very sad animals; the shop button bounces when food runs out.
+- Soft synthesised sounds (no audio files), quiet by default and mutable.
+- Autosave every five seconds and when the page is hidden; a broken save starts a fresh game.
+- End-to-end tests in Google Chrome for every feature, including a phone held upright.
+
 ## [0.11.0] — 2026-09-27
 
 ### Added

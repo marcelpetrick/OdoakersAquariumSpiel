@@ -1,0 +1,207 @@
+// SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import { Audio, type Sound } from './audio';
+import type { GameEvent } from './core/events';
+import { Game } from './core/game';
+import { AUTOSAVE_SECONDS, clearSave, loadGame, saveGame } from './core/save';
+import type { ShopItem } from './core/shop';
+import { createGame, type GameState, type Task } from './core/state';
+import { commandFor, type Command } from './logic/hotkeys';
+import { hintFor, hudModel } from './logic/hud';
+import { languageFrom, setLanguage, t } from './logic/i18n';
+import { World } from './render/world';
+import { View } from './ui/view';
+
+/** What the end-to-end tests can see and do, without waiting for real time to pass. */
+export interface TestHook {
+  state(): GameState;
+  advance(seconds: number): void;
+  command(command: Command): void;
+  buy(item: ShopItem): boolean;
+  save(): void;
+  counts(): ReturnType<World['counts']>;
+  distance(): number;
+  hints(): string[];
+}
+
+declare global {
+  interface Window {
+    __aquarium?: TestHook;
+  }
+}
+
+const TASKS: Partial<Record<Command, Task>> = { feed: 'feed', treat: 'treat', red: 'red', clean: 'clean', water: 'water' };
+
+function soundFor(event: GameEvent): Sound | null {
+  switch (event.type) {
+    case 'ate':
+      return event.coins > 0 ? 'coin' : 'plop';
+    case 'stolen':
+      return 'plop';
+    case 'hatched':
+    case 'eggLaid':
+      return 'hatch';
+    case 'thiefArrived':
+      return 'thief';
+    case 'thievesFled':
+    case 'bought':
+      return 'bought';
+    case 'taskStarted':
+      return event.task === 'clean' ? 'scrub' : null;
+    case 'waterChanged':
+      return 'splash';
+    case 'noStock':
+    case 'noMoney':
+    case 'full':
+      return 'warn';
+    case 'moodChanged':
+      return event.mood === 'verySad' ? 'warn' : null;
+    case 'died':
+      return 'died';
+    default:
+      return null;
+  }
+}
+
+/** Ties the rules, the 3D world, the HTML interface and the sounds together. */
+export class App {
+  private game: Game;
+  private readonly world: World;
+  private readonly view: View;
+  private readonly audio = new Audio();
+  private sinceSave = 0;
+  private readonly recentHints: string[] = [];
+
+  constructor(canvas: HTMLCanvasElement, ui: HTMLElement) {
+    setLanguage(languageFrom(window.location.search));
+    document.documentElement.lang = languageFrom(window.location.search);
+    document.title = t('title');
+    this.game = new Game(loadGame(localStorage) ?? createGame());
+    this.world = new World(canvas);
+    this.view = new View(
+      ui,
+      (command) => {
+        this.command(command);
+      },
+      (item) => this.buy(item),
+      () => {
+        this.newGame();
+      },
+    );
+    this.view.setMuted(this.audio.isMuted);
+
+    document.addEventListener('pointerdown', () => {
+      this.audio.unlock();
+    });
+    window.addEventListener('keydown', (event) => {
+      const command = commandFor(event);
+      if (!command) return;
+      event.preventDefault();
+      this.audio.unlock();
+      this.command(command);
+    });
+    window.addEventListener('resize', () => {
+      this.world.engine.resize();
+    });
+    // Save when the page is hidden or closed, not only every few seconds.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') this.save();
+    });
+    window.addEventListener('pagehide', () => {
+      this.save();
+    });
+
+    window.__aquarium = {
+      state: () => structuredClone(this.game.state),
+      advance: (seconds) => {
+        this.game.advance(seconds);
+        this.handleEvents();
+      },
+      command: (command) => {
+        this.command(command);
+      },
+      buy: (item) => this.buy(item),
+      save: () => {
+        this.save();
+      },
+      counts: () => this.world.counts(),
+      distance: () => this.world.distance,
+      hints: () => [...this.recentHints],
+    };
+  }
+
+  start(): void {
+    this.world.engine.runRenderLoop(() => {
+      // A hidden tab gets no frames: time in the aquarium only passes while someone watches.
+      const dt = Math.min(this.world.engine.getDeltaTime() / 1000, 0.1);
+      this.game.advance(dt);
+      this.handleEvents();
+      this.sinceSave += dt;
+      if (this.sinceSave >= AUTOSAVE_SECONDS) this.save();
+      this.view.update(hudModel(this.game.state), this.game.state);
+      this.world.render(this.game.state, dt);
+    });
+  }
+
+  private command(command: Command): void {
+    this.audio.play('click');
+    const task = TASKS[command];
+    if (task) {
+      this.game.request(task);
+      this.handleEvents();
+      return;
+    }
+    switch (command) {
+      case 'shop':
+        this.view.openShop();
+        break;
+      case 'menu':
+        this.view.openMenu();
+        break;
+      case 'close':
+        this.view.closeDialogs();
+        break;
+      case 'mute':
+        this.view.setMuted(this.audio.toggleMute());
+        break;
+      case 'zoomIn':
+        this.world.zoom('in');
+        break;
+      case 'zoomOut':
+        this.world.zoom('out');
+        break;
+    }
+  }
+
+  private buy(item: ShopItem): boolean {
+    const bought = this.game.buy(item);
+    this.handleEvents();
+    return bought;
+  }
+
+  private handleEvents(): void {
+    for (const event of this.game.drainEvents()) {
+      const sound = soundFor(event);
+      if (sound) this.audio.play(sound);
+      if (event.type === 'noStock') this.view.nudgeShop();
+      const hint = hintFor(event);
+      if (!hint) continue;
+      this.view.showHint(hint);
+      this.recentHints.push(hint.text);
+      if (this.recentHints.length > 20) this.recentHints.shift();
+    }
+  }
+
+  private save(): void {
+    this.sinceSave = 0;
+    saveGame(localStorage, this.game.state);
+  }
+
+  private newGame(): void {
+    clearSave(localStorage);
+    this.game = new Game(createGame());
+    this.world.reset();
+    this.save();
+  }
+}

@@ -1,0 +1,324 @@
+// SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+import { expect, test } from '@playwright/test';
+import { advance, advanceUntil, expectHint, hatchAll, open, state } from './support';
+
+test.describe('start', () => {
+  test('shows the aquarium with three eggs that hatch into crab, fish and turtle', async ({ page }) => {
+    await open(page);
+    await expect(page).toHaveTitle('Odoakers Aquarium');
+    await expect(page.locator('#stage')).toBeVisible();
+    const start = await state(page);
+    expect(start.eggs.map((e) => e.species)).toEqual(['crab', 'fish', 'turtle']);
+    await expect.poll(() => page.evaluate(() => window.__aquarium!.counts().eggs)).toBe(3);
+    const hatched = await hatchAll(page);
+    expect(hatched.animals.map((a) => a.species).sort()).toEqual(['crab', 'fish', 'turtle']);
+    await expectHint(page, 'Eine Schildkröte ist geschlüpft!');
+    await expect.poll(() => page.evaluate(() => window.__aquarium!.counts().animals)).toBe(3);
+  });
+
+  test('every action has a big button with a picture and a word', async ({ page }) => {
+    await open(page);
+    for (const [cmd, label] of [
+      ['feed', 'Füttern'],
+      ['treat', 'Leckerli'],
+      ['red', 'Rotes Futter'],
+      ['clean', 'Putzen'],
+      ['water', 'Wasser'],
+      ['shop', 'Laden'],
+    ]) {
+      const button = page.locator(`.actions [data-cmd="${cmd}"]`);
+      await expect(button).toBeVisible();
+      await expect(button).toContainText(label ?? '');
+      const box = await button.boundingBox();
+      expect(box?.height).toBeGreaterThanOrEqual(64);
+    }
+  });
+});
+
+test.describe('caring', () => {
+  test('feeding: the boy walks to the tank, the animals eat and pay coins', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    const before = await state(page);
+    await page.click('[data-cmd="feed"]');
+    await advance(page, 0.2);
+    expect((await state(page)).boy.carry).toBe('food');
+    const fed = await advanceUntil(page, (s) => s.coins > before.coins, 40);
+    expect(fed.stock.pellet).toBe(before.stock.pellet - 1);
+    // The real frame loop keeps running, so more pellets may be eaten meanwhile: at least this many.
+    await expect.poll(async () => Number(await page.locator('[data-testid="coins"]').textContent())).toBeGreaterThanOrEqual(fed.coins);
+    await expect(page.locator('[data-stock="pellet"]')).toHaveText(String(fed.stock.pellet));
+  });
+
+  test('treats are long sticks that pay more', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await page.click('[data-cmd="treat"]');
+    await advance(page, 1.5);
+    const food = (await state(page)).food;
+    expect(food.map((f) => f.kind)).toContain('treat');
+  });
+
+  test('cleaning scrubs glass and sand, fresh water clears the water', async ({ page }) => {
+    await open(page);
+    await advance(page, 200);
+    const dirty = await state(page);
+    expect(dirty.care.glass).toBeGreaterThan(0.9);
+    await expect(page.locator('[data-warning="warn.dirty"]')).toBeVisible();
+    await page.click('[data-cmd="clean"]');
+    await advanceUntil(page, (s) => s.care.glass < 0.05, 20);
+    await expectHint(page, 'Blitzblank!');
+    await page.click('[data-cmd="water"]');
+    await advance(page, 0.5);
+    expect((await state(page)).boy.carry).toBe('bucket');
+    await advanceUntil(page, (s) => s.care.water < 0.05, 30);
+    await expectHint(page, 'Frisches Wasser!');
+  });
+
+  test('thief crabs sneak in and steal; red food chases them away', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await advanceUntil(page, (s) => s.animals.some((a) => a.wild), 130);
+    await expectHint(page, /frecher Krebs/);
+    await page.click('[data-cmd="red"]');
+    const after = await advanceUntil(page, (s) => !s.animals.some((a) => a.wild), 40);
+    expect(after.stock.red).toBe(0);
+    await expectHint(page, 'Die frechen Krebse laufen weg!');
+  });
+
+  test('without food the game points at the shop', async ({ page }) => {
+    await open(page);
+    await advanceUntil(
+      page,
+      (s) => s.stock.pellet === 0,
+      120,
+      async () => {
+        await page.evaluate(() => {
+          window.__aquarium!.command('feed');
+        });
+      },
+    );
+    await page.click('[data-cmd="feed"]');
+    await expectHint(page, 'Kein Futter mehr – ab in den Laden!');
+    await expect(page.locator('[data-cmd="shop"]')).toHaveClass(/nudge/);
+    await expect(page.locator('[data-stock="pellet"]')).toHaveText('0');
+    await expect(page.locator('[data-stock="pellet"]')).toHaveClass(/empty/);
+  });
+
+  test('much food brings a new egg', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    let laid = false;
+    for (let round = 0; round < 12 && !laid; round++) {
+      await page.evaluate(() => {
+        window.__aquarium!.command('treat');
+        window.__aquarium!.command('feed');
+      });
+      await advance(page, 25);
+      await page.evaluate(() => {
+        window.__aquarium!.buy('treat');
+      });
+      await advance(page, 5);
+      laid = (await page.evaluate(() => window.__aquarium!.hints())).includes('Juhu, ein neues Ei!');
+    }
+    expect(laid).toBe(true);
+  });
+});
+
+test.describe('shop', () => {
+  test('buys food, eggs and decorations; refuses what the coins do not cover', async ({ page }) => {
+    await open(page);
+    await page.click('[data-cmd="shop"]');
+    const shop = page.locator('dialog.shop');
+    await expect(shop).toBeVisible();
+    await expect(shop.locator('[data-item="castle"]')).toBeDisabled();
+    await shop.locator('[data-item="plant"]').click();
+    await expect(page.locator('[data-testid="shop-coins"]')).toHaveText('10');
+    await shop.locator('[data-item="pellet"]').click();
+    const s = await state(page);
+    expect(s.decor.map((d) => d.kind)).toEqual(['plant']);
+    expect(s.stock.pellet).toBe(15);
+    await expect(shop.locator('[data-item="fishEgg"]')).toBeDisabled();
+    await shop.locator('.close').click();
+    await expect(shop).toBeHidden();
+    await expect.poll(() => page.evaluate(() => window.__aquarium!.counts().decor)).toBe(1);
+    await advance(page, 0.5);
+    expect((await state(page)).boy.carry).toBe('bag');
+  });
+
+  test('eggs bought in the shop hatch in the tank', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await page.evaluate(() => {
+      // Earn enough for an egg the quick way.
+      const hook = window.__aquarium!;
+      for (let i = 0; i < 3; i++) hook.command('treat');
+    });
+    await advance(page, 40);
+    const rich = await state(page);
+    expect(rich.coins).toBeGreaterThanOrEqual(25);
+    await page.click('[data-cmd="shop"]');
+    await page.locator('dialog.shop [data-item="turtleEgg"]').click();
+    await page.keyboard.press('Escape');
+    expect((await state(page)).eggs.map((e) => e.species)).toEqual(['turtle']);
+    await advance(page, 21);
+    expect((await state(page)).animals.filter((a) => a.species === 'turtle' && !a.wild)).toHaveLength(2);
+  });
+});
+
+test.describe('controls', () => {
+  test('hotkeys trigger the actions', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await page.locator('#stage').click({ position: { x: 5, y: 300 } });
+    await page.keyboard.press('f');
+    await advance(page, 0.2);
+    expect((await state(page)).boy.task).toBe('feed');
+    await advance(page, 5);
+    await page.keyboard.press('p');
+    await advance(page, 0.2);
+    expect((await state(page)).boy.task).toBe('clean');
+    await page.keyboard.press('e');
+    await expect(page.locator('dialog.shop')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog.shop')).toBeHidden();
+    await page.keyboard.press('m');
+    await expect(page.locator('[data-cmd="mute"]')).toHaveAttribute('aria-label', 'Ton an');
+    await page.keyboard.press('m');
+    await expect(page.locator('[data-cmd="mute"]')).toHaveAttribute('aria-label', 'Ton aus');
+  });
+
+  test('zooms in and out with buttons and keys, within limits', async ({ page }) => {
+    await open(page);
+    const distance = () => page.evaluate(() => window.__aquarium!.distance());
+    const start = await distance();
+    await page.click('[data-cmd="zoomIn"]');
+    expect(await distance()).toBeLessThan(start);
+    await page.keyboard.press('-');
+    await page.keyboard.press('-');
+    expect(await distance()).toBeGreaterThan(start);
+    for (let i = 0; i < 15; i++) await page.click('[data-cmd="zoomIn"]');
+    expect(await distance()).toBe(10);
+    for (let i = 0; i < 15; i++) await page.click('[data-cmd="zoomOut"]');
+    expect(await distance()).toBe(38);
+  });
+
+  test('plays on a phone held upright', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    const page = await context.newPage();
+    await open(page);
+    for (const cmd of ['feed', 'treat', 'red', 'clean', 'water', 'shop']) {
+      const box = await page.locator(`.actions [data-cmd="${cmd}"]`).boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+      expect(box!.height).toBeGreaterThanOrEqual(56);
+    }
+    await hatchAll(page);
+    await page.locator('[data-cmd="feed"]').tap();
+    await advance(page, 0.2);
+    expect((await state(page)).boy.task).toBe('feed');
+    await context.close();
+  });
+
+  test('speaks English with ?lang=en', async ({ page }) => {
+    await open(page, '/?lang=en');
+    await expect(page.locator('[data-cmd="feed"]')).toContainText('Feed');
+    await expect(page).toHaveTitle("Odoaker's Aquarium");
+  });
+});
+
+test.describe('mood', () => {
+  test('neglected animals get sad first, with warnings, and die only much later', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await advance(page, 300);
+    const sad = await state(page);
+    expect(sad.animals.filter((a) => !a.wild).every((a) => a.mood !== 'happy')).toBe(true);
+    expect(sad.animals.filter((a) => !a.wild).every((a) => a.deadFor === null)).toBe(true);
+    await expect(page.locator('[data-warning="warn.hungry"]')).toBeVisible();
+    await expect(page.locator('[data-meter="happy"]')).toHaveClass(/low/);
+    await advance(page, 900);
+    await expect(page.locator('[data-warning="warn.verySad"]')).toBeVisible();
+    await advance(page, 700);
+    const gone = await state(page);
+    expect(gone.animals.filter((a) => !a.wild)).toEqual([]);
+    expect(await page.evaluate(() => window.__aquarium!.hints())).toContain('Oh nein! Ein Fisch ist gestorben.');
+  });
+
+  test('care makes sad animals happy again', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await advance(page, 250);
+    await page.click('[data-cmd="clean"]');
+    await advance(page, 10);
+    await page.click('[data-cmd="water"]');
+    await advance(page, 12);
+    // A long neglect needs several meals; the boy feeds, the animals eat, again and again.
+    const pets = (s: Awaited<ReturnType<typeof state>>) => s.animals.filter((a) => !a.wild && a.species !== 'crab');
+    let happy = false;
+    for (let round = 0; round < 8 && !happy; round++) {
+      await page.click('[data-cmd="feed"]');
+      await advance(page, 12);
+      happy = pets(await state(page)).every((a) => a.mood === 'happy');
+    }
+    expect(happy).toBe(true);
+    expect((await state(page)).care.water).toBeLessThan(0.2);
+  });
+});
+
+test.describe('saving', () => {
+  test('the game continues after closing and reopening the page', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await page.evaluate(() => {
+      window.__aquarium!.buy('rock');
+    });
+    await advance(page, 6);
+    const before = await state(page);
+    await page.waitForFunction(() => localStorage.getItem('odoakers-aquarium/save') !== null);
+    await page.reload();
+    await page.waitForFunction(() => window.__aquarium !== undefined);
+    const after = await state(page);
+    expect(after.coins).toBe(before.coins);
+    expect(after.decor.map((d) => d.kind)).toEqual(['rock']);
+    expect(after.animals.map((a) => a.species).sort()).toEqual(before.animals.map((a) => a.species).sort());
+    expect(after.eggs).toEqual([]);
+  });
+
+  test('saves every few seconds on its own', async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => {
+      localStorage.removeItem('odoakers-aquarium/save');
+    });
+    await page.waitForFunction(() => localStorage.getItem('odoakers-aquarium/save') !== null, null, { timeout: 30_000 });
+    const size = await page.evaluate(() => localStorage.getItem('odoakers-aquarium/save')?.length ?? 0);
+    expect(size).toBeLessThan(1000);
+  });
+
+  test('a broken save starts a fresh game instead of crashing', async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('odoakers-aquarium/save', '{"v":1,"broken":');
+    });
+    await open(page);
+    expect((await state(page)).eggs).toHaveLength(3);
+  });
+
+  test('a new game from the menu asks first', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await page.click('[data-cmd="menu"]');
+    await page.click('[data-action="new-game"]');
+    await page.click('[data-action="cancel-new"]');
+    expect((await state(page)).animals).toHaveLength(3);
+    await page.click('[data-action="new-game"]');
+    await page.click('[data-action="confirm-new"]');
+    await expect(page.locator('dialog.menu')).toBeHidden();
+    const fresh = await state(page);
+    expect(fresh.animals).toEqual([]);
+    expect(fresh.eggs).toHaveLength(3);
+  });
+});
