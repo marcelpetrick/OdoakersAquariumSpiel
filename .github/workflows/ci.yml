@@ -40,7 +40,7 @@ jobs:
           node-version: 24
           cache: npm
 
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10
 
       - run: npm ci --no-audit --no-fund
 

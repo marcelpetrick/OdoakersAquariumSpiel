@@ -19,7 +19,8 @@
 #   6. Unit and integration tests with coverage; fails below 95 %
 #   7. Production build with Vite into dist/
 #   8. End-to-end tests with Playwright in Google Chrome
-#   9. Docker image build and smoke test (skipped with --noDocker or without Docker)
+#   9. Docker image build, smoke test and the @smoke E2E tests against the container
+#      (skipped with --noDocker or without Docker)
 #  10. Launch the preview server and open the game (suppressed with --noRun)
 #  11. Print a stage-by-stage summary
 #
@@ -120,9 +121,9 @@ check_prerequisites() {
     [[ ${major} -ge 24 ]] || { echo "Node.js 24 or newer required"; return 1; }
 }
 
-# The Docker smoke test serves the image on a free port and fetches the page and a health endpoint.
+# Serve the image on a free port, check page, asset, /healthz and non-root, then run @smoke E2E tests.
 docker_smoke() {
-    ./scripts/docker-smoke.sh "${IMAGE_TAG}"
+    ./scripts/docker-smoke.sh "${IMAGE_TAG}" --e2e
 }
 
 run_stage "prerequisites" check_prerequisites || { printf '\nAborting: prerequisites missing.\n'; exit 1; }

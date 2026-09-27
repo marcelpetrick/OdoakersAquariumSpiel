@@ -3,6 +3,9 @@
 
 import { defineConfig } from '@playwright/test';
 
+/** Set BASE_URL to test a running server instead, e.g. the Docker container (scripts/docker-smoke.sh). */
+const external = process.env.BASE_URL;
+
 export default defineConfig({
   testDir: 'e2e',
   timeout: 120_000,
@@ -14,17 +17,19 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: 'test-results',
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: external ?? 'http://localhost:4173',
     channel: 'chrome',
     viewport: { width: 1280, height: 720 },
     launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] },
   },
-  webServer: {
-    command: 'npm run build && npm run preview',
-    url: 'http://localhost:4173',
-    // Locally the suite always builds what it is about to test: reusing a server that happens to
-    // be on the port would certify a stale `dist/` and report it green. On CI nothing is listening.
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: external
+    ? undefined
+    : {
+        command: 'npm run build && npm run preview',
+        url: 'http://localhost:4173',
+        // Locally the suite always builds what it is about to test: reusing a server that happens to
+        // be on the port would certify a stale `dist/` and report it green. On CI nothing is listening.
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });

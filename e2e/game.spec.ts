@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 import { advance, advanceUntil, expectHint, hatchAll, open, state } from './support';
 
 test.describe('start', () => {
-  test('shows the aquarium with three eggs that hatch into crab, fish and turtle', async ({ page }) => {
+  test('shows the aquarium with three eggs that hatch into crab, fish and turtle @smoke', async ({ page }) => {
     await open(page);
     await expect(page).toHaveTitle('Odoakers Aquarium');
     await expect(page.locator('#stage')).toBeVisible();
@@ -38,7 +38,7 @@ test.describe('start', () => {
 });
 
 test.describe('caring', () => {
-  test('feeding: the boy walks to the tank, the animals eat and pay coins', async ({ page }) => {
+  test('feeding: the boy walks to the tank, the animals eat and pay coins @smoke', async ({ page }) => {
     await open(page);
     await hatchAll(page);
     const before = await state(page);
@@ -128,7 +128,7 @@ test.describe('caring', () => {
 });
 
 test.describe('shop', () => {
-  test('buys food, eggs and decorations; refuses what the coins do not cover', async ({ page }) => {
+  test('buys food, eggs and decorations; refuses what the coins do not cover @smoke', async ({ page }) => {
     await open(page);
     await page.click('[data-cmd="shop"]');
     const shop = page.locator('dialog.shop');
@@ -271,7 +271,7 @@ test.describe('mood', () => {
 });
 
 test.describe('saving', () => {
-  test('the game continues after closing and reopening the page', async ({ page }) => {
+  test('the game continues after closing and reopening the page @smoke', async ({ page }) => {
     await open(page);
     await hatchAll(page);
     await page.evaluate(() => {

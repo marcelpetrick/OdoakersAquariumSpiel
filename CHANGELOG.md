@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.13.0] — 2026-09-27
+
+### Added
+
+- Docker image: multi-stage build (Node.js 24 builds, unprivileged nginx 1.30 serves on port 8080) with gzip, long caching for hashed assets, security headers, a strict Content-Security-Policy and a `/healthz` health check.
+- `scripts/docker-smoke.sh`: starts an image, waits until healthy, checks page, asset, health endpoint and non-root user, and optionally runs the @smoke E2E tests against the container.
+- Docker workflow: builds and smoke-tests every push and pull request and publishes to ghcr.io (`latest`, branch, sha, and `X.Y.Z`/`X.Y` for release tags).
+- The local pipeline builds and tests the image as its last stage.
+
 ## [0.12.0] — 2026-09-27
 
 ### Added
