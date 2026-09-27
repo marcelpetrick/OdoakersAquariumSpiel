@@ -13,7 +13,9 @@ describe('cleaning and water', () => {
   });
 
   it('glass, sand and water get dirty over time, up to completely', () => {
+    // An empty tank: no nice crab tidying the sand.
     const game = new Game(createGame(1));
+    game.state.eggs = [];
     game.advance(60);
     const { glass, sand, water } = game.state.care;
     expect(glass).toBeCloseTo(60 / DIRT_SECONDS.glass, 3);

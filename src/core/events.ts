@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import type { FoodKind, Mood, Species, Task } from './state';
+import type { FoodKind, Mood, Species, Task, Temper } from './state';
 
 /**
  * What happened during a step. The core only emits ids and numbers; the interface turns them into
@@ -25,6 +25,14 @@ export type GameEvent =
   | { type: 'moodChanged'; id: number; mood: Mood }
   | { type: 'died'; id: number; species: Species }
   /** A well fed animal laid an egg. */
-  | { type: 'eggLaid'; id: number; species: Species };
+  | { type: 'eggLaid'; id: number; species: Species }
+  /** A wild thief crab sneaked into the tank. */
+  | { type: 'thiefArrived'; id: number }
+  /** The own crab changed its mind. */
+  | { type: 'temperChanged'; id: number; temper: Temper }
+  /** Red food chased `count` thieves away. */
+  | { type: 'thievesFled'; count: number }
+  /** A chased thief has left the tank. */
+  | { type: 'thiefLeft'; id: number };
 
 export type Emit = (event: GameEvent) => void;

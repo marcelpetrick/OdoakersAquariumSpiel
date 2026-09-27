@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
+import { TEMPER_SWITCH } from './balance';
 import type { Emit } from './events';
 import type { Animal, Egg, GameState } from './state';
 
@@ -35,5 +36,7 @@ function hatch(egg: Egg): Animal {
     mood: 'happy',
     neglect: 0,
     deadFor: null,
+    temperIn: TEMPER_SWITCH.max,
+    leaving: false,
   };
 }

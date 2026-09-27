@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { LAID_EGG_HATCH, SAND_Y, START_COINS, START_HATCH_TIMES, START_STOCK, STATIONS } from './balance';
+import { LAID_EGG_HATCH, SAND_Y, START_COINS, START_HATCH_TIMES, START_STOCK, STATIONS, THIEF_ARRIVAL } from './balance';
 import type { Seeded } from './rng';
 
 export type Species = 'crab' | 'fish' | 'turtle';
@@ -34,6 +34,10 @@ export interface Animal {
   neglect: number;
   /** Seconds since it died, or null while alive. A dead animal floats up and fades away. */
   deadFor: number | null;
+  /** Seconds until an own crab changes its mind between nice and thief. */
+  temperIn: number;
+  /** A thief chased away by red food, on its way out of the tank. */
+  leaving: boolean;
 }
 
 export interface Food {
@@ -96,6 +100,8 @@ export interface GameState extends Seeded {
   care: Care;
   /** Food eaten by the player's animals since the last laid egg, in BREED_WEIGHT points. */
   fed: number;
+  /** Seconds until the next wild thief crab sneaks in. */
+  thiefIn: number;
   nextId: number;
 }
 
@@ -131,6 +137,7 @@ export function createGame(seed: number = Date.now()): GameState {
     boy: newBoy(),
     care: { glass: 0, sand: 0, water: 0 },
     fed: 0,
+    thiefIn: THIEF_ARRIVAL.max,
     nextId: 1,
   };
   const order: Species[] = ['crab', 'fish', 'turtle'];

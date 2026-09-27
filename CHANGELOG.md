@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.8.0] — 2026-09-27
+
+### Added
+
+- Wild red thief crabs sneak into the tank on their own (at most two) and steal food from the others.
+- The own crab switches between light red (nice, tidies the sand) and red (thief).
+- Red food chases every thief out of the tank and calms the own crab for a while.
+
 ## [0.7.0] — 2026-09-27
 
 ### Added

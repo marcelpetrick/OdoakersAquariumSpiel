@@ -48,7 +48,8 @@ describe('mood', () => {
     const ids = game.state.animals.map((a) => a.id);
     let warnedAt = -1;
     let diedAt = -1;
-    for (let t = 0; t < 3000 && game.state.animals.length > 0; t += 1) {
+    const pets = () => game.state.animals.filter((a) => !a.wild);
+    for (let t = 0; t < 3000 && pets().length > 0; t += 1) {
       game.advance(1);
       const batch = game.drainEvents();
       events.push(...batch);
@@ -65,7 +66,7 @@ describe('mood', () => {
         .map((e) => e.id)
         .sort(),
     ).toEqual(ids.sort());
-    expect(game.state.animals).toEqual([]);
+    expect(pets()).toEqual([]);
   });
 
   it('a dead animal stops moving and eating and fades away', () => {
@@ -107,6 +108,8 @@ describe('mood', () => {
       mood: 'happy',
       neglect: 0,
       deadFor: null,
+      temperIn: 10,
+      leaving: false,
     });
     stepMood(state, DEATH_NEGLECT + 1, () => undefined);
     expect(state.animals[0]?.mood).toBe('happy');

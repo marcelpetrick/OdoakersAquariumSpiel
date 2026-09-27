@@ -3,6 +3,7 @@
 
 import { foodOf, requestTask, stepBoy } from './boy';
 import { stepBreeding } from './breeding';
+import { chaseThieves, stepCrabs } from './crabs';
 import { changeWater, clean, soilSand, stepCare } from './care';
 import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
@@ -70,7 +71,10 @@ export class Game {
     if (task === 'water') changeWater(this.state, emit);
     const food = foodOf(task);
     if (!food) return true;
-    if (this.feed(food, x)) return true;
+    if (this.feed(food, x)) {
+      if (food === 'red') chaseThieves(this.state, emit);
+      return true;
+    }
     emit({ type: 'noStock', food });
     return false;
   }
@@ -86,6 +90,7 @@ export class Game {
     stepEggs(this.state, dt, emit);
     stepFood(this.state, dt, emit);
     stepAnimals(this.state, dt, emit);
+    stepCrabs(this.state, dt, emit);
     stepCare(this.state, dt);
     soilSand(this.state, stepEvents);
     stepMood(this.state, dt, emit);
