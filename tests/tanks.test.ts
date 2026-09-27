@@ -18,6 +18,22 @@ function rich(seed = 3): Game {
 }
 
 describe('further aquariums', () => {
+  it('a new game has exactly one; another one only comes by buying it with enough coins', () => {
+    const game = new Game(createGame(1));
+    expect(game.state.tanks).toHaveLength(1);
+    game.advance(120);
+    expect(game.state.tanks).toHaveLength(1);
+    game.state.coins = TANK_PRICES[0] - 1;
+    expect(blocker(game.state, 'tank')).toBe('noMoney');
+    expect(game.buy('tank')).toBe(false);
+    expect(game.drainEvents()).toContainEqual({ type: 'noMoney', item: 'tank' });
+    expect(game.state.tanks).toHaveLength(1);
+    game.state.coins = TANK_PRICES[0];
+    expect(game.buy('tank')).toBe(true);
+    expect(game.state.tanks).toHaveLength(2);
+    expect(game.state.coins).toBe(0);
+  });
+
   it('the next aquarium costs more each time; there is room for three', () => {
     const game = rich();
     expect(priceOf('tank', game.state)).toBe(TANK_PRICES[0]);

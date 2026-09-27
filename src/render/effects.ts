@@ -4,7 +4,7 @@
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
-import { COLORS, type Kit } from './kit';
+import { COLORS, type Kit, stillness } from './kit';
 
 const LIFETIME = 1.2;
 
@@ -23,7 +23,9 @@ export class Sparkles {
     this.root = new TransformNode('sparkles', kit.scene);
   }
 
+  /** No burst for devices that asked for less motion. */
   burst(at: Vector3, count = 14): void {
+    if (stillness()) return;
     const material = this.kit.mat('sparkle', COLORS.gold, 1);
     for (let i = 0; i < count; i++) {
       const angle = (i / count) * Math.PI * 2;

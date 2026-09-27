@@ -23,11 +23,11 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 - [x] Fragenkatalog und `balance.ts` passen zusammen: neues Tier nach etwa 3 Portionen, traurig nach
       gut 2 bis 3½ Minuten; Annahmen zu Verkaufspreisen und Taschengeld ergänzt.
 - [x] F-03 „klaut meistens“: Der eigene Krebs ist 60 bis 100 Sekunden frech und 25 bis 45 Sekunden lieb.
-- [ ] E2E-Lücken: Hotkeys L, W, R, H und Buchstaben auf den Knöpfen, Mausrad-Zoom, Leckerli bringen mehr
+- [x] E2E-Lücken: Hotkeys L, W, R, H und Buchstaben auf den Knöpfen, Mausrad-Zoom, Leckerli bringen mehr
       Geld, Diebe klauen wirklich, der Spielstand stellt Schmutz, Vorrat und Junge wieder her.
-- [ ] F-32 abgesichert: kein zweites Aquarium ohne Kauf, zu wenig Münzen wird abgelehnt, „Neues Spiel“
+- [x] F-32 abgesichert: kein zweites Aquarium ohne Kauf, zu wenig Münzen wird abgelehnt, „Neues Spiel“
       lässt nur ein Aquarium übrig, kein leerer Tisch für ungekaufte Aquarien.
-- [ ] `prefers-reduced-motion` beruhigt auch die 3D-Szene, nicht nur die Oberfläche.
+- [x] `prefers-reduced-motion` beruhigt auch die 3D-Szene, nicht nur die Oberfläche.
 - [x] Unbenutzte Konstante `ROOM` in `balance.ts` (entfernt mit F-32).
 
 ## 3. Qualitätskontrolle in der Pipeline

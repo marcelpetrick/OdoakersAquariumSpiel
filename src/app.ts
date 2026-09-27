@@ -23,6 +23,8 @@ export interface TestHook {
   save(): void;
   counts(): ReturnType<World['counts']>;
   distance(): number;
+  /** Where the camera looks along the room, i.e. which aquarium is in view. */
+  lookingAt(): number;
   hints(): string[];
 }
 
@@ -148,6 +150,7 @@ export class App {
       },
       counts: () => this.world.counts(),
       distance: () => this.world.distance,
+      lookingAt: () => this.world.lookingAt,
       hints: () => [...this.recentHints],
     };
   }

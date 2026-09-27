@@ -7,7 +7,7 @@ import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { FADE_SECONDS } from '../core/balance';
 import type { Animal, Egg, Species } from '../core/state';
-import { COLORS, type Kit, toWorld } from './kit';
+import { COLORS, type Kit, stillness, toWorld } from './kit';
 
 /** A body colour that fades towards grey when the animal is sad, and fully when it died. */
 interface Tint {
@@ -46,6 +46,7 @@ export function eggMaterial(kit: Kit, species: Species): StandardMaterial {
 export class EggView {
   readonly root: TransformNode;
   private readonly shell: Mesh;
+  private readonly still = stillness();
 
   constructor(kit: Kit, egg: Egg) {
     this.root = new TransformNode(`egg-${egg.id}`, kit.scene);
@@ -55,7 +56,7 @@ export class EggView {
 
   /** Eggs wobble more and more just before they hatch. */
   update(egg: Egg, time: number): void {
-    const excitement = egg.hatchIn < 3 ? (3 - egg.hatchIn) / 3 : 0.05;
+    const excitement = this.still ? 0 : egg.hatchIn < 3 ? (3 - egg.hatchIn) / 3 : 0.05;
     this.shell.rotation.z = Math.sin(time * 14) * 0.25 * excitement;
     this.root.position = toWorld(egg.pos);
   }
@@ -77,6 +78,7 @@ export class AnimalView {
   private age = 0;
   private last = { x: 0, z: 0 };
   private temper: Animal['temper'];
+  private readonly still = stillness();
 
   constructor(
     private readonly kit: Kit,
@@ -230,9 +232,10 @@ export class AnimalView {
 
     const alive = animal.deadFor === null;
     const speed = animal.mood === 'happy' ? 1 : 0.4;
+    const lively = alive && !this.still;
     for (const w of this.wiggle)
-      w.node.rotation[w.axis] = alive && (moving || animal.species !== 'crab') ? Math.sin(time * w.speed * speed + w.phase) * w.amount : 0;
-    this.body.position.y = alive && animal.species !== 'crab' ? Math.sin(time * 2 + animal.id) * 0.08 : 0;
+      w.node.rotation[w.axis] = lively && (moving || animal.species !== 'crab') ? Math.sin(time * w.speed * speed + w.phase) * w.amount : 0;
+    this.body.position.y = lively && animal.species !== 'crab' ? Math.sin(time * 2 + animal.id) * 0.08 : 0;
 
     if (animal.species === 'crab' && animal.temper !== this.temper) {
       this.temper = animal.temper;

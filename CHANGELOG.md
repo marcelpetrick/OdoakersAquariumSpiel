@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.2] — 2026-09-27
+
+### Fixed
+
+- With `prefers-reduced-motion` the 3D scene calms down too: no wiggling, bobbing, swaying plants, bubbles or sparkles, and the camera jumps to another aquarium instead of gliding. The animals still swim where they want to go.
+
+### Added
+
+- E2E tests for the gaps the audit found: the letters on every button and the L, W, R and H hotkeys, zooming with the mouse wheel, treats paying more than pellets, thieves really stealing, and a reload restoring stock, dirt and the boy. For F-32: a new game has one aquarium, a further one is refused without coins, and "New game" leaves exactly one.
+
 ## [0.18.1] — 2026-09-27
 
 ### Changed

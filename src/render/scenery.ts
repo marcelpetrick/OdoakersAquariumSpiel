@@ -7,7 +7,7 @@ import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { SAND_Y, TANK } from '../core/balance';
-import { COLORS, type Kit, TANK_BASE } from './kit';
+import { COLORS, type Kit, stillness, TANK_BASE } from './kit';
 
 /** Pseudo random but fixed, so the scenery looks the same every time. */
 function scatter(i: number, salt: number): number {
@@ -272,6 +272,7 @@ export class Scenery {
   }
 
   update(time: number): void {
+    if (stillness()) return;
     for (const m of this.moving) {
       m.texture.uOffset = time * m.u;
       m.texture.vOffset = time * m.v;

@@ -10,7 +10,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Decoration, Food } from '../core/state';
-import { COLORS, type Kit, SAND_TOP, toWorld } from './kit';
+import { COLORS, type Kit, SAND_TOP, stillness, toWorld } from './kit';
 
 /** Pellets are little brown balls, treats long sticks, red and blue food glowing balls. */
 export class FoodView {
@@ -44,11 +44,6 @@ export class FoodView {
 function scatter(id: number, salt: number): number {
   const x = Math.sin(id * 12.9898 + salt * 78.233) * 43758.5453;
   return x - Math.floor(x);
-}
-
-/** Children who asked their device for less motion get still plants, no bubbles and no glints. */
-function stillness(): boolean {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
 /** A material with a shine, for gold, pearls and the inside of shells. */
@@ -348,6 +343,7 @@ export class DecorView {
   readonly root: InstancedMesh;
   private readonly kind: Decoration['kind'];
   private readonly phase: number;
+  // Children who asked their device for less motion get still plants, no bubbles and no glints.
   private readonly still = stillness();
   private readonly bubbles: InstancedMesh[] = [];
   private readonly glint: InstancedMesh | null = null;

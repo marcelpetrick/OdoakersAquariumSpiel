@@ -7,7 +7,7 @@ import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { phaseOf, sharkScale } from '../core/sharks';
 import type { Shark } from '../core/state';
-import { COLORS, type Kit, toWorld } from './kit';
+import { COLORS, type Kit, stillness, toWorld } from './kit';
 
 const SKIN = Color3.FromHexString('#4f6f8f');
 /** Sharks are drawn bigger than the fish, so children see at once who the hunter is. */
@@ -28,6 +28,7 @@ export class SharkView {
   private heading = 0;
   private roll = 0;
   private last = { x: 0, z: 0 };
+  private readonly still = stillness();
 
   constructor(kit: Kit, shark: Shark) {
     const scene = kit.scene;
@@ -92,8 +93,9 @@ export class SharkView {
     this.roll += ((bellyUp ? Math.PI : 0) - this.roll) * Math.min(1, dt * 2);
     this.root.rotation.x = this.roll;
     const swimming = phase === 'hunting';
-    this.tail.rotation.y = swimming ? Math.sin(time * 6 + shark.id) * 0.45 : Math.sin(time * 1.5) * 0.08;
-    this.body.position.y = bellyUp ? Math.sin(time * 1.2 + shark.id) * 0.06 : Math.sin(time * 2 + shark.id) * 0.1;
+    const calm = this.still ? 0 : 1;
+    this.tail.rotation.y = calm * (swimming ? Math.sin(time * 6 + shark.id) * 0.45 : Math.sin(time * 1.5) * 0.08);
+    this.body.position.y = calm * (bellyUp ? Math.sin(time * 1.2 + shark.id) * 0.06 : Math.sin(time * 2 + shark.id) * 0.1);
     for (const pupil of this.pupils) pupil.scaling.y = bellyUp ? 0.15 : 1;
 
     const pale = shark.poisoned === null ? 0 : Math.min(1, shark.poisoned / 3);

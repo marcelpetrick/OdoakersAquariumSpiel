@@ -126,6 +126,8 @@ describe('saving', () => {
     delete old.si;
     delete old.sh;
     const state = decode(JSON.stringify(old))!;
+    expect(state.tanks).toHaveLength(1);
+    expect(state.active).toBe(0);
     expect(state.stock.blue).toBe(0);
     expect(state.sharks).toEqual([]);
     expect(state.sharkIn).toBe(SHARK.first);

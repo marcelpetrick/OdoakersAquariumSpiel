@@ -20,17 +20,20 @@ test.describe('start', () => {
 
   test('every action has a big button with a picture and a word', async ({ page }) => {
     await open(page);
-    for (const [cmd, label] of [
-      ['feed', 'Füttern'],
-      ['treat', 'Leckerli'],
-      ['red', 'Rotes Futter'],
-      ['clean', 'Putzen'],
-      ['water', 'Wasser'],
-      ['shop', 'Laden'],
-    ]) {
+    for (const [cmd, label, key] of [
+      ['feed', 'Füttern', 'F'],
+      ['treat', 'Leckerli', 'L'],
+      ['red', 'Rotes Futter', 'R'],
+      ['blue', 'Haifutter', 'H'],
+      ['clean', 'Putzen', 'P'],
+      ['water', 'Wasser', 'W'],
+      ['shop', 'Laden', 'E'],
+    ] as const) {
       const button = page.locator(`.actions [data-cmd="${cmd}"]`);
       await expect(button).toBeVisible();
-      await expect(button).toContainText(label ?? '');
+      await expect(button).toContainText(label);
+      // The hotkey is printed on the button (F-18).
+      await expect(button.locator('kbd')).toHaveText(key);
       const box = await button.boundingBox();
       expect(box?.height).toBeGreaterThanOrEqual(64);
     }
@@ -55,10 +58,17 @@ test.describe('caring', () => {
   test('treats are long sticks that pay more', async ({ page }) => {
     await open(page);
     await hatchAll(page);
-    await page.click('[data-cmd="treat"]');
-    await advance(page, 1.5);
-    const food = (await state(page)).food;
-    expect(food.map((f) => f.kind)).toContain('treat');
+    const gain = async (cmd: 'feed' | 'treat', kind: 'pellet' | 'treat') => {
+      const before = (await state(page)).coins;
+      await page.click(`[data-cmd="${cmd}"]`);
+      await advanceUntil(page, (s) => s.food.some((f) => f.kind === kind), 10);
+      const after = await advanceUntil(page, (s) => !s.food.some((f) => f.kind === kind), 40);
+      return after.coins - before;
+    };
+    const pellets = await gain('feed', 'pellet');
+    const treat = await gain('treat', 'treat');
+    // One treat stick pays more than a whole portion of four pellets.
+    expect(treat).toBeGreaterThan(pellets);
   });
 
   test('cleaning scrubs glass and sand, fresh water clears the water', async ({ page }) => {
@@ -82,6 +92,17 @@ test.describe('caring', () => {
     await hatchAll(page);
     await advanceUntil(page, (s) => s.animals.some((a) => a.wild), 130);
     await expectHint(page, /frecher Krebs/);
+    // Food that sinks to the sand ends up in the thief's claws.
+    await advanceUntil(
+      page,
+      (s) => s.animals.some((a) => a.wild && a.eaten > 0),
+      120,
+      async () => {
+        await page.evaluate(() => {
+          window.__aquarium!.command('feed');
+        });
+      },
+    );
     await page.click('[data-cmd="red"]');
     const after = await advanceUntil(page, (s) => !s.animals.some((a) => a.wild), 40);
     expect(after.stock.red).toBe(0);
@@ -240,6 +261,38 @@ test.describe('sharks', () => {
 });
 
 test.describe('aquariums', () => {
+  test('a new game has one aquarium only; a further one must be bought and costs 150 coins', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    expect((await state(page)).tanks).toHaveLength(1);
+    await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(1);
+    await expect(page.locator('.tank-nav')).toBeHidden();
+    await page.click('[data-cmd="shop"]');
+    await expect(page.locator('[data-item="tank"]')).toBeDisabled();
+    await page.click('dialog.shop .close');
+    expect(await page.evaluate(() => window.__aquarium!.buy('tank'))).toBe(false);
+    await expectHint(page, 'Dafür reichen die Münzen noch nicht.');
+    await advance(page, 60);
+    expect((await state(page)).tanks).toHaveLength(1);
+    expect((await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(1);
+  });
+
+  test('"New game" after buying aquariums leaves exactly one in the room', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await advance(page, 1400);
+    expect(await page.evaluate(() => window.__aquarium!.buy('tank'))).toBe(true);
+    await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(2);
+    await page.click('[data-cmd="menu"]');
+    await page.click('[data-action="new-game"]');
+    await page.click('[data-action="confirm-new"]');
+    const fresh = await state(page);
+    expect(fresh.tanks).toHaveLength(1);
+    expect(fresh.active).toBe(0);
+    await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(1);
+    await expect(page.locator('.tank-nav')).toBeHidden();
+  });
+
   test('a further aquarium from the shop stands next to the first, starts afresh and is saved @smoke', async ({ page }) => {
     await open(page);
     await hatchAll(page);
@@ -293,6 +346,19 @@ test.describe('aquariums', () => {
     const fed = await advanceUntil(page, (s) => s.animals.some((a) => a.eaten > 0), 30);
     expect(fed.boy.x).toBeGreaterThan(20);
     expect(fed.tanks[0]!.animals.map((a) => a.eaten)).toEqual(eatenBefore);
+  });
+});
+
+test.describe('calm', () => {
+  test('with reduced motion the camera jumps to another aquarium instead of gliding', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page);
+    await hatchAll(page);
+    await advance(page, 1400);
+    expect(await page.evaluate(() => window.__aquarium!.buy('tank'))).toBe(true);
+    await expect.poll(() => page.evaluate(() => window.__aquarium!.lookingAt())).toBe(32);
+    await page.click('[data-cmd="prevTank"]');
+    await expect.poll(() => page.evaluate(() => window.__aquarium!.lookingAt())).toBe(0);
   });
 });
 
@@ -388,6 +454,36 @@ test.describe('controls', () => {
     await expect(page.locator('[data-cmd="mute"]')).toHaveAttribute('aria-label', 'Ton an');
     await page.keyboard.press('m');
     await expect(page.locator('[data-cmd="mute"]')).toHaveAttribute('aria-label', 'Ton aus');
+  });
+
+  test('the other hotkeys: L treats, W water, R red food, H shark food', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await page.locator('#stage').click({ position: { x: 5, y: 300 } });
+    for (const [key, task] of [
+      ['l', 'treat'],
+      ['w', 'water'],
+      ['r', 'red'],
+    ] as const) {
+      await page.keyboard.press(key);
+      await advance(page, 0.2);
+      expect((await state(page)).boy.task).toBe(task);
+      await advanceUntil(page, (s) => s.boy.task === null && s.boy.queue.length === 0, 30);
+    }
+    await page.keyboard.press('h');
+    await expectHint(page, 'Kein Haifutter mehr – ab in den Laden!');
+  });
+
+  test('the mouse wheel zooms too, within the same limits', async ({ page }) => {
+    await open(page);
+    const distance = () => page.evaluate(() => window.__aquarium!.distance());
+    const start = await distance();
+    await page.mouse.move(640, 360);
+    await page.mouse.wheel(0, -400);
+    await expect.poll(distance).toBeLessThan(start);
+    for (let i = 0; i < 10; i++) await page.mouse.wheel(0, 2000);
+    await expect.poll(distance).toBeLessThanOrEqual(38);
+    await expect.poll(distance).toBeGreaterThan(start);
   });
 
   test('zooms in and out with buttons and keys, within limits', async ({ page }) => {
@@ -514,6 +610,11 @@ test.describe('saving', () => {
     await page.waitForFunction(() => window.__aquarium !== undefined);
     const after = await state(page);
     expect(after.coins).toBe(before.coins);
+    expect(after.stock).toEqual(before.stock);
+    expect(after.care.glass).toBeCloseTo(before.care.glass, 1);
+    expect(after.care.sand).toBeCloseTo(before.care.sand, 1);
+    expect(after.care.water).toBeCloseTo(before.care.water, 1);
+    expect(after.boy.x).toBeCloseTo(before.boy.x, 0);
     expect(after.decor.map((d) => d.kind)).toEqual(['rock']);
     expect(after.animals.map((a) => a.species).sort()).toEqual(before.animals.map((a) => a.species).sort());
     expect(after.eggs).toEqual([]);

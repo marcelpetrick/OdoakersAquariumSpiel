@@ -11,7 +11,7 @@ import type { Care, Tank } from '../core/state';
 import { AnimalView, EggView } from './animals';
 import type { Sparkles } from './effects';
 import { DecorView, FoodView } from './items';
-import { COLORS, type Kit, TANK_BASE, toWorld } from './kit';
+import { COLORS, type Kit, stillness, TANK_BASE, toWorld } from './kit';
 import { Scenery } from './scenery';
 import { SharkView } from './sharks';
 
@@ -177,7 +177,9 @@ export class TankStand {
     // so thick that the animals disappear behind them.
     this.algae.visibility = Math.pow(care.glass, 1.6) * 0.55;
     this.algae.setEnabled(care.glass > 0.1);
+    const still = stillness();
     this.bubbles.forEach((bubble, i) => {
+      bubble.setEnabled(!still);
       const rise = (time * 0.9 + i * 0.8) % (TANK.maxY - SAND_Y);
       bubble.position.set(TANK.minX + 1 + Math.sin(time * 3 + i) * 0.15, SAND_Y + rise, 1.5);
     });

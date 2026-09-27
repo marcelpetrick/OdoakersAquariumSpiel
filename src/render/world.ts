@@ -14,7 +14,7 @@ import { clampZoom, ZOOM, zoomStep } from '../logic/zoom';
 import { TANK_SPACING } from '../core/balance';
 import { BoyView } from './boy';
 import { Sparkles } from './effects';
-import { Kit } from './kit';
+import { Kit, stillness } from './kit';
 import { Room } from './room';
 import { TankStand } from './tank';
 
@@ -98,7 +98,8 @@ export class World {
     });
     // Glide over to the aquarium in view.
     const target = this.camera.target;
-    target.x += (state.active * TANK_SPACING - target.x) * Math.min(1, dt * 4);
+    const goal = state.active * TANK_SPACING;
+    target.x = stillness() ? goal : target.x + (goal - target.x) * Math.min(1, dt * 4);
     this.camera.setTarget(target);
     this.scene.render();
   }

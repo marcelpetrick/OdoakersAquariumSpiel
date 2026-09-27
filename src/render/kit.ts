@@ -72,6 +72,14 @@ export const COLORS = {
   bubble: Color3.FromHexString('#dff6ff'),
 } as const;
 
+/**
+ * True when the device asks for less motion (`prefers-reduced-motion`): the animals still swim
+ * where the rules send them, but nothing wiggles, bobs, sways, bubbles or sparkles for show.
+ */
+export function stillness(): boolean {
+  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 /** Materials by name, so hundreds of meshes share a handful of them. */
 export class Kit {
   private readonly materials = new Map<string, StandardMaterial>();
