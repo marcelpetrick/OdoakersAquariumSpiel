@@ -474,3 +474,81 @@ body {
     transition: none;
   }
 }
+
+/* Pocket money: a small bar under the coins that fills up in ten seconds */
+
+.allowance {
+  width: 44px;
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 12%);
+  overflow: hidden;
+  margin-left: -4px;
+}
+
+.allowance .fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #f5c542;
+  border-radius: 4px;
+}
+
+/* Shop tabs: buy and sell */
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tab {
+  min-height: 52px;
+  border: 3px solid #fff;
+  border-radius: var(--radius);
+  background: #eaf5ff;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--sea);
+  color: #fff;
+}
+
+.sell-hint {
+  margin: 12px 0 8px;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.sell-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.sell-item .info {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.sell-item.sad .icon {
+  filter: grayscale(0.6);
+}
+
+.sell-item.confirm {
+  background: var(--sun);
+}
+
+.sell-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-weight: 700;
+}

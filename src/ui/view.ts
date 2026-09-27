@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { SHOP } from '../core/balance';
+import { sellable, valueOf } from '../core/money';
 import { blocker, type ShopItem } from '../core/shop';
-import type { GameState } from '../core/state';
+import type { Animal, GameState } from '../core/state';
 import { keyFor, type Command } from '../logic/hotkeys';
 import { type Hint, type HudModel } from '../logic/hud';
 import { t, type TextKey } from '../logic/i18n';
@@ -34,6 +35,10 @@ function itemIcon(item: ShopItem): HTMLElement {
   return el('span', { class: 'icon', 'aria-hidden': 'true' }, emoji[item] ?? '');
 }
 
+const ANIMAL_ICONS: Record<Animal['species'], string> = { crab: '🦀', fish: '🐟', turtle: '🐢' };
+/** A first tap on "sell" only asks; a second tap within this time sells. */
+const CONFIRM_MS = 3000;
+
 function meter(name: string, icon: string, label: TextKey): HTMLElement {
   return el(
     'div',
@@ -53,12 +58,16 @@ export class View {
   private readonly shop: HTMLDialogElement;
   private readonly menu: HTMLDialogElement;
   private lastWarnings = '';
+  /** Ids of the animals the sell list shows; null forces a rebuild (an empty tank is '' too). */
+  private sellIds: string | null = null;
+  private confirming: { id: number; until: number } | null = null;
 
   constructor(
     host: HTMLElement,
     private readonly onCommand: (command: Command) => void,
     private readonly onBuy: (item: ShopItem) => void,
     private readonly onNewGame: () => void,
+    private readonly onSell: (id: number) => void,
   ) {
     this.root = host;
     this.hints = el('div', { class: 'hints', 'aria-live': 'polite' });
@@ -94,6 +103,11 @@ export class View {
           { class: 'coins', title: t('hud.coins') },
           el('span', { class: 'icon', 'aria-hidden': 'true' }, '🪙'),
           el('span', { class: 'value', 'data-testid': 'coins' }, '0'),
+        ),
+        el(
+          'div',
+          { class: 'allowance', role: 'progressbar', 'aria-label': t('hud.allowance'), title: t('hud.allowance'), 'aria-valuemin': 0, 'aria-valuemax': 100 },
+          el('span', { class: 'fill' }),
         ),
         meter('clean', '🧽', 'hud.clean'),
         meter('water', '💧', 'hud.water'),
@@ -142,7 +156,23 @@ export class View {
       }
       body.append(el('h3', {}, t(section.title)), grid);
     }
-    const dialog = el(
+    const sell = el('div', { class: 'sell-body', hidden: true }, el('p', { class: 'sell-hint' }, t('sell.hint')), el('div', { class: 'sell-list' }));
+    const tabs = el('div', { class: 'tabs', role: 'tablist' });
+    for (const [tab, label, icon] of [
+      ['buy', t('shop.buy'), '🛍️'],
+      ['sell', t('shop.sell'), '💰'],
+    ] as const) {
+      const button = el(
+        'button',
+        { type: 'button', class: 'tab', role: 'tab', 'data-tab': tab, 'aria-selected': tab === 'buy' ? 'true' : 'false' },
+        `${icon} ${label}`,
+      );
+      button.addEventListener('click', () => {
+        this.showTab(tab);
+      });
+      tabs.append(button);
+    }
+    return el(
       'dialog',
       { class: 'panel shop', 'aria-label': t('shop.title') },
       el(
@@ -151,10 +181,68 @@ export class View {
         el('h2', {}, `🛒 ${t('shop.title')}`),
         el('span', { class: 'wallet' }, '🪙 ', el('span', { 'data-testid': 'shop-coins' }, '0')),
       ),
+      tabs,
       body,
+      sell,
       this.closeButton(t('shop.close')),
     );
-    return dialog;
+  }
+
+  /** Switch the shop between buying and selling. */
+  showTab(tab: 'buy' | 'sell'): void {
+    for (const button of this.shop.querySelectorAll<HTMLElement>('.tab')) button.setAttribute('aria-selected', String(button.dataset.tab === tab));
+    query('.shop-body', this.shop).hidden = tab !== 'buy';
+    query('.sell-body', this.shop).hidden = tab !== 'sell';
+    this.sellIds = null;
+    this.confirming = null;
+  }
+
+  /** One card per own animal with its price; rebuilt only when the set of animals changes. */
+  private updateSellList(state: GameState): void {
+    const animals = sellable(state);
+    const list = query('.sell-list', this.shop);
+    const ids = animals.map((a) => a.id).join(',');
+    if (ids !== this.sellIds) {
+      this.sellIds = ids;
+      list.replaceChildren(
+        ...(animals.length === 0
+          ? [el('p', { class: 'sell-empty' }, t('sell.empty'))]
+          : animals.map((animal) => {
+              const card = el(
+                'button',
+                { type: 'button', class: 'shop-item sell-item', 'data-animal': animal.id, 'data-species': animal.species },
+                el('span', { class: 'icon', 'aria-hidden': 'true' }, ANIMAL_ICONS[animal.species]),
+                el('span', { class: 'name' }, t(`animal.${animal.species}`)),
+                el('span', { class: 'info' }),
+                el('span', { class: 'price' }),
+              );
+              card.addEventListener('click', () => {
+                this.tapSell(animal.id);
+              });
+              return card;
+            })),
+      );
+    }
+    const now = Date.now();
+    if (this.confirming && this.confirming.until < now) this.confirming = null;
+    for (const animal of animals) {
+      const card = query(`[data-animal="${animal.id}"]`, list);
+      const confirm = this.confirming?.id === animal.id;
+      card.classList.toggle('confirm', confirm);
+      card.classList.toggle('sad', animal.mood !== 'happy');
+      query('.info', card).textContent = `⏱ ${t('sell.age', { minutes: Math.floor(animal.age / 60) })} · 🍽 ${animal.eaten}`;
+      query('.price', card).textContent = confirm ? t('sell.confirm') : `🪙 ${valueOf(animal)}`;
+      card.setAttribute('aria-label', `${t(`animal.${animal.species}`)}: ${valueOf(animal)} ${t('hud.coins')}`);
+    }
+  }
+
+  private tapSell(id: number): void {
+    if (this.confirming?.id === id && this.confirming.until >= Date.now()) {
+      this.confirming = null;
+      this.onSell(id);
+      return;
+    }
+    this.confirming = { id, until: Date.now() + CONFIRM_MS };
   }
 
   private buildMenu(): HTMLDialogElement {
@@ -198,6 +286,7 @@ export class View {
 
   openShop(): void {
     this.closeDialogs();
+    this.showTab('buy');
     this.shop.showModal();
   }
 
@@ -250,8 +339,12 @@ export class View {
       this.lastWarnings = warnings;
       query('.warnings', this.root).replaceChildren(...model.warnings.map((key) => el('span', { class: 'warning', 'data-warning': key }, `⚠️ ${t(key)}`)));
     }
+    const allowance = query('.allowance', this.root);
+    allowance.setAttribute('aria-valuenow', String(Math.round(model.allowance * 100)));
+    query('.fill', allowance).style.width = `${model.allowance * 100}%`;
     if (this.shop.open) {
-      for (const card of this.shop.querySelectorAll<HTMLButtonElement>('.shop-item')) {
+      this.updateSellList(state);
+      for (const card of this.shop.querySelectorAll<HTMLButtonElement>('.shop-body .shop-item')) {
         const item = card.dataset.item as ShopItem;
         card.disabled = blocker(state, item) !== null;
       }

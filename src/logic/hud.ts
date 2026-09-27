@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import { SAD_AT } from '../core/balance';
+import { ALLOWANCE, SAD_AT } from '../core/balance';
 import type { GameEvent } from '../core/events';
 import type { GameState } from '../core/state';
 import { t, type TextKey } from './i18n';
@@ -15,6 +15,8 @@ export interface HudModel {
   /** Share of the player's animals that are happy; 1 when there are none yet. */
   happy: number;
   warnings: TextKey[];
+  /** Progress towards the next coin of pocket money, 0 to 1. */
+  allowance: number;
 }
 
 export function hudModel(state: GameState): HudModel {
@@ -31,6 +33,7 @@ export function hudModel(state: GameState): HudModel {
     water: 1 - state.care.water,
     happy: pets.length === 0 ? 1 : pets.filter((a) => a.mood === 'happy').length / pets.length,
     warnings,
+    allowance: Math.min(1, state.allowance / ALLOWANCE.seconds),
   };
 }
 
@@ -64,6 +67,8 @@ export function hintFor(event: GameEvent): Hint | null {
       return { text: t('hint.water'), tone: 'good' };
     case 'bought':
       return { text: t('hint.bought', { item: t(`shop.${event.item}`) }), tone: 'good' };
+    case 'sold':
+      return { text: t('hint.sold', { coins: event.coins }), tone: 'good' };
     case 'died':
       return { text: t(`died.${event.species}`), tone: 'bad' };
     default:

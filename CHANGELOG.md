@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.15.0] — 2026-09-27
+
+### Added
+
+- Shop tabs "Kaufen" and "Verkaufen": the sell tab lists every own animal with age, food eaten and price; a first tap asks, a second tap sells.
+- A yellow bar next to the coins fills up in ten seconds and pays a coin of pocket money.
+
 ## [0.14.1] — 2026-09-27
 
 ### Fixed

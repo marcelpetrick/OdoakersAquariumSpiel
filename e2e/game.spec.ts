@@ -168,6 +168,60 @@ test.describe('shop', () => {
   });
 });
 
+test.describe('money', () => {
+  test('sells an own animal after a second tap; older, well fed animals pay more @smoke', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    await page.click('[data-cmd="treat"]');
+    await advance(page, 180);
+    await page.click('[data-cmd="shop"]');
+    await page.click('[data-tab="sell"]');
+    const cards = page.locator('.sell-item');
+    await expect(cards).toHaveCount(3);
+    const s = await state(page);
+    const fish = s.animals.find((a) => a.species === 'fish')!;
+    const card = page.locator(`.sell-item[data-animal="${fish.id}"]`);
+    const price = Number((await card.locator('.price').textContent())?.replace(/\D/g, ''));
+    expect(price).toBeGreaterThan(6);
+    await card.click();
+    await expect(card).toContainText('Nochmal tippen!');
+    expect((await state(page)).animals.some((a) => a.id === fish.id)).toBe(true);
+    const coins = (await state(page)).coins;
+    await card.click();
+    await expect(cards).toHaveCount(2);
+    const after = await state(page);
+    expect(after.animals.some((a) => a.id === fish.id)).toBe(false);
+    expect(after.coins).toBeGreaterThanOrEqual(coins + price);
+    await expectHint(page, `Verkauft! +${price} Münzen`);
+  });
+
+  test('without animals the sell tab says so', async ({ page }) => {
+    await open(page);
+    // Real frames keep running, so the eggs may already have hatched: sell whatever is there.
+    const hatched = await hatchAll(page);
+    await page.evaluate(
+      (ids) => {
+        for (const id of ids) window.__aquarium!.sell(id);
+      },
+      hatched.animals.map((a) => a.id),
+    );
+    await page.click('[data-cmd="shop"]');
+    await page.click('[data-tab="sell"]');
+    await expect(page.locator('.sell-empty')).toHaveText('Noch keine Tiere zum Verkaufen.');
+    await page.click('[data-tab="buy"]');
+    await expect(page.locator('.shop-body')).toBeVisible();
+  });
+
+  test('pays a coin every ten seconds and shows the progress', async ({ page }) => {
+    await open(page);
+    const start = await state(page);
+    await advance(page, 5);
+    await expect.poll(async () => Number(await page.locator('.allowance').getAttribute('aria-valuenow'))).toBeGreaterThanOrEqual(45);
+    await advance(page, 25);
+    expect((await state(page)).coins).toBeGreaterThanOrEqual(start.coins + 3);
+  });
+});
+
 test.describe('controls', () => {
   test('hotkeys trigger the actions', async ({ page }) => {
     await open(page);

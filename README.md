@@ -88,6 +88,11 @@ Die vollständige Liste der Anforderungen mit IDs steht in [`visions.md`](vision
   Putzen macht Scheibe und Sand sauber; für frisches Wasser holt der Junge einen Eimer am Wasserhahn.
 - **Laden:** Futter-Packungen, Leckerli, rotes Futter, Eier aller drei Arten und Deko (Pflanze, Stein,
   Muschel, Schatztruhe, Burg). Was zu teuer ist, ist ausgegraut.
+- **Verkaufen:** Im Laden gibt es den Reiter „Verkaufen“ mit allen eigenen Tieren. Ältere Tiere, die
+  viel gefressen haben, bringen mehr (Grundpreis plus 1 Münze pro Minute und eine halbe pro
+  Futterpunkt, höchstens 60). Verkauft wird erst beim zweiten Tippen.
+- **Taschengeld:** Alle 10 Sekunden gibt es eine Münze; der gelbe Balken neben den Münzen zeigt, wann
+  die nächste kommt. So kann man immer wieder Futter kaufen.
 - **Traurig, dann tot:** Hunger oder Schmutz machen Tiere sichtbar traurig (blass, langsam,
   Mundwinkel nach unten). Sehr traurige Tiere weinen und das Spiel warnt. Erst nach sehr langer
   Vernachlässigung (rund eine halbe Stunde Spielzeit) stirbt ein Tier – es wird grau und verschwindet

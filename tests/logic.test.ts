@@ -76,6 +76,13 @@ describe('hud', () => {
     expect(model.water).toBe(1);
     expect(model.happy).toBe(1);
     expect(model.warnings).toEqual([]);
+    expect(model.allowance).toBe(0);
+  });
+
+  it('shows the progress towards the next pocket-money coin', () => {
+    const state = createGame(1);
+    state.allowance = 2.5;
+    expect(hudModel(state).allowance).toBeCloseTo(0.25);
   });
 
   it('warns about hunger, dirt, cloudy water and very sad animals', () => {
@@ -106,12 +113,15 @@ describe('hud', () => {
       { type: 'waterChanged' },
       { type: 'bought', item: 'chest' },
       { type: 'died', id: 1, species: 'crab' },
+      { type: 'sold', id: 1, species: 'fish', coins: 12 },
     ];
     for (const e of events) expect(hintFor(e)?.text.length).toBeGreaterThan(3);
     expect(hintFor(events[0]!)?.text).toBe('Eine Schildkröte ist geschlüpft!');
     expect(hintFor(events[10]!)?.text).toBe('Oh nein! Ein Krebs ist gestorben.');
     expect(hintFor(events[9]!)?.text).toBe('Gekauft: Schatztruhe');
+    expect(hintFor(events[11]!)?.text).toBe('Verkauft! +12 Münzen');
     expect(hintFor({ type: 'thievesFled', count: 0 })).toBeNull();
+    expect(hintFor({ type: 'allowance', coins: 1 })).toBeNull();
     expect(hintFor({ type: 'cleaned' })?.tone).toBe('good');
     expect(hintFor({ type: 'died', id: 1, species: 'fish' })?.tone).toBe('bad');
     expect(hintFor({ type: 'ate', id: 1, food: 'pellet', coins: 1 })).toBeNull();

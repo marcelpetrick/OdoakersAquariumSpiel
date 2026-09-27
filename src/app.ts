@@ -19,6 +19,7 @@ export interface TestHook {
   advance(seconds: number): void;
   command(command: Command): void;
   buy(item: ShopItem): boolean;
+  sell(id: number): number;
   save(): void;
   counts(): ReturnType<World['counts']>;
   distance(): number;
@@ -46,7 +47,10 @@ function soundFor(event: GameEvent): Sound | null {
       return 'thief';
     case 'thievesFled':
     case 'bought':
+    case 'sold':
       return 'bought';
+    case 'allowance':
+      return 'coin';
     case 'taskStarted':
       return event.task === 'clean' ? 'scrub' : null;
     case 'waterChanged':
@@ -88,6 +92,10 @@ export class App {
       () => {
         this.newGame();
       },
+      (id) => {
+        this.game.sell(id);
+        this.handleEvents();
+      },
     );
     this.view.setMuted(this.audio.isMuted);
 
@@ -122,6 +130,11 @@ export class App {
         this.command(command);
       },
       buy: (item) => this.buy(item),
+      sell: (id) => {
+        const coins = this.game.sell(id);
+        this.handleEvents();
+        return coins;
+      },
       save: () => {
         this.save();
       },
