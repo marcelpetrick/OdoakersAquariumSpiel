@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.14.1] — 2026-09-27
+
+### Fixed
+
+- `scripts/commit.sh` stopped only at the last failing check of an `&&` chain, so a failing lint or typecheck could still be committed; every check now aborts the script.
+
 ## [0.14.0] — 2026-09-27
 
 ### Added

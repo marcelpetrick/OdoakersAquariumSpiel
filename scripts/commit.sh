@@ -43,12 +43,18 @@ fi
 npx prettier --write . >/dev/null
 node scripts/spdx.mjs --fix >/dev/null
 
+# Each check on its own line: `set -e` does not stop at a failure inside an `a && b` chain.
 if [[ ${full} -eq 1 ]]; then
     ./localPipeline.sh --noRun
 else
-    npm run lint && npm run typecheck && npm run coverage && npm run build
+    npm run lint
+    npm run typecheck
+    npm run coverage
+    npm run build
 fi
 
+# Everything in the working tree goes into the commit, untracked files included, so what was
+# verified above is exactly what gets committed.
 git add -A
 if [[ -n "${body}" ]]; then
     git commit -q -m "${message}" -m "${body}"
