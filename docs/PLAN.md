@@ -1,8 +1,8 @@
 # Plan
 
-Stand: 2026-09-27. F-01 bis F-32 sind umgesetzt (siehe [`docs/tasks.md`](tasks.md)). Neu dazu kommen
-die Wünsche der Spielerfinder vom 2026-09-27 (F-30 bis F-32 in [`visions.md`](../visions.md)) und die
-Befunde der Endprüfung. Am Ende steht ein schönes Release.
+Stand: 2026-09-27. F-01 bis F-32 sind umgesetzt (siehe [`docs/tasks.md`](tasks.md)), die Befunde der
+Endprüfung behoben, die Qualitätsstufen in der Pipeline und das Release v0.19.0 veröffentlicht. Offen ist
+nur, was unten ohne Haken steht.
 
 ## 1. Wünsche der Spielerfinder
 
@@ -47,5 +47,6 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
       Skripte, Lizenz; neue Screenshots (Haie, mehrere Aquarien, Deko).
 - [x] `AGENTS.md` und `docs/tasks.md` beschreiben die neuen Prüfungen.
 - [x] Endabnahme gegen `visions.md`, `./localPipeline.sh --noRun` grün, CI und Docker grün.
-- [ ] Schönes Release: Minor-Version mit ausführlichen Release-Notizen (Highlights, Bilder, Spielhinweise
-      für Eltern), Tag, Release-Workflow grün, ZIP und Image geprüft.
+- [x] Schönes Release [v0.19.0](https://github.com/marcelpetrick/OdoakersAquariumSpiel/releases/tag/v0.19.0):
+      Release-Notizen mit Highlights, Bildern und Hinweisen für Eltern; Release- und Docker-Workflow grün,
+      ZIP geprüft, Image-Tags `0.19.0`, `0.19`, `latest` gepusht.

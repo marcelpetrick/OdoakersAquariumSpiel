@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.19.1] — 2026-09-27
+
+### Changed
+
+- `docs/PLAN.md`: release v0.19.0 published; everything in the plan is done.
+
 ## [0.19.0] — 2026-09-27
 
 **Sharks, blue shark food, as many pretty decorations as you like, and more aquariums**, all wished
