@@ -15,8 +15,9 @@ Diese Punkte sind Vorschläge und gelten, solange die Feature-Specs nichts ander
   Tastatur nur als Zusatz über Hotkeys (F-18).
 - **Wenig Text:** Symbole, Farben und Töne vor Text. Text kurz und einfach. Oberfläche auf
   Deutsch; alle Texte laufen über i18n, damit weitere Sprachen möglich bleiben.
-- **Kein Frust:** kein Game Over, keine Strafen und kein Zeitdruck, wenn er nicht ausdrücklich
-  gewünscht ist. Fehler werden sanft aufgefangen.
+- **Kein Frust:** kein Game Over und kein Zeitdruck. Vernachlässigte Tiere werden erst lange
+  traurig, bevor sie sterben (F-24); ein Tod wird sanft dargestellt, und man kann jederzeit mit
+  neuen Eiern weiterspielen.
 - **Freundliche Inhalte:** keine Gewalt, keine gruseligen Effekte, keine grellen Blitze.
   Lautstärke begrenzt, Ton mit einem Klick stumm schaltbar.
 - **Sicher und privat:** keine Werbung, kein Tracking, keine Konten, keine In-App-Käufe, keine
@@ -51,18 +52,29 @@ damit Umsetzung, Tests und die Abschlussprüfung darauf verweisen können._
 | F-17 | Touch-Bedienung          | Das Spiel wird über Knöpfe am Bildschirm gesteuert, jeweils mit Symbol und Text (Füttern, Leckerli, Putzen, Wasser, Einkaufen). Es muss auch auf dem Handy laufen.       | Alle Aktionen gehen per Touch und Maus. Das Layout passt auf Handy (hoch und quer), Tablet und Desktop, und die Knöpfe sind groß genug für Kinderfinger. |
 | F-18 | Hotkeys                  | Zusätzlich ein paar Tastenkürzel; die Hauptbedienung bleibt der Bildschirm.                                                                                               | Vorschlag: `F` Füttern, `L` Leckerli, `P` Putzen, `W` Wasser wechseln, `E` Einkaufen, `M` Ton an/aus. Die Kürzel stehen auf den Knöpfen. |
 | F-19 | Spielstand speichern     | Der Spielstand wird pro Browser gespeichert, etwa alle 5 Sekunden, und beim nächsten Öffnen wiederhergestellt. Es muss nicht exakt sein, soll aber wenig Speicher brauchen. | Gespeichert werden Tiere (Art, Anzahl, ungefähre Position), Geld, Vorrat, Schmutz, Wasser und Junge. Nach dem Neuladen ist der Stand ungefähr wie vorher. Das Format ist kompakt und versioniert, und ein kaputter Spielstand führt zu einem Neustart statt zum Absturz. |
+| F-20 | Deko kaufen              | Im Laden gibt es Deko fürs Aquarium (z. B. Pflanzen, Steine, Muscheln, eine Burg).                                                                                       | Gekaufte Deko erscheint im Aquarium und bleibt gespeichert.                                                |
+| F-21 | Eier kaufen              | Im Laden gibt es neue Eier (Krebs, Fisch, Schildkröte), aus denen im Aquarium Tiere schlüpfen.                                                                           | Ein gekauftes Ei liegt im Aquarium und schlüpft nach kurzer Zeit.                                          |
+| F-22 | Krebs-Farben             | Ein hellroter Krebs ist lieb, ein (kräftig) roter Krebs ist ein Futter-Dieb.                                                                                              | Die beiden Krebsarten sind an der Farbe klar zu unterscheiden. Nur die roten Krebse klauen Futter.         |
+| F-23 | Krebse vertreiben        | Mit rotem Spezialfutter lassen sich die frechen Krebse vertreiben.                                                                                                        | Rotes Futter kann man kaufen und über einen eigenen Knopf füttern; danach verschwinden die Dieb-Krebse aus dem Aquarium. |
+| F-24 | Traurig, dann tot        | Wer lange nicht füttert oder putzt, hat erst traurige Tiere und nach sehr langer Zeit tote.                                                                               | Hunger und Schmutz führen zuerst zu deutlich sichtbarer Traurigkeit (Gesicht, langsames Schwimmen, blassere Farbe). Erst nach sehr langer Vernachlässigung stirbt ein Tier – kindgerecht dargestellt, nicht gruselig. Füttern und Putzen machen traurige Tiere wieder froh. |
+| F-25 | Niedliche Tiere          | Alle Tiere sind schön, niedlich und groß dargestellt.                                                                                                                    | Große, freundliche Tiere mit Gesichtern; Kinder erkennen die Tierarten sofort.                             |
+| F-26 | Zoomen                   | Man kann ins Aquarium hinein- und herauszoomen.                                                                                                                          | Zoom per Zwei-Finger-Geste, Mausrad sowie Plus/Minus-Knöpfe, jeweils mit Grenzen, damit man sich nicht verliert. |
+| F-27 | Schönes Aquarium         | Das Aquarium selbst soll schön aussehen.                                                                                                                                 | Wasser mit Licht und Blasen, Sand, Pflanzen, eine sanfte Bewegung im Wasser.                                |
 
 ### Geklärte Fragen
 
 - Krebs aus dem roten Ei (F-03): Er ist ein Futter-Dieb, aber manchmal auch lieb. Er wechselt
   also zwischen zwei Stimmungen. Was er tut, wenn er lieb ist, ist noch offen.
+- Der Laden hat außer Futter auch Deko und neue Eier (F-20, F-21).
+- Die Krebs-Farben sind hellrot für lieb und rot für den Futter-Dieb (F-22). Das ist aus der Beschreibung abgeleitet.
+- Die frechen Krebse vertreibt man mit rotem Futter (F-23).
+- Bei Vernachlässigung werden die Tiere erst sichtbar traurig und sterben erst nach sehr langer
+  Zeit (F-24).
 
 ### Offene Fragen
 
-- Gibt es außer Futter noch mehr zu kaufen (neue Eier, Deko)?
-- Kann man die klauenden Krebse vertreiben? Wenn ja, wie?
 - Ist das Wasser dunkelblau, oder beschreibt „alles dunkelblau“ nur das Fisch-Ei?
-- Was passiert, wenn man lange nicht putzt oder füttert? Vorschlag für ein Kinderspiel: Die Tiere werden nur traurig, aber niemand stirbt.
+
 
 ## 4. Technik (abgeleitet aus AlliumAssault)
 
