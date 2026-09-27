@@ -12,7 +12,7 @@ Ein Aquarium-Spiel für Kinder, das ohne Installation im Browser läuft.
 Diese Punkte sind Vorschläge und gelten, solange die Feature-Specs nichts anderes sagen.
 
 - **Bedienung:** große Klick- bzw. Touch-Ziele, wenige Knöpfe, alles mit Maus und Touch bedienbar.
-  Tastatur ist optional.
+  Tastatur nur als Zusatz über Hotkeys (F-18).
 - **Wenig Text:** Symbole, Farben und Töne vor Text. Text kurz und einfach. Oberfläche auf
   Deutsch; alle Texte laufen über i18n, damit weitere Sprachen möglich bleiben.
 - **Kein Frust:** kein Game Over, keine Strafen und kein Zeitdruck, wenn er nicht ausdrücklich
@@ -37,19 +37,29 @@ damit Umsetzung, Tests und die Abschlussprüfung darauf verweisen können._
 | F-03 | Krebs-Ei                 | Rotes Ei; daraus schlüpft ein Krebs.                                                                                                                                      | Rotes Ei → roter Krebs.                                                                                    |
 | F-04 | Fisch-Ei                 | Dunkelblaues Ei mit einem grünen Punkt; daraus schlüpft ein Fisch.                                                                                                        | Dunkelblaues Ei mit grünem Punkt → Fisch.                                                                  |
 | F-05 | Schildkröten-Ei          | Grün-hellblaues Ei mit grünen Streifen; daraus schlüpft eine Schildkröte.                                                                                                 | Hellblaues Ei mit grünen Streifen → Schildkröte.                                                           |
-| F-06 | Junge als Spielfigur     | Der Spieler steuert einen Jungen, der zum Aquarium gehen kann.                                                                                                            | Der Junge lässt sich bewegen und bis zum Aquarium laufen.                                                  |
-| F-07 | Füttern                  | Am Aquarium kann der Junge die Tiere füttern.                                                                                                                             | Steht der Junge am Aquarium, kann er Futter hineingeben, und die Tiere fressen es.                         |
+| F-06 | Junge als Spielfigur     | Ein Junge erledigt alle Aufgaben. Tippt man auf einen Aktionsknopf, läuft er selbst zum Aquarium bzw. zum Ort der Aufgabe und führt sie aus.                             | Nach einem Tipp auf eine Aktion läuft der Junge sichtbar zum Ziel, macht die Aktion und bleibt dann dort stehen. |
+| F-07 | Füttern                  | Der Knopf „Füttern“ mit Futter-Symbol schickt den Jungen ans Aquarium; er streut Futter hinein.                                                                          | Futter sinkt ins Wasser, die Tiere schwimmen hin und fressen es.                                           |
 | F-08 | Geld durchs Füttern      | Gefütterte Tiere geben Geld.                                                                                                                                              | Nach dem Fressen gibt es Geld; der Kontostand ist sichtbar.                                                |
 | F-09 | Mehr Tiere durch Füttern | Wer die Tiere viel füttert, bekommt mehr Tiere.                                                                                                                           | Ab einer bestimmten Futtermenge kommt ein neues Tier dazu.                                                 |
 | F-10 | Wilde Krebse             | Rote Krebse kommen von selbst ins Aquarium und klauen das Futter.                                                                                                         | Ohne Zutun des Spielers tauchen rote Krebse auf und fressen Futter weg, das für die anderen Tiere gedacht ist. |
+| F-11 | Futtersorten             | Normales Futter sind kleine Kugeln. Die „Schnecksi“ (Snacks) sind lange Stäbchen und gelten als besondere Leckerli.                                                     | Beide Sorten sehen verschieden aus und lassen sich getrennt füttern; Leckerli wirken stärker (z. B. mehr Geld/Freude). |
+| F-12 | Freies Schwimmen         | Die Fische schwimmen von selbst im Aquarium umher.                                                                                                                        | Die Fische bewegen sich ständig und ohne Zutun natürlich durchs Wasser.                                   |
+| F-13 | Einkaufen                | Futter geht zur Neige und muss ab und zu mit dem verdienten Geld eingekauft werden.                                                                                       | Der Futtervorrat wird angezeigt, und der Knopf „Einkaufen“ tauscht Geld gegen Futter bzw. Leckerli.        |
+| F-14 | Putzen                   | Das Aquarium wird mit der Zeit schmutzig; auch der Sand am Boden muss sauber gemacht werden.                                                                              | Schmutz ist sichtbar und wächst mit der Zeit; über „Putzen“ (mit Putz-Symbol) wird das Aquarium samt Sand wieder sauber. |
+| F-15 | Wasserwechsel            | Ab und zu braucht es frisches Wasser: Der Junge holt einen Wasserbehälter und füllt neues Wasser ein.                                                                    | Das Wasser trübt mit der Zeit ein; „Wasser wechseln“ zeigt den Jungen mit Behälter, danach ist das Wasser klar. |
+| F-16 | Sand                     | Am Boden des Aquariums liegt Sand.                                                                                                                                        | Der Boden ist sichtbar mit Sand bedeckt.                                                                   |
+| F-17 | Touch-Bedienung          | Das Spiel wird über Knöpfe am Bildschirm gesteuert, jeweils mit Symbol und Text (Füttern, Leckerli, Putzen, Wasser, Einkaufen). Es muss auch auf dem Handy laufen.       | Alle Aktionen gehen per Touch und Maus. Das Layout passt auf Handy (hoch und quer), Tablet und Desktop, und die Knöpfe sind groß genug für Kinderfinger. |
+| F-18 | Hotkeys                  | Zusätzlich ein paar Tastenkürzel; die Hauptbedienung bleibt der Bildschirm.                                                                                               | Vorschlag: `F` Füttern, `L` Leckerli, `P` Putzen, `W` Wasser wechseln, `E` Einkaufen, `M` Ton an/aus. Die Kürzel stehen auf den Knöpfen. |
+| F-19 | Spielstand speichern     | Der Spielstand wird pro Browser gespeichert, etwa alle 5 Sekunden, und beim nächsten Öffnen wiederhergestellt. Es muss nicht exakt sein, soll aber wenig Speicher brauchen. | Gespeichert werden Tiere (Art, Anzahl, ungefähre Position), Geld, Vorrat, Schmutz, Wasser und Junge. Nach dem Neuladen ist der Stand ungefähr wie vorher. Das Format ist kompakt und versioniert, und ein kaputter Spielstand führt zu einem Neustart statt zum Absturz. |
 
 ### Offene Fragen
 
 - Ist der Krebs aus dem roten Ei ein eigenes, braves Haustier, oder gehört er zu den
   Futter-Dieben aus F-10?
-- Wofür wird das Geld ausgegeben (Futter, neue Eier, Deko fürs Aquarium)?
+- Gibt es außer Futter noch mehr zu kaufen (neue Eier, Deko)?
 - Kann man die klauenden Krebse vertreiben? Wenn ja, wie?
 - Ist das Wasser dunkelblau, oder beschreibt „alles dunkelblau“ nur das Fisch-Ei?
+- Was passiert, wenn man lange nicht putzt oder füttert? Vorschlag für ein Kinderspiel: Die Tiere werden nur traurig, aber niemand stirbt.
 
 ## 4. Technik (abgeleitet aus AlliumAssault)
 
