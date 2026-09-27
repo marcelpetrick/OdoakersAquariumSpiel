@@ -195,6 +195,24 @@ test.describe('money', () => {
     await expectHint(page, `Verkauft! +${price} Münzen`);
   });
 
+  test('the sell tab paints the own crab light red when nice and red when it steals', async ({ page }) => {
+    await open(page);
+    const hatched = await hatchAll(page);
+    const crab = hatched.animals.find((a) => a.species === 'crab' && !a.wild)!;
+    await page.click('[data-cmd="shop"]');
+    await page.click('[data-tab="sell"]');
+    const card = page.locator(`.sell-item[data-animal="${crab.id}"]`);
+    const look = async (temper: string) => {
+      await expect(card).toHaveAttribute('data-temper', temper);
+      await expect(card.locator('.name')).toHaveText(temper === 'thief' ? 'Frecher Krebs' : 'Lieber Krebs');
+      await expect(card.locator('svg')).toHaveCSS('color', temper === 'thief' ? 'rgb(215, 38, 30)' : 'rgb(255, 154, 143)');
+    };
+    await look(crab.temper);
+    // Own crabs change their mind now and then; the card follows.
+    const changed = await advanceUntil(page, (s) => s.animals.find((a) => a.id === crab.id)?.temper !== crab.temper, 120);
+    await look(changed.animals.find((a) => a.id === crab.id)!.temper);
+  });
+
   test('without animals the sell tab says so', async ({ page }) => {
     await open(page);
     // Real frames keep running, so the eggs may already have hatched: sell whatever is there.

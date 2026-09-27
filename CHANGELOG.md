@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.7] — 2026-09-27
+
+### Fixed
+
+- Sell tab: own crabs are painted light red (nice) or red (thief) like in the tank, with a matching name, instead of an emoji that looked brown on sad crabs; sad animals get a 😢 instead of a grey filter.
+
 ## [0.16.6] — 2026-09-27
 
 ### Changed

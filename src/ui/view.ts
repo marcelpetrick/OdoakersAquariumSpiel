@@ -36,6 +36,30 @@ function itemIcon(item: ShopItem): HTMLElement {
 }
 
 const ANIMAL_ICONS: Record<Animal['species'], string> = { crab: '🦀', fish: '🐟', turtle: '🐢' };
+/**
+ * A painted crab instead of the 🦀 emoji, whose colour differs per device and cannot show light red
+ * (nice) versus red (thief). CSS colours it from the card's `data-temper`, like the crab in the tank.
+ */
+const CRAB_SVG =
+  '<svg viewBox="0 0 48 36" width="44" height="34" fill="currentColor">' +
+  '<g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 24 5 30M14 27 9 33M36 24l7 6M34 27l5 6M15 18 9 11M33 18l6-7"/></g>' +
+  '<path d="M9 13a6 6 0 1 1 3-9l-4 4z"/><path d="M39 13a6 6 0 1 0-3-9l4 4z"/>' +
+  '<ellipse cx="24" cy="22" rx="13" ry="9"/>' +
+  '<g fill="#fff"><circle cx="19" cy="15" r="4"/><circle cx="29" cy="15" r="4"/></g>' +
+  '<g fill="#222"><circle cx="19.5" cy="15.5" r="2"/><circle cx="29.5" cy="15.5" r="2"/></g>' +
+  '<g class="brows" stroke="#222" stroke-width="2" stroke-linecap="round"><path d="M15 9l7 3M33 9l-7 3"/></g>' +
+  '<circle cx="16" cy="23" r="2.5" fill="#ff8fb1"/><circle cx="32" cy="23" r="2.5" fill="#ff8fb1"/>' +
+  '</svg>';
+
+function animalIcon(species: Animal['species']): HTMLElement {
+  const icon = el('span', { class: 'icon', 'aria-hidden': 'true' }, species === 'crab' ? '' : ANIMAL_ICONS[species]);
+  if (species === 'crab') icon.innerHTML = CRAB_SVG;
+  return icon;
+}
+
+function animalName(animal: Animal): string {
+  return animal.species === 'crab' ? t(animal.temper === 'thief' ? 'animal.crabThief' : 'animal.crabNice') : t(`animal.${animal.species}`);
+}
 /** A first tap on "sell" only asks; a second tap within this time sells. */
 const CONFIRM_MS = 3000;
 
@@ -212,8 +236,8 @@ export class View {
               const card = el(
                 'button',
                 { type: 'button', class: 'shop-item sell-item', 'data-animal': animal.id, 'data-species': animal.species },
-                el('span', { class: 'icon', 'aria-hidden': 'true' }, ANIMAL_ICONS[animal.species]),
-                el('span', { class: 'name' }, t(`animal.${animal.species}`)),
+                animalIcon(animal.species),
+                el('span', { class: 'name' }),
                 el('span', { class: 'info' }),
                 el('span', { class: 'price' }),
               );
@@ -231,9 +255,13 @@ export class View {
       const confirm = this.confirming?.id === animal.id;
       card.classList.toggle('confirm', confirm);
       card.classList.toggle('sad', animal.mood !== 'happy');
-      query('.info', card).textContent = `⏱ ${t('sell.age', { minutes: Math.floor(animal.age / 60) })} · 🍽 ${animal.eaten}`;
+      // Own crabs change their mind now and then, so colour and name follow every frame.
+      card.dataset.temper = animal.temper;
+      query('.name', card).textContent = animalName(animal);
+      query('.info', card).textContent =
+        `${animal.mood === 'happy' ? '' : '😢 '}⏱ ${t('sell.age', { minutes: Math.floor(animal.age / 60) })} · 🍽 ${animal.eaten}`;
       query('.price', card).textContent = confirm ? t('sell.confirm') : `🪙 ${valueOf(animal)}`;
-      card.setAttribute('aria-label', `${t(`animal.${animal.species}`)}: ${valueOf(animal)} ${t('hud.coins')}`);
+      card.setAttribute('aria-label', `${animalName(animal)}: ${valueOf(animal)} ${t('hud.coins')}`);
     }
   }
 

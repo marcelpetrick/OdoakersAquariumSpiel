@@ -540,8 +540,21 @@ body {
   opacity: 0.8;
 }
 
-.sell-item.sad .icon {
-  filter: grayscale(0.6);
+.sell-item .icon svg {
+  display: block;
+  color: #ff9a8f;
+}
+
+.sell-item[data-temper='thief'] .icon svg {
+  color: #d7261e;
+}
+
+.sell-item .brows {
+  display: none;
+}
+
+.sell-item[data-temper='thief'] .brows {
+  display: inline;
 }
 
 .sell-item.confirm {
