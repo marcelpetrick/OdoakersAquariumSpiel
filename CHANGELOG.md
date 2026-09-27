@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.16.4] — 2026-09-27
+
+### Fixed
+
+- The message for devices without WebGL goes through the text catalogue like every other text (German and English) and is covered by an E2E test.
+
 ## [0.16.3] — 2026-09-27
 
 ### Fixed

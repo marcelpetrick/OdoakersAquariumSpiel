@@ -294,6 +294,19 @@ test.describe('controls', () => {
     await context.close();
   });
 
+  test('says so kindly when the device cannot draw 3D', async ({ page }) => {
+    await page.addInitScript(() => {
+      // eslint-disable-next-line @typescript-eslint/unbound-method -- re-bound with .call(this) below
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, options?: unknown) {
+        if (type.includes('webgl')) return null;
+        return (original as (this: HTMLCanvasElement, t: string, o?: unknown) => RenderingContext | null).call(this, type, options);
+      } as typeof HTMLCanvasElement.prototype.getContext;
+    });
+    await page.goto('/');
+    await expect(page.locator('.fallback')).toContainText('Dieses Gerät kann das Aquarium leider nicht zeigen.');
+  });
+
   test('speaks English with ?lang=en', async ({ page }) => {
     await open(page, '/?lang=en');
     await expect(page.locator('[data-cmd="feed"]')).toContainText('Feed');

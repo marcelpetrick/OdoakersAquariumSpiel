@@ -7,6 +7,7 @@
  */
 const de = {
   title: 'Odoakers Aquarium',
+  'error.noWebgl': 'Dieses Gerät kann das Aquarium leider nicht zeigen. Bitte probiere einen anderen Browser.',
   'btn.feed': 'Füttern',
   'btn.treat': 'Leckerli',
   'btn.red': 'Rotes Futter',
@@ -85,6 +86,7 @@ export type Language = 'de' | 'en';
 
 const en: Record<TextKey, string> = {
   title: "Odoaker's Aquarium",
+  'error.noWebgl': 'This device cannot show the aquarium, sorry. Please try another browser.',
   'btn.feed': 'Feed',
   'btn.treat': 'Treat',
   'btn.red': 'Red food',

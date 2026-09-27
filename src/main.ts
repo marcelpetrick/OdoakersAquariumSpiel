@@ -3,13 +3,14 @@
 
 import './ui/styles.css';
 import { App } from './app';
-import { query } from './ui/dom';
+import { languageFrom, setLanguage, t } from './logic/i18n';
+import { el, query } from './ui/dom';
 
+setLanguage(languageFrom(window.location.search));
 try {
   new App(query('#stage') as HTMLCanvasElement, query('#ui')).start();
 } catch (error) {
   // Without WebGL there is no aquarium; say so kindly instead of showing a blank page.
   console.error(error);
-  query('#ui').innerHTML =
-    '<div class="fallback"><p>🐠</p><p>Dieses Gerät kann das Aquarium leider nicht zeigen.<br>Bitte probiere einen anderen Browser.</p></div>';
+  query('#ui').replaceChildren(el('div', { class: 'fallback' }, el('p', {}, '🐠'), el('p', {}, t('error.noWebgl'))));
 }
