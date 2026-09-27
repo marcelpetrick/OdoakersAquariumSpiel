@@ -97,8 +97,11 @@ export const BREED_WEIGHT = { pellet: 1, treat: 3 } as const;
 export const THIEF_ARRIVAL = { min: 60, max: 120 } as const;
 /** At most this many wild thieves at once. */
 export const MAX_THIEVES = 2;
-/** The own crab changes its mind between nice and thief after this many seconds. */
-export const TEMPER_SWITCH = { min: 40, max: 80 } as const;
+/**
+ * The own crab changes its mind now and then (F-03: mostly a thief, sometimes nice): it stays a
+ * thief for `thief` seconds and nice for `nice` seconds, each drawn from its range.
+ */
+export const TEMPER_SWITCH = { thief: { min: 60, max: 100 }, nice: { min: 25, max: 45 }, max: 100 } as const;
 /** After red food the own crab stays nice at least this long. */
 export const RED_CALM_SECONDS = 90;
 /** A nice crab alone cleans completely dirty sand in this many seconds. */

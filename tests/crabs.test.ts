@@ -104,6 +104,19 @@ describe('crabs', () => {
     expect(game.drainEvents().some((e) => e.type === 'temperChanged')).toBe(true);
   });
 
+  it('the own crab is mostly a thief and only sometimes nice (F-03)', () => {
+    const state = createGame(7);
+    new Game(state).advance(8);
+    state.sharkIn = 1e6;
+    const own = state.animals.find((x) => x.species === 'crab')!;
+    let thief = 0;
+    for (let t = 0; t < 2000; t++) {
+      stepCrabs(state, 1, () => undefined);
+      if (own.temper === 'thief') thief++;
+    }
+    expect(thief / 2000).toBeGreaterThan(0.6);
+  });
+
   it('a nice crab tidies the sand', () => {
     const state = createGame(1);
     const game = new Game(state);

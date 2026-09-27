@@ -19,20 +19,33 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 
 ## 2. Befunde der Endprüfung
 
-- [ ] `visions.md`: Status „in Arbeit“ und „Was er tut, wenn er lieb ist, ist noch offen“ sind veraltet.
-- [ ] Fragenkatalog und `balance.ts` passen nicht zusammen: neues Tier nach 10 Portionen (Code: 3),
-      traurig nach etwa 5 Minuten (Code: schmutzige Scheibe nach gut 2 Minuten). Ebenso fehlen Annahmen zu
-      Verkaufspreisen und Taschengeld.
-- [ ] F-03 „klaut meistens“: Der eigene Krebs ist gleich lange lieb wie frech.
-- [ ] E2E-Lücken: Hotkeys L, W, R und Buchstaben auf den Knöpfen, Mausrad-Zoom, Leckerli bringen mehr
+- [x] `visions.md`: Status „in Arbeit“ und „Was er tut, wenn er lieb ist, ist noch offen“ sind veraltet.
+- [x] Fragenkatalog und `balance.ts` passen zusammen: neues Tier nach etwa 3 Portionen, traurig nach
+      gut 2 bis 3½ Minuten; Annahmen zu Verkaufspreisen und Taschengeld ergänzt.
+- [x] F-03 „klaut meistens“: Der eigene Krebs ist 60 bis 100 Sekunden frech und 25 bis 45 Sekunden lieb.
+- [ ] E2E-Lücken: Hotkeys L, W, R, H und Buchstaben auf den Knöpfen, Mausrad-Zoom, Leckerli bringen mehr
       Geld, Diebe klauen wirklich, der Spielstand stellt Schmutz, Vorrat und Junge wieder her.
+- [ ] F-32 abgesichert: kein zweites Aquarium ohne Kauf, zu wenig Münzen wird abgelehnt, „Neues Spiel“
+      lässt nur ein Aquarium übrig, kein leerer Tisch für ungekaufte Aquarien.
 - [ ] `prefers-reduced-motion` beruhigt auch die 3D-Szene, nicht nur die Oberfläche.
 - [x] Unbenutzte Konstante `ROOM` in `balance.ts` (entfernt mit F-32).
 
-## 3. Abschluss
+## 3. Qualitätskontrolle in der Pipeline
+
+- [ ] shellcheck für `localPipeline.sh` und `scripts/*.sh` (`npm run lint:sh`).
+- [ ] hadolint für das `Dockerfile` (übersprungen ohne Docker).
+- [ ] actionlint auch lokal (übersprungen, wenn nicht installiert).
+- [ ] Barrierefreiheit: axe-core in Playwright für Startbild, Laden, Verkaufen und Menü.
+- [ ] Größenbudget für `dist/` mit eigenem Skript.
+- [ ] Toter Code und unbenutzte Abhängigkeiten (knip).
+- [ ] `npm audit --omit=dev --audit-level=high` als eigene Stufe (übersprungen ohne Netz).
+
+## 4. Abschluss
 
 - [ ] Selbstprüfung aller Änderungen (Code-Review), Befunde beheben.
-- [ ] README: neue Features, neue Screenshots (Haie, zwei Aquarien, Deko).
-- [ ] Endabnahme gegen `visions.md`, komplette Pipeline grün, CI und Docker grün.
+- [ ] README knapp und übersichtlich: Pitch, Screenshots, Spielen, Schnellstart, Pipeline-Tabelle, Docker,
+      Skripte, Lizenz; neue Screenshots (Haie, mehrere Aquarien, Deko).
+- [ ] `AGENTS.md` und `docs/tasks.md` beschreiben die neuen Prüfungen.
+- [ ] Endabnahme gegen `visions.md`, `./localPipeline.sh --noRun` grün, CI und Docker grün.
 - [ ] Schönes Release: Minor-Version mit ausführlichen Release-Notizen (Highlights, Bilder, Spielhinweise
       für Eltern), Tag, Release-Workflow grün, ZIP und Image geprüft.

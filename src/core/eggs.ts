@@ -36,7 +36,7 @@ function hatch(egg: Egg): Animal {
     mood: 'happy',
     neglect: 0,
     deadFor: null,
-    temperIn: TEMPER_SWITCH.max,
+    temperIn: TEMPER_SWITCH.thief.max,
     leaving: false,
     age: 0,
     eaten: 0,

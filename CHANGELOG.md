@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.1] — 2026-09-27
+
+### Changed
+
+- The own crab is mostly a thief, as F-03 says: it steals for 60 to 100 seconds and is nice for 25 to 45 seconds (it was the same time for both).
+- `docs/FRAGENKATALOG.md` matches the numbers in the game (new egg after about 3 portions, sad after 2 to 3½ minutes) and adds the assumptions for selling prices and pocket money; `visions.md` names the buttons as the game does; `docs/PLAN.md` adds the quality-control stages.
+
 ## [0.18.0] — 2026-09-27
 
 ### Added

@@ -58,8 +58,9 @@ export function stepCrabs(state: GameState, dt: number, emit: Emit): void {
   for (const crab of ownCrabs(state)) {
     crab.temperIn -= dt;
     if (crab.temperIn > 0) continue;
-    crab.temperIn = range(state, TEMPER_SWITCH.min, TEMPER_SWITCH.max);
     crab.temper = crab.temper === 'nice' ? 'thief' : 'nice';
+    const stay = TEMPER_SWITCH[crab.temper];
+    crab.temperIn = range(state, stay.min, stay.max);
     emit({ type: 'temperChanged', id: crab.id, temper: crab.temper });
   }
 
