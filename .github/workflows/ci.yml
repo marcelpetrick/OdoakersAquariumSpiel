@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# CI runs the very same verification as a local run: ./localPipeline.sh --noRun performs install,
+# lint, REUSE, typecheck, coverage with its 95 % gate, build, Playwright E2E and the Docker build
+# plus smoke test. --noRun only suppresses the final preview server.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  actionlint:
+    name: Workflow lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: raven-actions/actionlint@v2
+
+  local-pipeline:
+    name: Local pipeline replica
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v7
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Install Google Chrome for Playwright
+        run: npx playwright install --with-deps chrome
+
+      - name: Run local pipeline without launching the game
+        run: ./localPipeline.sh --noRun
+
+      - name: Upload pipeline logs and test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pipeline-logs
+          path: |
+            .localPipeline
+            test-results
+          retention-days: 7
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage
+          if-no-files-found: ignore
+          retention-days: 7

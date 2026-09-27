@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
+
+## [0.1.0] — 2026-09-27
+
+### Added
+
+- Project scaffold: TypeScript, Babylon.js, Vite, Vitest with a 95 % coverage gate, Playwright,
+  ESLint, Prettier, Stylelint, markdownlint, SPDX/REUSE licensing under GPL-3.0-or-later.
+- `localPipeline.sh` and a CI workflow that runs it unchanged.
+- `scripts/bump-version.sh` to bump the version and open a CHANGELOG section.
