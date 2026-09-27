@@ -7,6 +7,8 @@ import type { Seeded } from './rng';
 export type Species = 'crab' | 'fish' | 'turtle';
 /** A crab is either a nice helper (light red) or a food thief (red). Fish and turtles are always nice. */
 export type Temper = 'nice' | 'thief';
+/** Pellets are the everyday food, treats the long sticks, red food drives thieves away. */
+export type FoodKind = 'pellet' | 'red' | 'treat';
 
 export interface Vec3 {
   x: number;
@@ -23,6 +25,16 @@ export interface Animal {
   pos: Vec3;
   /** Where the animal is heading; renderers turn it to face this way. */
   target: Vec3;
+  /** 0 = full, 1 = starving. */
+  hunger: number;
+}
+
+export interface Food {
+  id: number;
+  kind: FoodKind;
+  pos: Vec3;
+  /** Seconds it has been lying on the sand; 0 while it still sinks. */
+  onSandFor: number;
 }
 
 export interface Egg {
@@ -47,6 +59,7 @@ export interface GameState extends Seeded {
   stock: Stock;
   animals: Animal[];
   eggs: Egg[];
+  food: Food[];
   nextId: number;
 }
 
@@ -62,7 +75,7 @@ export function layEgg(state: GameState, species: Species, pos: Vec3, hatchIn = 
 
 /** A fresh game: an empty tank with three eggs on the sand — crab (red), fish and turtle. */
 export function createGame(seed: number = Date.now()): GameState {
-  const state: GameState = { seed: seed >>> 0, time: 0, coins: START_COINS, stock: { ...START_STOCK }, animals: [], eggs: [], nextId: 1 };
+  const state: GameState = { seed: seed >>> 0, time: 0, coins: START_COINS, stock: { ...START_STOCK }, animals: [], eggs: [], food: [], nextId: 1 };
   const order: Species[] = ['crab', 'fish', 'turtle'];
   order.forEach((species, i) => {
     layEgg(state, species, { x: -4 + i * 4, y: SAND_Y, z: 0.5 }, START_HATCH_TIMES[i]);

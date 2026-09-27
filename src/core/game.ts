@@ -3,7 +3,9 @@
 
 import { stepEggs } from './eggs';
 import type { GameEvent } from './events';
-import { createGame, type GameState } from './state';
+import { dropFood, stepFood } from './food';
+import { createGame, type FoodKind, type GameState } from './state';
+import { stepAnimals } from './swim';
 
 /** Longest step the rules take at once; longer frames are split so nothing tunnels. */
 export const MAX_STEP = 0.1;
@@ -27,6 +29,17 @@ export class Game {
     }
   }
 
+  /**
+   * Put food into the tank right now, taking one portion from the stock. Returns false when the
+   * stock is empty. The boy calls this once he stands at the tank.
+   */
+  feed(kind: FoodKind, x = 0): boolean {
+    if (this.state.stock[kind] <= 0) return false;
+    this.state.stock[kind] -= 1;
+    dropFood(this.state, kind, x);
+    return true;
+  }
+
   /** Events since the last call, oldest first. */
   drainEvents(): GameEvent[] {
     const out = this.events;
@@ -40,5 +53,7 @@ export class Game {
     };
     this.state.time += dt;
     stepEggs(this.state, dt, emit);
+    stepFood(this.state, dt, emit);
+    stepAnimals(this.state, dt, emit);
   }
 }

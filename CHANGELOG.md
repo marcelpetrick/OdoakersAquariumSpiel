@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.3.0] — 2026-09-27
+
+### Added
+
+- Animals swim (fish, turtle) or walk on the sand (crab) around the tank on their own.
+- Feeding: pellets drop in portions, sink and rot on the sand; long treat sticks; hungry animals swim to the food.
+- Nice animals pay coins for every bite, treats pay more; thief crabs eat without paying.
+
 ## [0.2.0] — 2026-09-27
 
 ### Added

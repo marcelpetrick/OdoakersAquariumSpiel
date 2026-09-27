@@ -22,3 +22,30 @@ export const MAX_PETS = 12;
 
 export const START_COINS = 20;
 export const START_STOCK = { pellet: 10, treat: 2, red: 1 } as const;
+
+/** How fast each animal moves (units per second) and whether it swims or walks on the sand. */
+export const SPECIES = {
+  fish: { speed: 2.2, swims: true },
+  turtle: { speed: 1.2, swims: true },
+  crab: { speed: 1.3, swims: false },
+} as const;
+/** Thieves scuttle faster than nice crabs, which is what makes them good at stealing. */
+export const THIEF_SPEED = 2.4;
+
+/** Hunger grows from 0 (full) to 1 (starving) in this many seconds. */
+export const HUNGER_SECONDS = 300;
+/** An animal this full ignores food. */
+export const FULL_HUNGER = 0.02;
+/** How close an animal must get to a piece of food to eat it. */
+export const EAT_DISTANCE = 0.7;
+
+/** One tap on "feed" drops this many pellets and uses one portion from the stock. */
+export const PELLETS_PER_PORTION = 4;
+/** Sinking speed per food kind, units per second. */
+export const SINK_SPEED = { pellet: 0.8, treat: 0.6, red: 1 } as const;
+/** Food lying on the sand for this long rots away. */
+export const FOOD_ROT_SECONDS = 25;
+/** Coins a nice animal gives for eating a piece. */
+export const COINS_FOR = { pellet: 1, treat: 8 } as const;
+/** How much a piece fills an animal up. */
+export const FILL = { pellet: 0.15, treat: 0.5 } as const;

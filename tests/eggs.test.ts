@@ -19,7 +19,7 @@ describe('starting eggs', () => {
     game.advance(3.05);
     expect(game.drainEvents()).toEqual([{ type: 'hatched', id: 1, species: 'crab' }]);
     game.advance(5);
-    expect(game.drainEvents().map((e) => e.species)).toEqual(['fish', 'turtle']);
+    expect(game.drainEvents().map((e) => (e.type === 'hatched' ? e.species : e.type))).toEqual(['fish', 'turtle']);
     expect(game.state.eggs).toEqual([]);
     expect(game.state.animals.map((a) => a.species)).toEqual(['crab', 'fish', 'turtle']);
   });
