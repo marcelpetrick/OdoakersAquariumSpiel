@@ -1,6 +1,6 @@
 {
   "name": "odoakers-aquarium-spiel",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "description": "Ein niedliches 3D-Aquarium-Spiel für Kinder im Browser: Eier ausbrüten, Tiere füttern, putzen und Futter-Diebe vertreiben.",
   "private": true,
   "type": "module",
@@ -10,7 +10,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --port 4187 --strictPort",
-    "lint": "eslint . && prettier --check . && stylelint \"src/**/*.css\" && markdownlint-cli2 \"**/*.md\" && npm run lint:spdx",
+    "lint": "eslint . && prettier --check . && stylelint \"src/**/*.css\" && markdownlint-cli2 \"**/*.md\" && npm run lint:spdx && npm run lint:sh",
+    "lint:sh": "shellcheck localPipeline.sh scripts/*.sh",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "coverage": "vitest run --coverage",

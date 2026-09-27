@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.3] — 2026-09-27
+
+### Added
+
+- `npm run lint:sh`: ShellCheck over `localPipeline.sh` and `scripts/*.sh`, part of `npm run lint` and so of every pipeline run.
+
 ## [0.18.2] — 2026-09-27
 
 ### Fixed

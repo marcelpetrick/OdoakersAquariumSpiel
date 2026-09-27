@@ -46,6 +46,7 @@ for entry in "$@"; do entries+="- ${entry}"$'\n'; done
 block="## [${version}] — $(date +%F)"$'\n\n'"### ${section}"$'\n\n'"${entries}"
 
 # Insert the new block before the first existing version heading.
+# shellcheck disable=SC2016 # the backticks are JavaScript, not the shell
 node -e '
 const fs = require("fs");
 const [block] = process.argv.slice(1);

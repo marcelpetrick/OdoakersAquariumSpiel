@@ -42,7 +42,7 @@ every frame. `src/core` never holds a sentence: player-facing text goes through 
 ```bash
 npm ci
 npm run dev                     # http://localhost:5173
-npm run lint                    # ESLint, Prettier, Stylelint, markdownlint, SPDX
+npm run lint                    # ESLint, Prettier, Stylelint, markdownlint, SPDX, ShellCheck
 npm run typecheck
 npm test                        # Vitest
 npm run coverage                # with the 95 % gate

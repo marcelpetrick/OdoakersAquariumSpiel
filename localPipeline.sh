@@ -13,7 +13,8 @@
 # What it does:
 #   1. Check prerequisites (Node.js 24+, npm)
 #   2. Install dependencies from package-lock.json (npm ci)
-#   3. Lint: ESLint (type-checked), Prettier, Stylelint, markdownlint, SPDX headers
+#   3. Lint: ESLint (type-checked), Prettier, Stylelint, markdownlint, SPDX headers,
+#      and ShellCheck over this script and scripts/*.sh
 #   4. REUSE compliance with the official tool (skipped when uv is missing)
 #   5. Typecheck with tsc --noEmit
 #   6. Unit and integration tests with coverage; fails below 95 %
@@ -43,7 +44,8 @@
 set -u
 set -o pipefail
 
-readonly PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly PROJECT_ROOT
 readonly LOG_DIR="${PROJECT_ROOT}/.localPipeline"
 readonly IMAGE_TAG="odoakers-aquarium:pipeline"
 
@@ -157,6 +159,7 @@ fi
 printf '\n\033[1m==> Summary\033[0m\n'
 printf '  %s\n' "${SUMMARY[@]}"
 if [[ -f coverage/coverage-summary.json ]]; then
+    # shellcheck disable=SC2016 # the backticks are JavaScript, not the shell
     node -e 'const t=require("./coverage/coverage-summary.json").total; console.log(`  coverage: statements ${t.statements.pct}%, branches ${t.branches.pct}%, functions ${t.functions.pct}%, lines ${t.lines.pct}%`)'
 fi
 
