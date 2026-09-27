@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.15.2] — 2026-09-27
+
+### Added
+
+- `docs/PLAN.md`: the remaining plan — prettier visuals and the release checklist.
+
 ## [0.15.1] — 2026-09-27
 
 ### Changed
