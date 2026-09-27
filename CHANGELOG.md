@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.15.1] — 2026-09-27
+
+### Changed
+
+- `docs/tasks.md`: selling (F-28) and pocket money (F-29) are done.
+
 ## [0.15.0] — 2026-09-27
 
 ### Added
