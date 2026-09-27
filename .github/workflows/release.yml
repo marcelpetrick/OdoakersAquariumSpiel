@@ -1,0 +1,75 @@
+# SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# A tag vX.Y.Z publishes a GitHub release: the full local pipeline must pass, the tag must match
+# package.json, and the release carries the built static site as a ZIP and the CHANGELOG section as
+# its notes. The Docker workflow publishes the matching image tags for the same push.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to (re)publish, e.g. v1.2.3
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Verify and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: astral-sh/setup-uv@v10
+
+      - name: Check tag matches package.json
+        run: test "${TAG#v}" = "$(node -p "require('./package.json').version")"
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Install Google Chrome for Playwright
+        run: npx playwright install --with-deps chrome
+
+      - name: Run local pipeline without launching the game
+        run: ./localPipeline.sh --noRun
+
+      - name: Package the static site
+        run: |
+          cd dist
+          zip -qr "../odoakers-aquarium-${TAG}.zip" .
+
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          version="${TAG#v}"
+          awk -v v="$version" '
+            $0 ~ "^## \\[" v "\\]" { on = 1; next }
+            on && /^## \[/ { exit }
+            on { print }
+          ' CHANGELOG.md > release-notes.md
+          test -s release-notes.md
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "odoakers-aquarium-${TAG}.zip" --clobber
+            gh release edit "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" "odoakers-aquarium-${TAG}.zip" --title "Odoakers Aquarium ${TAG}" --notes-file release-notes.md --verify-tag
+          fi

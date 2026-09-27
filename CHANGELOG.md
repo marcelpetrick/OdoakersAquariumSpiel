@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.13.1] — 2026-09-27
+
+### Added
+
+- Release workflow: a tag vX.Y.Z runs the full pipeline, checks the tag against package.json and publishes a GitHub release with the built site as a ZIP and the CHANGELOG section as notes.
+
 ## [0.13.0] — 2026-09-27
 
 ### Added
