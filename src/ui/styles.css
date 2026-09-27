@@ -9,8 +9,10 @@
   --sea: #2f8fd8;
   --sea-dark: #1b5f9e;
   --sun: #ffd23f;
-  --good: #2fbf5f;
-  --bad: #e5484d;
+
+  /* Dark enough for white text (WCAG AA, at least 4.5:1). */
+  --good: #1a7f3f;
+  --bad: #c62f35;
   --radius: 18px;
   --shadow: 0 4px 0 rgb(0 0 0 / 18%);
   --gap: clamp(6px, 1.5vw, 12px);
@@ -192,7 +194,7 @@ body {
   padding: 0 4px;
   box-sizing: border-box;
   border-radius: 13px;
-  background: var(--sea);
+  background: var(--sea-dark);
   color: #fff;
   font-size: 0.9rem;
   line-height: 26px;
@@ -565,7 +567,7 @@ body {
 }
 
 .tab[aria-selected='true'] {
-  background: var(--sea);
+  background: var(--sea-dark);
   color: #fff;
 }
 

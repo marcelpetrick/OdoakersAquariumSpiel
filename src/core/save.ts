@@ -13,7 +13,7 @@ import { createGame, emptyTank, newBoy, viewOf, type Animal, type DecorKind, typ
  */
 
 /** Version 2 holds several aquariums (F-32); version 1 saves had one and still load. */
-export const SAVE_VERSION = 2;
+const SAVE_VERSION = 2;
 export const SAVE_KEY = 'odoakers-aquarium/save';
 /** Seconds between two automatic saves. */
 export const AUTOSAVE_SECONDS = 5;

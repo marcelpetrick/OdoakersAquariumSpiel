@@ -14,7 +14,7 @@ import { World } from './render/world';
 import { View } from './ui/view';
 
 /** What the end-to-end tests can see and do, without waiting for real time to pass. */
-export interface TestHook {
+interface TestHook {
   state(): GameState;
   advance(seconds: number): void;
   command(command: Command): void;

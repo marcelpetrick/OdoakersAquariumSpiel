@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.18.5] — 2026-09-27
+
+### Added
+
+- Pipeline stage `a11y` (`npm run a11y`): axe-core checks the main screen, the shop, the sell tab and the menu and fails on serious or critical violations.
+- Pipeline stage `knip` (`npm run knip`): no unused files, exports or dependencies.
+
+### Fixed
+
+- Contrast: the stock badges, the selected shop tab and the green and red buttons have white text on darker colours (at least 4.5:1).
+- The 3D canvas no longer takes tab index 1, which put it ahead of every button in the keyboard order.
+- Seven exports nobody imported are module-private now.
+
 ## [0.18.4] — 2026-09-27
 
 ### Added

@@ -18,10 +18,11 @@
 #   4. REUSE compliance with the official tool (skipped when uv is missing)
 #   4a. hadolint for the Dockerfile and actionlint for the workflows: the installed tool,
 #      else its pinned Docker image, else skipped
-#   5. Typecheck with tsc --noEmit
+#   5. Typecheck with tsc --noEmit, then knip for unused files, exports and dependencies
 #   6. Unit and integration tests with coverage; fails below 95 %
 #   7. Production build with Vite into dist/
-#   8. End-to-end tests with Playwright in Google Chrome
+#   8. End-to-end tests with Playwright in Google Chrome, then the accessibility checks
+#      (axe-core, fails on serious or critical violations)
 #   9. Docker image build, smoke test and the @smoke E2E tests against the container
 #      (skipped with --noDocker or without Docker)
 #  10. Launch the preview server and open the game (suppressed with --noRun)
@@ -172,13 +173,16 @@ fi
 lint_tool "hadolint" hadolint lint_dockerfile
 lint_tool "actionlint" actionlint lint_workflows
 run_stage "typecheck" npm run typecheck
+run_stage "knip" npm run knip
 run_stage "coverage" npm run coverage
 run_stage "build" npm run build
 
 if [[ ${NO_E2E} -eq 1 ]]; then
     skip_stage "e2e" "--noE2E"
+    skip_stage "a11y" "--noE2E"
 else
     run_stage "e2e" npm run e2e
+    run_stage "a11y" npm run a11y
 fi
 
 if [[ ${NO_DOCKER} -eq 1 ]]; then

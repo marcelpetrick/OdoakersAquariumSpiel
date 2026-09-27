@@ -51,7 +51,7 @@ export function hudModel(state: GameState): HudModel {
   };
 }
 
-export type Tone = 'bad' | 'good' | 'info';
+type Tone = 'bad' | 'good' | 'info';
 
 export interface Hint {
   text: string;

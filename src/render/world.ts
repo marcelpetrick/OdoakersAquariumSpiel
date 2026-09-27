@@ -31,7 +31,8 @@ export class World {
   private time = 0;
 
   constructor(canvas: HTMLCanvasElement) {
-    this.engine = new Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true, antialias: true }, true);
+    // Tab index 0 keeps the canvas in the normal keyboard order instead of jumping ahead of the buttons.
+    this.engine = new Engine(canvas, true, { preserveDrawingBuffer: true, stencil: true, antialias: true, canvasTabIndex: 0 }, true);
     // Sharp on phones without rendering four times the pixels on high-density screens.
     this.engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, 2));
     this.scene = new Scene(this.engine);

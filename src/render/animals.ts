@@ -18,7 +18,7 @@ interface Tint {
 const GROW_SECONDS = 1.5;
 
 /** Egg shells: red for the crab, dark blue with a green dot for the fish, light blue with green stripes for the turtle. */
-export function eggMaterial(kit: Kit, species: Species): StandardMaterial {
+function eggMaterial(kit: Kit, species: Species): StandardMaterial {
   return kit.painted(`egg-${species}`, 128, (ctx, size) => {
     if (species === 'crab') {
       ctx.fillStyle = '#e0302a';

@@ -110,7 +110,7 @@ export interface Decoration {
   z: number;
 }
 
-export interface Stock {
+interface Stock {
   pellet: number;
   treat: number;
   red: number;

@@ -17,7 +17,7 @@ import { createGame, viewOf, type FoodKind, type GameState, type Tank, type Task
 import { stepAnimals } from './swim';
 
 /** Longest step the rules take at once; longer frames are split so nothing tunnels. */
-export const MAX_STEP = 0.1;
+const MAX_STEP = 0.1;
 
 /**
  * The running game: its state, the rules that advance it and the events they produced. With

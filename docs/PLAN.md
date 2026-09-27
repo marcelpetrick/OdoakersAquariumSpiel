@@ -35,9 +35,9 @@ Befunde der Endprüfung. Am Ende steht ein schönes Release.
 - [x] shellcheck für `localPipeline.sh` und `scripts/*.sh` (`npm run lint:sh`).
 - [x] hadolint für das `Dockerfile` (übersprungen ohne Docker).
 - [x] actionlint auch lokal (übersprungen, wenn nicht installiert).
-- [ ] Barrierefreiheit: axe-core in Playwright für Startbild, Laden, Verkaufen und Menü.
+- [x] Barrierefreiheit: axe-core in Playwright für Startbild, Laden, Verkaufen und Menü.
 - [ ] Größenbudget für `dist/` mit eigenem Skript.
-- [ ] Toter Code und unbenutzte Abhängigkeiten (knip).
+- [x] Toter Code und unbenutzte Abhängigkeiten (knip).
 - [ ] `npm audit --omit=dev --audit-level=high` als eigene Stufe (übersprungen ohne Netz).
 
 ## 4. Abschluss

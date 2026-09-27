@@ -18,7 +18,7 @@ export function speedOf(animal: Animal): number {
 }
 
 /** A new place to wander to: anywhere in the water for swimmers, somewhere on the sand for crabs. */
-export function wanderTarget(state: GameState, animal: Animal): Vec3 {
+function wanderTarget(state: GameState, animal: Animal): Vec3 {
   const x = range(state, TANK.minX + 0.8, TANK.maxX - 0.8);
   const z = range(state, TANK.minZ + 0.5, TANK.maxZ - 0.5);
   const y = SPECIES[animal.species].swims ? range(state, SAND_Y + 1, TANK.maxY - 0.7) : WALK_Y;
