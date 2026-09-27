@@ -2,7 +2,8 @@
 
 Stand: 2026-09-27. Alle Features aus [`visions.md`](../visions.md) (F-01 bis F-29)
 sind umgesetzt und getestet, siehe [`docs/tasks.md`](tasks.md). Die Verschönerung ist erledigt;
-offen ist nur noch das Release.
+das Release [v0.16.5](https://github.com/marcelpetrick/OdoakersAquariumSpiel/releases/tag/v0.16.5) ist
+veröffentlicht. Nichts ist offen.
 
 ## 1. Verschönerung („make it pretty“)
 
@@ -27,8 +28,8 @@ dem Handy ruckelt und ohne dass Tiere verdeckt werden.
       über i18n.
 - [x] Komplette lokale Pipeline (`./localPipeline.sh --noRun`) grün.
 - [x] GitHub Actions (CI, Docker) grün; veröffentlichtes Image auf GHCR geprüft.
-- [ ] GitHub-Release `vX.Y.Z` taggen; Release-Workflow grün, ZIP und Notizen vorhanden.
-- [ ] Alles gepusht, Arbeitsverzeichnis sauber.
+- [x] GitHub-Release `vX.Y.Z` taggen; Release-Workflow grün, ZIP und Notizen vorhanden.
+- [x] Alles gepusht, Arbeitsverzeichnis sauber.
 
 ## Erledigt
 
