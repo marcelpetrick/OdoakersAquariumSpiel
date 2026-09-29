@@ -111,11 +111,16 @@ export class World {
   }
 
   /** Counts of drawn objects in all aquariums, for the end-to-end tests. */
-  counts(): { tanks: number; animals: number; eggs: number; food: number; decor: number; sharks: number } {
-    const total = { tanks: this.stands.length, animals: 0, eggs: 0, food: 0, decor: 0, sharks: 0 };
+  counts(): { tanks: number; animals: number; eggs: number; food: number; decor: number; sharks: number; windows: number; sunnyWindows: number } {
+    const total = { tanks: this.stands.length, animals: 0, eggs: 0, food: 0, decor: 0, sharks: 0, windows: 0, sunnyWindows: 0 };
     for (const stand of this.stands) {
       const counts = stand.counts();
       for (const key of ['animals', 'eggs', 'food', 'decor', 'sharks'] as const) total[key] += counts[key];
+    }
+    for (const mesh of this.scene.meshes) {
+      if (mesh.name !== 'window') continue;
+      total.windows++;
+      if (mesh.material?.name === 'window-sky-sun') total.sunnyWindows++;
     }
     return total;
   }

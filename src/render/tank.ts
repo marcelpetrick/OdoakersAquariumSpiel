@@ -83,7 +83,7 @@ export class TankStand {
     this.root = root;
     this.buildTable(root);
     this.buildTap(root);
-    this.scenery = new Scenery(kit, root);
+    this.scenery = new Scenery(kit, root, index === 0);
 
     const tank = new TransformNode(`tank-${index}`, scene);
     tank.parent = root;

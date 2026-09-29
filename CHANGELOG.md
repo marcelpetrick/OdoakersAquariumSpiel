@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.19.3] — 2026-09-29
+
+### Fixed
+
+- Only the first aquarium window shows a sun when more aquariums are added.
+
 ## [0.19.2] — 2026-09-29
 
 ### Changed

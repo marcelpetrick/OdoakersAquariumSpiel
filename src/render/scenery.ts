@@ -41,6 +41,7 @@ export class Scenery {
   constructor(
     private readonly kit: Kit,
     stand: TransformNode,
+    sunnyWindow: boolean,
   ) {
     const tank = new TransformNode('scenery', kit.scene);
     tank.parent = stand;
@@ -49,7 +50,7 @@ export class Scenery {
     this.caustics(tank);
     this.surface(tank);
     this.starterPlants(tank);
-    this.room(stand);
+    this.room(stand, sunnyWindow);
   }
 
   /** The back wall of the tank: deep blue fading up to turquoise, light rays, far seaweed and rocks. */
@@ -190,21 +191,23 @@ export class Scenery {
     this.kit.sphere('starter-rock', tank, [1.6, 0.9, 1.1], [3.4, SAND_Y + 0.2, 2.1], stone);
   }
 
-  /** A cosy children's room: a window with sky and sun, a fish picture and a round striped rug, around each aquarium. */
-  private room(stand: TransformNode): void {
+  /** Room decorations repeat by each tank, but only the first window shows the sun. */
+  private room(stand: TransformNode, sunnyWindow: boolean): void {
     const room = new TransformNode('room-decor', this.kit.scene);
     room.parent = stand;
     const frame = this.kit.mat('frame', COLORS.white, 0.4);
-    const sky = this.kit.painted('window-sky', 256, (ctx, size) => {
+    const sky = this.kit.painted(sunnyWindow ? 'window-sky-sun' : 'window-sky-clouds', 256, (ctx, size) => {
       const gradient = ctx.createLinearGradient(0, 0, 0, size);
       gradient.addColorStop(0, '#7cc8ff');
       gradient.addColorStop(1, '#cdeeff');
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = '#ffd84a';
-      ctx.beginPath();
-      ctx.arc(size * 0.75, size * 0.28, size * 0.12, 0, Math.PI * 2);
-      ctx.fill();
+      if (sunnyWindow) {
+        ctx.fillStyle = '#ffd84a';
+        ctx.beginPath();
+        ctx.arc(size * 0.75, size * 0.28, size * 0.12, 0, Math.PI * 2);
+        ctx.fill();
+      }
       ctx.fillStyle = '#ffffff';
       for (const [x, y] of [
         [0.25, 0.35],

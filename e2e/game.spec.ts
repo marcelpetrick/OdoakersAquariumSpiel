@@ -266,6 +266,8 @@ test.describe('aquariums', () => {
     await hatchAll(page);
     expect((await state(page)).tanks).toHaveLength(1);
     await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(1);
+    expect(await page.evaluate(() => window.__aquarium!.counts().windows)).toBe(1);
+    expect(await page.evaluate(() => window.__aquarium!.counts().sunnyWindows)).toBe(1);
     await expect(page.locator('.tank-nav')).toBeHidden();
     await page.click('[data-cmd="shop"]');
     await expect(page.locator('[data-item="tank"]')).toBeDisabled();
@@ -290,6 +292,7 @@ test.describe('aquariums', () => {
     expect(fresh.tanks).toHaveLength(1);
     expect(fresh.active).toBe(0);
     await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(1);
+    expect(await page.evaluate(() => window.__aquarium!.counts().sunnyWindows)).toBe(1);
     await expect(page.locator('.tank-nav')).toBeHidden();
   });
 
@@ -314,6 +317,8 @@ test.describe('aquariums', () => {
     await expect(page.locator('[data-cmd="prevTank"] .badge')).toHaveText('1');
     await expect(page.locator('[data-cmd="nextTank"]')).toBeHidden();
     await expect.poll(async () => (await page.evaluate(() => window.__aquarium!.counts())).tanks).toBe(2);
+    expect(await page.evaluate(() => window.__aquarium!.counts().windows)).toBe(2);
+    expect(await page.evaluate(() => window.__aquarium!.counts().sunnyWindows)).toBe(1);
 
     // The first aquarium was left alone for a long time and calls for help.
     await expect(page.locator('[data-warning="warn.otherTank"]')).toHaveText('⚠️ Aquarium 1 braucht Hilfe!');
