@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.19.2] — 2026-09-29
+
+### Changed
+
+- Updated typescript-eslint from 8.70.1 to 8.71.0 for the latest compatible lint fixes.
+- Corrected the vision status to show F-01 through F-32 as implemented.
+
 ## [0.19.1] — 2026-09-27
 
 ### Changed

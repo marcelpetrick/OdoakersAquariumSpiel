@@ -1,7 +1,7 @@
 # Odoakers Aquarium-Spiel – Vision
 
-Status: **umgesetzt bis F-29**, F-30 bis F-32 kamen am 2026-09-27 dazu. Neue Wünsche bekommen die
-nächste freie ID; ihr Stand steht in [`docs/tasks.md`](docs/tasks.md).
+Status: **F-01 bis F-32 umgesetzt**. Neue Wünsche bekommen die nächste freie ID; ihr Stand steht in
+[`docs/tasks.md`](docs/tasks.md).
 
 ## 1. Zielbild
 
