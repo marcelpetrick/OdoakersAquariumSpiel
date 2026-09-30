@@ -2,6 +2,21 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.19.4] — 2026-09-30
+
+### Changed
+
+- Updated Vitest and coverage from 5.0.2 to 5.0.3 and Knip from 6.38.0 to 6.39.0.
+- Versioned Docker images now publish only after the release tag matches the package version and the full pipeline passes.
+- Corrected the Vitest badge and the sand implementation pointer in the documentation.
+
+### Fixed
+
+- Keep the game clock in step with visible elapsed time on slow devices while limiting animation movement per frame.
+- Start, save and reset the game when the browser blocks access to local storage.
+- Keep blue shark food when its target leaves before the boy reaches the tank.
+- Ignore gameplay hotkeys while a dialog is open and reset the new-game confirmation when the menu reopens.
+
 ## [0.19.3] — 2026-09-29
 
 ### Fixed

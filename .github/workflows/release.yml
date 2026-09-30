@@ -3,7 +3,7 @@
 
 # A tag vX.Y.Z publishes a GitHub release: the full local pipeline must pass, the tag must match
 # package.json, and the release carries the built static site as a ZIP and the CHANGELOG section as
-# its notes. The Docker workflow publishes the matching image tags for the same push.
+# its notes. This workflow also publishes the matching image tags after verification.
 name: Release
 
 on:
@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  packages: write
 
 jobs:
   release:
@@ -38,7 +39,12 @@ jobs:
       - uses: astral-sh/setup-uv@v10.2.0
 
       - name: Check tag matches package.json
-        run: test "${TAG#v}" = "$(node -p "require('./package.json').version")"
+        id: version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          test "$TAG" = "v$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "minor=${version%.*}" >> "$GITHUB_OUTPUT"
 
       - run: npm ci --no-audit --no-fund
 
@@ -62,6 +68,34 @@ jobs:
             on { print }
           ' CHANGELOG.md > release-notes.md
           test -s release-notes.md
+
+      - uses: docker/setup-buildx-action@v4
+
+      - uses: docker/metadata-action@v6
+        id: image-meta
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=${{ steps.version.outputs.version }}
+            type=raw,value=${{ steps.version.outputs.minor }}
+
+      - name: Log in to the GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish versioned Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.image-meta.outputs.tags }}
+          labels: ${{ steps.image-meta.outputs.labels }}
+          build-args: VERSION=${{ steps.version.outputs.version }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Publish GitHub release
         env:

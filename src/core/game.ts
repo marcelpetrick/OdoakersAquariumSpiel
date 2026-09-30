@@ -132,14 +132,19 @@ export class Game {
     if (task === 'water') changeWater(state, emit);
     const food = foodOf(task);
     if (!food) return true;
-    if (state.stock[food] > 0) {
-      state.stock[food] -= 1;
-      dropFood(state, food, x - index * TANK_SPACING);
-      if (food === 'red') chaseThieves(state, emit);
-      return true;
+    if (state.stock[food] <= 0) {
+      emit({ type: 'noStock', food });
+      return false;
     }
-    emit({ type: 'noStock', food });
-    return false;
+    // A shark can leave while the boy is still on his way to the tank.
+    if (food === 'blue' && !state.sharks.some((shark) => shark.poisoned === null)) {
+      emit({ type: 'noShark' });
+      return false;
+    }
+    state.stock[food] -= 1;
+    dropFood(state, food, x - index * TANK_SPACING);
+    if (food === 'red') chaseThieves(state, emit);
+    return true;
   }
 
   private step(dt: number): void {

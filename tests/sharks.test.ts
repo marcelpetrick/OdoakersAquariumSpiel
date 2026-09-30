@@ -141,6 +141,21 @@ describe('sharks', () => {
     expect(game.request('blue')).toBe(false);
   });
 
+  it('keeps blue food when the shark leaves before the boy reaches the tank', () => {
+    const game = hatched();
+    spawnShark(game.state);
+    game.state.stock.blue = 1;
+    expect(game.request('blue')).toBe(true);
+    game.state.sharks = [];
+    game.state.sharkIn = SHARK.first;
+
+    game.advance(5);
+
+    expect(game.state.stock.blue).toBe(1);
+    expect(game.state.food.filter((food) => food.kind === 'blue')).toEqual([]);
+    expect(game.drainEvents()).toEqual(expect.arrayContaining([{ type: 'noShark' }, { type: 'taskDone', task: 'blue', ok: false }]));
+  });
+
   it('only a dead shark can be sold, and the other animals do not touch blue food', () => {
     const game = hatched();
     const shark = spawnShark(game.state);

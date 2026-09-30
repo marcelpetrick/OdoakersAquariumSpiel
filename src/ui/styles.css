@@ -492,6 +492,10 @@ body {
   gap: 8px;
 }
 
+.confirm[hidden] {
+  display: none;
+}
+
 .confirm p {
   margin: 0;
   font-weight: 700;

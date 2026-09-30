@@ -2,14 +2,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Builds the Docker image, smoke-tests it and publishes it to the GitHub Container Registry:
-# every push to main as `latest`, `main` and `sha-…`; every release tag vX.Y.Z as `X.Y.Z` and `X.Y`.
+# every push to main as `latest`, `main` and `sha-…`. Versioned images are published by
+# release.yml only after its version check and full pipeline pass.
 # Pull requests only build and test.
 name: Docker
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
   pull_request:
   workflow_dispatch:
 

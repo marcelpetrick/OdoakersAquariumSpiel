@@ -4,7 +4,7 @@
 import { Audio, type Sound } from './audio';
 import type { GameEvent } from './core/events';
 import { Game } from './core/game';
-import { AUTOSAVE_SECONDS, clearSave, loadGame, saveGame } from './core/save';
+import { AUTOSAVE_SECONDS, clearSave, loadGame, saveGame, type SaveStorage } from './core/save';
 import type { ShopItem } from './core/shop';
 import { createGame, type GameState, type Task } from './core/state';
 import { commandFor, type Command } from './logic/hotkeys';
@@ -35,6 +35,15 @@ declare global {
 }
 
 const TASKS: Partial<Record<Command, Task>> = { feed: 'feed', treat: 'treat', red: 'red', blue: 'blue', clean: 'clean', water: 'water' };
+
+function availableStorage(): SaveStorage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    // Some browsers deny access to the storage property itself.
+    return null;
+  }
+}
 
 function soundFor(event: GameEvent): Sound | null {
   switch (event.type) {
@@ -84,14 +93,17 @@ export class App {
   private readonly world: World;
   private readonly view: View;
   private readonly audio = new Audio();
+  private readonly storage: SaveStorage | null;
   private sinceSave = 0;
+  private lastFrameAt: number | null = null;
   private readonly recentHints: string[] = [];
 
   constructor(canvas: HTMLCanvasElement, ui: HTMLElement) {
     setLanguage(languageFrom(window.location.search));
     document.documentElement.lang = languageFrom(window.location.search);
     document.title = t('title');
-    this.game = new Game(loadGame(localStorage) ?? createGame());
+    this.storage = availableStorage();
+    this.game = new Game((this.storage ? loadGame(this.storage) : null) ?? createGame());
     this.world = new World(canvas);
     this.view = new View(
       ui,
@@ -115,6 +127,7 @@ export class App {
     window.addEventListener('keydown', (event) => {
       const command = commandFor(event);
       if (!command) return;
+      if (this.view.dialogOpen && command !== 'close') return;
       event.preventDefault();
       this.audio.unlock();
       this.command(command);
@@ -124,7 +137,12 @@ export class App {
     });
     // Save when the page is hidden or closed, not only every few seconds.
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') this.save();
+      if (document.visibilityState === 'hidden') {
+        this.lastFrameAt = null;
+        this.save();
+      } else {
+        this.lastFrameAt = performance.now();
+      }
     });
     window.addEventListener('pagehide', () => {
       this.save();
@@ -156,15 +174,22 @@ export class App {
   }
 
   start(): void {
+    this.lastFrameAt = performance.now();
     this.world.engine.runRenderLoop(() => {
       // A hidden tab gets no frames: time in the aquarium only passes while someone watches.
-      const dt = Math.min(this.world.engine.getDeltaTime() / 1000, 0.1);
+      if (document.visibilityState === 'hidden') {
+        this.lastFrameAt = null;
+        return;
+      }
+      const now = performance.now();
+      const dt = this.lastFrameAt === null ? 0 : Math.max(0, (now - this.lastFrameAt) / 1000);
+      this.lastFrameAt = now;
       this.game.advance(dt);
       this.handleEvents();
       this.sinceSave += dt;
       if (this.sinceSave >= AUTOSAVE_SECONDS) this.save();
       this.view.update(hudModel(this.game.state), this.game.state);
-      this.world.render(this.game.state, dt);
+      this.world.render(this.game.state, Math.min(dt, 0.1));
     });
   }
 
@@ -225,11 +250,11 @@ export class App {
 
   private save(): void {
     this.sinceSave = 0;
-    saveGame(localStorage, this.game.state);
+    if (this.storage) saveGame(this.storage, this.game.state);
   }
 
   private newGame(): void {
-    clearSave(localStorage);
+    if (this.storage) clearSave(this.storage);
     this.game = new Game(createGame());
     this.world.reset();
     this.save();

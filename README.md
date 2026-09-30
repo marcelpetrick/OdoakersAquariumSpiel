@@ -10,7 +10,7 @@
 [![Babylon.js 9.28.0](https://img.shields.io/badge/Babylon.js-9.28.0-bb464b.svg)](https://www.babylonjs.com/)
 [![TypeScript 6.0.3](https://img.shields.io/badge/TypeScript-6.0.3-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite 8.3.1](https://img.shields.io/badge/Vite-8.3.1-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
-[![Vitest 5.0.2](https://img.shields.io/badge/Vitest-5.0.2-6e9f18.svg?logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vitest 5.0.3](https://img.shields.io/badge/Vitest-5.0.3-6e9f18.svg?logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Playwright 1.63.0](https://img.shields.io/badge/Playwright-1.63.0-2ead33.svg?logo=playwright)](https://playwright.dev/)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5fa04e.svg?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 

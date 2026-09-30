@@ -466,6 +466,25 @@ test.describe('controls', () => {
     await expect(page.locator('[data-cmd="mute"]')).toHaveAttribute('aria-label', 'Ton aus');
   });
 
+  test('game hotkeys pause while a dialog is open', async ({ page }) => {
+    await open(page);
+    await hatchAll(page);
+    const stock = (await state(page)).stock.pellet;
+    await page.click('[data-cmd="shop"]');
+    await page.click('dialog.shop [data-tab="sell"]');
+    await page.keyboard.press('f');
+    await page.keyboard.press('e');
+    await advance(page, 5);
+    expect((await state(page)).stock.pellet).toBe(stock);
+    expect((await state(page)).boy.queue).toEqual([]);
+    await expect(page.locator('dialog.shop [data-tab="sell"]')).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog.shop')).toBeHidden();
+    await page.keyboard.press('f');
+    await advance(page, 5);
+    expect((await state(page)).stock.pellet).toBe(stock - 1);
+  });
+
   test('the other hotkeys: L treats, W water, R red food, H shark food', async ({ page }) => {
     await open(page);
     await hatchAll(page);
@@ -652,9 +671,18 @@ test.describe('saving', () => {
     await open(page);
     await hatchAll(page);
     await page.click('[data-cmd="menu"]');
+    await expect(page.locator('dialog.menu .confirm')).toBeHidden();
     await page.click('[data-action="new-game"]');
     await page.click('[data-action="cancel-new"]');
     expect((await state(page)).animals).toHaveLength(3);
+    await page.click('[data-action="new-game"]');
+    await page.click('dialog.menu .close');
+    await page.click('[data-cmd="menu"]');
+    await expect(page.locator('dialog.menu .confirm')).toBeHidden();
+    await page.click('[data-action="new-game"]');
+    await page.keyboard.press('Escape');
+    await page.click('[data-cmd="menu"]');
+    await expect(page.locator('dialog.menu .confirm')).toBeHidden();
     await page.click('[data-action="new-game"]');
     await page.click('[data-action="confirm-new"]');
     await expect(page.locator('dialog.menu')).toBeHidden();

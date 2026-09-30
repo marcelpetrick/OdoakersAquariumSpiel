@@ -369,6 +369,7 @@ export class View {
 
   openMenu(): void {
     this.closeDialogs();
+    query('.confirm', this.menu).hidden = true;
     this.menu.showModal();
   }
 
