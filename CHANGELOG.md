@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.0] — 2026-10-03
+
+### Added
+
+- Publish the playable browser game on GitHub Pages after every push to main.
+
 ## [0.19.5] — 2026-10-03
 
 ### Changed

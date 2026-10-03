@@ -1,7 +1,12 @@
 # 🐠 Odoakers Aquarium
 
+<p align="center">
+  <a href="https://marcelpetrick.github.io/OdoakersAquariumSpiel/"><strong>▶ Jetzt kostenlos im Browser spielen</strong></a>
+</p>
+
 [![CI](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/ci.yml)
 [![Docker](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/docker.yml/badge.svg?branch=main)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/docker.yml)
+[![Pages](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml)
 [![Release](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/release.yml/badge.svg)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/release.yml)
 [![GHCR](https://img.shields.io/badge/ghcr.io-odoakersaquariumspiel-2496ed.svg?logo=docker&logoColor=white)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/pkgs/container/odoakersaquariumspiel)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -38,6 +43,10 @@ Ein niedliches 3D-Aquarium-Spiel für Kinder – im Browser, auf Computer, Table
 </table>
 
 ## Spielen
+
+Direkt und ohne Installation: **[Odoakers Aquarium auf GitHub Pages spielen](https://marcelpetrick.github.io/OdoakersAquariumSpiel/)**
+
+Alternativ als lokaler Container:
 
 ```bash
 docker run --rm -p 8080:8080 ghcr.io/marcelpetrick/odoakersaquariumspiel:latest   # dann http://localhost:8080
@@ -156,6 +165,11 @@ Jedes Skript erklärt sich im Kopfkommentar.
 Jeder Commit erhöht die Version ([SemVer](https://semver.org/)) und ergänzt [`CHANGELOG.md`](CHANGELOG.md);
 Commits folgen [Conventional Commits](https://www.conventionalcommits.org/). Ein Tag `vX.Y.Z` passend zu
 `package.json` löst Release (ZIP der Seite, Notizen aus dem CHANGELOG) und Docker-Tags aus.
+
+Jeder Push auf `main` baut außerdem die statische Seite mit [`pages.yml`](.github/workflows/pages.yml)
+und veröffentlicht sie unter
+[`marcelpetrick.github.io/OdoakersAquariumSpiel`](https://marcelpetrick.github.io/OdoakersAquariumSpiel/).
+GitHub Pages verwendet dabei in den Repository-Einstellungen **GitHub Actions** als Quelle.
 
 ## Lizenz
 
