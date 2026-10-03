@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.19.5] — 2026-10-03
+
+### Changed
+
+- Updated Babylon.js from 9.28.0 to 9.29.0, Vite from 8.3.1 to 8.3.2, ESLint from 10.11.0 to 10.12.0, globals from 17.12.0 to 17.13.0, Stylelint from 17.15.0 to 17.16.0 and @types/node from 24.19.0 to 24.19.1.
+
 ## [0.19.4] — 2026-09-30
 
 ### Changed
