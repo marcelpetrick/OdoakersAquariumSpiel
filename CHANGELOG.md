@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.1] — 2026-12-09
+
+### Fixed
+
+- Silence the setup-uv cache warning in CI and release runs: the project has no Python lockfile to cache against.
+
 ## [0.20.0] — 2026-10-03
 
 ### Added

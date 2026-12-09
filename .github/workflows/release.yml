@@ -37,6 +37,9 @@ jobs:
           cache: npm
 
       - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          # uv only runs `uvx reuse lint`; there is no Python lockfile to key a cache on.
+          enable-cache: false
 
       - name: Check tag matches package.json
         id: version
