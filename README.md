@@ -74,7 +74,7 @@ Tasten als Abkürzung (stehen auf den Knöpfen): `F` Füttern · `L` Leckerli ·
 Kindgerecht: große Knöpfe, wenig Text, leise Töne, keine Werbung, kein Tracking, keine externen
 Verbindungen, Spielstand nur im Browser. `prefers-reduced-motion` beruhigt auch die 3D-Szene.
 
-Anforderungen: [`visions.md`](visions.md) · Stand: [`docs/tasks.md`](docs/tasks.md) · Plan:
+Anforderungen: [`docs/visions.md`](docs/visions.md) · Stand: [`docs/tasks.md`](docs/tasks.md) · Plan:
 [`docs/PLAN.md`](docs/PLAN.md) · Fragen an die Spielerfinder: [`docs/FRAGENKATALOG.md`](docs/FRAGENKATALOG.md).
 
 ## Schnellstart

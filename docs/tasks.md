@@ -1,6 +1,6 @@
 # Aufgaben und Stand
 
-Jede Anforderung aus [`visions.md`](../visions.md) und aus dem Arbeitsauftrag, mit Stand, Version
+Jede Anforderung aus [`visions.md`](visions.md) und aus dem Arbeitsauftrag, mit Stand, Version
 und den Tests, die sie absichern.
 
 ## Features (visions.md)

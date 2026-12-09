@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.3] — 2026-12-09
+
+### Changed
+
+- Moved visions.md to docs/visions.md next to the task list and question catalogue; the root keeps only README, AGENTS, CHANGELOG and LICENSE.
+
 ## [0.20.2] — 2026-12-09
 
 ### Changed

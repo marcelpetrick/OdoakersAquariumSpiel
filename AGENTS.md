@@ -5,7 +5,7 @@ Guidance for coding agents (and humans) working on Odoakers Aquarium.
 ## Project
 
 A cute 3D aquarium game for children that runs in the browser, on phones too. The requirements
-live in [`visions.md`](visions.md) (German, with IDs F-01 …), their status in
+live in [`docs/visions.md`](docs/visions.md) (German, with IDs F-01 …), their status in
 [`docs/tasks.md`](docs/tasks.md), open questions and working assumptions in
 [`docs/FRAGENKATALOG.md`](docs/FRAGENKATALOG.md).
 

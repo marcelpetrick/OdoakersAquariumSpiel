@@ -1,7 +1,7 @@
 # Odoakers Aquarium-Spiel – Vision
 
 Status: **F-01 bis F-32 umgesetzt**. Neue Wünsche bekommen die nächste freie ID; ihr Stand steht in
-[`docs/tasks.md`](docs/tasks.md).
+[`docs/tasks.md`](tasks.md).
 
 ## 1. Zielbild
 
@@ -82,7 +82,7 @@ Tests und die Abschlussprüfung darauf verweisen können._
 ### Offene Fragen
 
 Alle offenen Fragen stehen, jeweils mit der Annahme, mit der gebaut wird, im
-[Fragenkatalog](docs/FRAGENKATALOG.md).
+[Fragenkatalog](FRAGENKATALOG.md).
 
 ## 4. Technik (abgeleitet aus AlliumAssault)
 
