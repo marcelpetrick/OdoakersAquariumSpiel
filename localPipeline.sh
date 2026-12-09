@@ -19,7 +19,7 @@
 #   4a. hadolint for the Dockerfile and actionlint for the workflows: the installed tool,
 #      else its pinned Docker image, else skipped
 #   5. Typecheck with tsc --noEmit, then knip for unused files, exports and dependencies
-#   6. Unit and integration tests with coverage; fails below 95 %
+#   6. Unit and integration tests with coverage; fails below 99 %
 #   6a. npm audit of the runtime dependencies, failing on high or critical advisories
 #      (skipped when the registry cannot be reached)
 #   7. Production build with Vite into dist/, then its size budget (scripts/bundle-budget.mjs)

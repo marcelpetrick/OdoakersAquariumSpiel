@@ -19,8 +19,8 @@ export function stepMood(state: GameState, dt: number, emit: Emit): void {
   const dirt = dirtiness(state.care);
   for (const animal of state.animals) {
     if (animal.wild) continue;
-    if (!isAlive(animal)) {
-      animal.deadFor = (animal.deadFor ?? 0) + dt;
+    if (animal.deadFor !== null) {
+      animal.deadFor += dt;
       animal.pos.y += dt * 0.6;
       continue;
     }

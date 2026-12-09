@@ -6,6 +6,9 @@ import type { Emit } from './events';
 import { clamp } from './geometry';
 import type { Boy, Carry, FoodKind, Task } from './state';
 
+/** One step of a task: walk to x, then work there for `seconds`. */
+type Step = Boy['steps'][number];
+
 /** A food task names the food it uses. */
 export function foodOf(task: Task): FoodKind | null {
   if (task === 'feed') return 'pellet';
@@ -14,7 +17,7 @@ export function foodOf(task: Task): FoodKind | null {
 }
 
 /** Where the boy goes and what he carries for a task at aquarium `tank`. He feeds from the spot nearest to him. */
-export function plan(task: Task, boyX: number, tank = 0): Boy['steps'] {
+export function plan(task: Task, boyX: number, tank = 0): [Step, ...Step[]] {
   const offset = tank * TANK_SPACING;
   const atTank = clamp(boyX, STATIONS.tankMinX + offset, STATIONS.tankMaxX + offset);
   const carry: Record<FoodKind, Carry> = { pellet: 'food', treat: 'treat', red: 'red', blue: 'blue' };
@@ -62,8 +65,10 @@ export function stepBoy(boy: Boy, dt: number, emit: Emit, perform: (task: Task, 
       }
       boy.task = next;
       boy.tank = boy.queueTanks.shift() ?? 0;
-      boy.steps = plan(next, boy.x, boy.tank);
-      boy.workLeft = boy.steps.at(0)?.seconds ?? 0;
+      // plan() always returns at least one step, so the first one sets the work time.
+      const steps = plan(next, boy.x, boy.tank);
+      boy.steps = steps;
+      boy.workLeft = steps[0].seconds;
       emit({ type: 'taskStarted', task: next });
     }
     const step = boy.steps.at(0);

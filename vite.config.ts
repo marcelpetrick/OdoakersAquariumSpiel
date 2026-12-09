@@ -21,7 +21,7 @@ export default defineConfig({
       // `src/audio.ts` and `src/app.ts` need a GPU context, the DOM or Web Audio and are covered by
       // the Playwright suite in `e2e/` instead.
       include: ['src/core/**/*.ts', 'src/logic/**/*.ts'],
-      thresholds: { statements: 95, branches: 95, functions: 95, lines: 95 },
+      thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
     },
   },
 });

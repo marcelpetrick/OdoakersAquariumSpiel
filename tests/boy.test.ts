@@ -30,7 +30,7 @@ describe('the boy', () => {
 
   it('feeds from where he stands when he is already at the tank', () => {
     expect(plan('treat', 2)).toEqual([{ x: 2, seconds: expect.any(Number) as number, carry: 'treat' }]);
-    expect(plan('red', -20)[0]?.x).toBe(STATIONS.tankMinX);
+    expect(plan('red', -20)[0].x).toBe(STATIONS.tankMinX);
   });
 
   it('goes to the door to shop', () => {
@@ -59,6 +59,37 @@ describe('the boy', () => {
       );
     expect(done).toEqual(['feed', 'feed', 'feed']);
     expect(events.filter((e) => e.type === 'taskStarted')).toHaveLength(3);
+  });
+
+  it('counts the task in hand towards the queue limit', () => {
+    const boy = newBoy();
+    expect(requestTask(boy, 'feed')).toBe(true);
+    stepBoy(
+      boy,
+      0.1,
+      () => undefined,
+      () => true,
+    );
+    expect(boy.task).toBe('feed');
+    expect(boy.queue).toEqual([]);
+    for (let i = 1; i < MAX_QUEUE; i++) expect(requestTask(boy, 'clean')).toBe(true);
+    expect(requestTask(boy, 'clean')).toBe(false);
+    expect(boy.queue).toHaveLength(MAX_QUEUE - 1);
+  });
+
+  it('takes a queued task without a recorded aquarium to the first one', () => {
+    const boy = newBoy();
+    boy.tank = 1;
+    boy.queue.push('clean');
+    stepBoy(
+      boy,
+      0.1,
+      () => undefined,
+      () => true,
+    );
+    expect(boy.task).toBe('clean');
+    expect(boy.tank).toBe(0);
+    expect(boy.steps).toEqual(plan('clean', STATIONS.rest, 0));
   });
 
   it('refuses food tasks when the stock is empty and says so', () => {

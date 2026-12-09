@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.4] — 2026-12-09
+
+### Changed
+
+- Raised the coverage gate for src/core and src/logic from 95 % to 99 % for lines, branches, statements and functions; branch coverage rose from 97.6 % to 99.3 % with tests for the boy's queue limit, red food on a calm crab and a shark choosing the nearest blue food.
+
 ## [0.20.3] — 2026-12-09
 
 ### Changed

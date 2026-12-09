@@ -50,6 +50,19 @@ describe('crabs', () => {
     expect(stolen.length).toBeGreaterThan(0);
   });
 
+  it('red food keeps a nice own crab nice and calms it for longer', () => {
+    const game = hatched();
+    const own = game.state.animals.find((x) => x.species === 'crab' && !x.wild)!;
+    own.temper = 'nice';
+    own.temperIn = 1;
+    const thieves = wild(game.state).filter((t) => !t.leaving).length;
+    const events: GameEvent[] = [];
+    chaseThieves(game.state, (e) => events.push(e));
+    expect(own.temper).toBe('nice');
+    expect(own.temperIn).toBe(RED_CALM_SECONDS);
+    expect(events).toEqual([{ type: 'thievesFled', count: thieves }]);
+  });
+
   it('red food chases every thief out of the tank and calms the own crab', () => {
     const game = hatched();
     const a = spawnThief(game.state);

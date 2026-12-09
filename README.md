@@ -11,7 +11,7 @@
 [![GHCR](https://img.shields.io/badge/ghcr.io-odoakersaquariumspiel-2496ed.svg?logo=docker&logoColor=white)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/pkgs/container/odoakersaquariumspiel)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![REUSE 3.3 compliant](https://img.shields.io/badge/REUSE-3.3%20compliant-green.svg)](https://reuse.software/)
-[![Coverage gate ≥ 95 %](https://img.shields.io/badge/coverage%20gate-%E2%89%A595%25-brightgreen.svg)](vite.config.ts)
+[![Coverage gate ≥ 99 %](https://img.shields.io/badge/coverage%20gate-%E2%89%A599%25-brightgreen.svg)](vite.config.ts)
 [![Babylon.js 9.39.0](https://img.shields.io/badge/Babylon.js-9.39.0-bb464b.svg)](https://www.babylonjs.com/)
 [![TypeScript 6.0.3](https://img.shields.io/badge/TypeScript-6.0.3-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite 8.4.2](https://img.shields.io/badge/Vite-8.4.2-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
@@ -101,7 +101,7 @@ npm run build                # statische Seite nach dist/
 | actionlint    | GitHub-Workflows (Werkzeug oder Docker-Image; sonst übersprungen)                                  |
 | typecheck     | `tsc --noEmit`, strikt mit `noUncheckedIndexedAccess`                                              |
 | knip          | keine unbenutzten Dateien, Exporte oder Abhängigkeiten                                             |
-| coverage      | Vitest für `src/core` und `src/logic`, Schwelle ≥ 95 % für Anweisungen, Zweige, Funktionen, Zeilen |
+| coverage      | Vitest für `src/core` und `src/logic`, Schwelle ≥ 99 % für Anweisungen, Zweige, Funktionen, Zeilen |
 | audit         | `npm audit --omit=dev --audit-level=high` (ohne Netz übersprungen)                                 |
 | build, budget | Vite-Build; `dist/` höchstens 464 KiB gzip, größtes Skript höchstens 1484 KiB                      |
 | e2e           | Playwright in Google Chrome: jedes Feature, Handy hoch und quer, Speichern und Laden               |

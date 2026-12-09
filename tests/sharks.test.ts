@@ -104,6 +104,21 @@ describe('sharks', () => {
     expect(game.drainEvents()).toContainEqual({ type: 'sold', id: shark.id, species: 'shark', coins: SHARK.value });
   });
 
+  it('a shark swims for the nearest piece of blue food', () => {
+    const game = hatched();
+    game.state.sharkIn = 1e6;
+    const shark = spawnShark(game.state);
+    shark.pos = { x: 0, y: 5, z: 0 };
+    const blue = (id: number, x: number) => ({ id, kind: 'blue' as const, pos: { x, y: 5, z: 0 }, onSandFor: 0 });
+    const far = blue(9001, -6);
+    const near = blue(9002, 2);
+    const farther = blue(9003, 9);
+    game.state.food.push(far, near, farther);
+    stepSharks(game.state, 0.01, () => undefined);
+    expect(shark.target).toEqual(near.pos);
+    expect(shark.pos.x).toBeGreaterThan(0);
+  });
+
   it('a leaving shark that eats blue food stays and is saved belly up', () => {
     const game = hatched();
     game.state.animals = game.state.animals.filter((a) => a.species !== 'fish');

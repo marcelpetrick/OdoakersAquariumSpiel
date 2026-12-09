@@ -59,7 +59,7 @@ und den Tests, die sie absichern.
 | Gleicher Stack wie AlliumAssault                                                | ✅    | TypeScript, Babylon.js 9, Vite, Vitest, Playwright |
 | Direkt auf `main`, atomare Conventional Commits, SemVer je Commit               | ✅    | `scripts/bump-version.sh`, `scripts/commit.sh`     |
 | `localPipeline.sh` mit Tests, Lint, Format, Typen, Coverage, Build, E2E, Docker | ✅    | [`localPipeline.sh`](../localPipeline.sh)          |
-| Coverage ≥ 95 %                                                                 | ✅    | Schwelle in `vite.config.ts`                       |
+| Coverage ≥ 99 % (Zeilen und Zweige)                                             | ✅    | Schwelle in `vite.config.ts`                       |
 | GitHub Actions spiegeln die Pipeline                                            | ✅    | `ci.yml` ruft `localPipeline.sh --noRun`           |
 | Kleine, dokumentierte Skripte                                                   | ✅    | `scripts/`, README „Skripte“                       |
 | Docker, Build und Veröffentlichung auf GHCR                                     | ✅    | `Dockerfile`, `docker.yml`                         |
