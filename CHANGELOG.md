@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.6] — 2026-12-09
+
+### Security
+
+- Pinned the development-only cross-spawn to 7.1.1 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f, via ESLint) and KaTeX to 0.19.1 (GHSA-238p-pmpm-9mq7, via markdownlint's math syntax) with npm overrides; npm audit now reports no vulnerabilities, including dev dependencies.
+
 ## [0.20.5] — 2026-12-09
 
 ### Added

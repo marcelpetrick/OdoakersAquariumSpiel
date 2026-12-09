@@ -1,6 +1,6 @@
 {
   "name": "odoakers-aquarium-spiel",
-  "version": "0.20.5",
+  "version": "0.20.6",
   "description": "Ein niedliches 3D-Aquarium-Spiel für Kinder im Browser: Eier ausbrüten, Tiere füttern, putzen und Futter-Diebe vertreiben.",
   "private": true,
   "type": "module",
@@ -49,7 +49,9 @@
     "vitest": "5.1.2"
   },
   "overrides": {
-    "smol-toml": "1.9.1"
+    "smol-toml": "1.9.1",
+    "katex": "0.19.1",
+    "cross-spawn": "7.1.1"
   },
   "engines": {
     "node": ">=24"
