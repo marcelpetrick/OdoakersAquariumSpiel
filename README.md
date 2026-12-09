@@ -11,7 +11,8 @@
 [![GHCR](https://img.shields.io/badge/ghcr.io-odoakersaquariumspiel-2496ed.svg?logo=docker&logoColor=white)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/pkgs/container/odoakersaquariumspiel)
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![REUSE 3.3 compliant](https://img.shields.io/badge/REUSE-3.3%20compliant-green.svg)](https://reuse.software/)
-[![Coverage gate ≥ 99 %](https://img.shields.io/badge/coverage%20gate-%E2%89%A599%25-brightgreen.svg)](vite.config.ts)
+[![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FOdoakersAquariumSpiel%2Fbadges%2Fline-coverage.json)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml)
+[![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FOdoakersAquariumSpiel%2Fbadges%2Fbranch-coverage.json)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml)
 [![Babylon.js 9.39.0](https://img.shields.io/badge/Babylon.js-9.39.0-bb464b.svg)](https://www.babylonjs.com/)
 [![TypeScript 6.0.3](https://img.shields.io/badge/TypeScript-6.0.3-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite 8.4.2](https://img.shields.io/badge/Vite-8.4.2-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
@@ -156,6 +157,7 @@ weiter gelesen). Kaputte Stände starten ein neues Spiel statt abzustürzen.
 | [`scripts/bundle-budget.mjs`](scripts/bundle-budget.mjs)             | Größenbudget für `dist/` (`npm run budget`)                                |
 | [`scripts/docker-smoke.sh`](scripts/docker-smoke.sh)                 | ein Image starten und prüfen, mit `--e2e` auch die `@smoke`-Tests          |
 | [`scripts/capture-screenshots.mjs`](scripts/capture-screenshots.mjs) | README-Screenshots aus einem laufenden Build (`npm run screenshots`)       |
+| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)         | Coverage-Badges als shields.io-Daten für GitHub Pages (`npm run badges`)   |
 | [`scripts/spdx.mjs`](scripts/spdx.mjs)                               | SPDX-Header prüfen (`npm run lint:spdx`) und ergänzen (`npm run spdx:fix`) |
 
 Jedes Skript erklärt sich im Kopfkommentar.
@@ -169,7 +171,8 @@ Commits folgen [Conventional Commits](https://www.conventionalcommits.org/). Ein
 Jeder Push auf `main` baut außerdem die statische Seite mit [`pages.yml`](.github/workflows/pages.yml)
 und veröffentlicht sie unter
 [`marcelpetrick.github.io/OdoakersAquariumSpiel`](https://marcelpetrick.github.io/OdoakersAquariumSpiel/).
-GitHub Pages verwendet dabei in den Repository-Einstellungen **GitHub Actions** als Quelle.
+GitHub Pages verwendet dabei in den Repository-Einstellungen **GitHub Actions** als Quelle. Derselbe Lauf misst
+die Coverage (mit der 99-%-Schwelle) und legt die Daten der Coverage-Badges unter `badges/` auf die Seite.
 
 ## Lizenz
 

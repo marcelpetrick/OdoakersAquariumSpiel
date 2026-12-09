@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Builds the static Vite site and publishes it at
-# https://marcelpetrick.github.io/OdoakersAquariumSpiel/ after every push to main.
+# https://marcelpetrick.github.io/OdoakersAquariumSpiel/ after every push to main, together with the
+# shields.io data for the README's coverage badges (badges/line-coverage.json, branch-coverage.json).
+# The coverage run enforces the 99 % gate here too.
 name: Pages
 
 on:
@@ -43,6 +45,12 @@ jobs:
 
       - name: Build static site
         run: npm run build -- --base="/${{ github.event.repository.name }}/"
+
+      # The README's line and branch coverage badges read these files from the published site.
+      - name: Measure coverage and publish the badge data
+        run: |
+          npm run coverage
+          npm run badges -- dist/badges
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5

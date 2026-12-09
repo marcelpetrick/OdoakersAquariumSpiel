@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.5] — 2026-12-09
+
+### Added
+
+- Line and branch coverage badges in the README, measured on every push to main by the Pages workflow and served as shields.io data from GitHub Pages (scripts/coverage-badges.mjs).
+
 ## [0.20.4] — 2026-12-09
 
 ### Changed

@@ -1,6 +1,6 @@
 {
   "name": "odoakers-aquarium-spiel",
-  "version": "0.20.4",
+  "version": "0.20.5",
   "description": "Ein niedliches 3D-Aquarium-Spiel für Kinder im Browser: Eier ausbrüten, Tiere füttern, putzen und Futter-Diebe vertreiben.",
   "private": true,
   "type": "module",
@@ -19,6 +19,7 @@
     "a11y": "playwright test --grep @a11y",
     "knip": "knip",
     "budget": "node scripts/bundle-budget.mjs",
+    "badges": "node scripts/coverage-badges.mjs",
     "verify": "npm run lint && npm run typecheck && npm run coverage && npm run build && npm run e2e",
     "lint:spdx": "node scripts/spdx.mjs",
     "spdx:fix": "node scripts/spdx.mjs --fix",
