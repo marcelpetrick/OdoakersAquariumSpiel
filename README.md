@@ -12,11 +12,11 @@
 [![License: GPL v3 or later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![REUSE 3.3 compliant](https://img.shields.io/badge/REUSE-3.3%20compliant-green.svg)](https://reuse.software/)
 [![Coverage gate ≥ 95 %](https://img.shields.io/badge/coverage%20gate-%E2%89%A595%25-brightgreen.svg)](vite.config.ts)
-[![Babylon.js 9.29.0](https://img.shields.io/badge/Babylon.js-9.29.0-bb464b.svg)](https://www.babylonjs.com/)
+[![Babylon.js 9.39.0](https://img.shields.io/badge/Babylon.js-9.39.0-bb464b.svg)](https://www.babylonjs.com/)
 [![TypeScript 6.0.3](https://img.shields.io/badge/TypeScript-6.0.3-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite 8.3.2](https://img.shields.io/badge/Vite-8.3.2-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
-[![Vitest 5.0.3](https://img.shields.io/badge/Vitest-5.0.3-6e9f18.svg?logo=vitest&logoColor=white)](https://vitest.dev/)
-[![Playwright 1.63.0](https://img.shields.io/badge/Playwright-1.63.0-2ead33.svg?logo=playwright)](https://playwright.dev/)
+[![Vite 8.4.2](https://img.shields.io/badge/Vite-8.4.2-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
+[![Vitest 5.1.2](https://img.shields.io/badge/Vitest-5.1.2-6e9f18.svg?logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Playwright 1.65.2](https://img.shields.io/badge/Playwright-1.65.2-2ead33.svg?logo=playwright)](https://playwright.dev/)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5fa04e.svg?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
 Ein niedliches 3D-Aquarium-Spiel für Kinder – im Browser, auf Computer, Tablet und Handy.
@@ -103,7 +103,7 @@ npm run build                # statische Seite nach dist/
 | knip          | keine unbenutzten Dateien, Exporte oder Abhängigkeiten                                             |
 | coverage      | Vitest für `src/core` und `src/logic`, Schwelle ≥ 95 % für Anweisungen, Zweige, Funktionen, Zeilen |
 | audit         | `npm audit --omit=dev --audit-level=high` (ohne Netz übersprungen)                                 |
-| build, budget | Vite-Build; `dist/` höchstens 464 KiB gzip, größtes Skript höchstens 1230 KiB                      |
+| build, budget | Vite-Build; `dist/` höchstens 464 KiB gzip, größtes Skript höchstens 1484 KiB                      |
 | e2e           | Playwright in Google Chrome: jedes Feature, Handy hoch und quer, Speichern und Laden               |
 | a11y          | axe-core auf Startbild, Laden, Verkaufen, Menü; ernste Verstöße schlagen fehl                      |
 | docker        | Image bauen, Smoke-Test, `@smoke`-E2E gegen den Container                                          |

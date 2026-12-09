@@ -53,7 +53,7 @@ PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly PROJECT_ROOT
 readonly LOG_DIR="${PROJECT_ROOT}/.localPipeline"
 readonly IMAGE_TAG="odoakers-aquarium:pipeline"
-readonly HADOLINT_IMAGE="hadolint/hadolint:v2.15.1"
+readonly HADOLINT_IMAGE="hadolint/hadolint:v2.16.1"
 readonly ACTIONLINT_IMAGE="rhysd/actionlint:1.7.12"
 
 NO_RUN=0

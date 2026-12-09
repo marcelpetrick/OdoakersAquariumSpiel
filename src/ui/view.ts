@@ -129,12 +129,21 @@ export class View {
 
   private button(command: Command, icon: string, label: string, extraClass = ''): HTMLButtonElement {
     const key = keyFor(command);
+    const round = extraClass.includes('round');
+    // A button with a visible label takes its accessible name from that label (WCAG 2.5.3, label in
+    // name); only the round icon buttons need an aria-label.
     const button = el(
       'button',
-      { type: 'button', class: `btn ${extraClass}`.trim(), 'data-cmd': command, 'aria-label': label, title: key ? `${label} (${key})` : label },
+      {
+        type: 'button',
+        class: `btn ${extraClass}`.trim(),
+        'data-cmd': command,
+        'aria-label': round ? label : undefined,
+        title: key ? `${label} (${key})` : label,
+      },
       el('span', { class: 'icon', 'aria-hidden': 'true' }, icon),
-      extraClass.includes('round') ? null : el('span', { class: 'label' }, label),
-      key && !extraClass.includes('round') ? el('kbd', { 'aria-hidden': 'true' }, key) : null,
+      round ? null : el('span', { class: 'label' }, label),
+      key && !round ? el('kbd', { 'aria-hidden': 'true' }, key) : null,
     );
     button.addEventListener('click', () => {
       this.onCommand(command);
@@ -203,13 +212,16 @@ export class View {
       for (const item of section.items) {
         const offer: { price: number; amount?: number } = SHOP[item];
         const amount = offer.amount ?? 1;
+        const name = amount > 1 ? `${t(`shop.${item}`)} ×${amount}` : t(`shop.${item}`);
+        // The amount sits in the corner (absolutely positioned) but follows the name in the DOM, so the
+        // visible text reads in the same order as the accessible name (WCAG 2.5.3, label in name).
         const card = el(
           'button',
-          { type: 'button', class: 'shop-item', 'data-item': item, 'aria-label': `${t(`shop.${item}`)}: ${SHOP[item].price} ${t('hud.coins')}` },
+          { type: 'button', class: 'shop-item', 'data-item': item, 'aria-label': `${name}: ${SHOP[item].price} ${t('hud.coins')}` },
           itemIcon(item),
           el('span', { class: 'name' }, t(`shop.${item}`)),
-          el('span', { class: 'price' }, `🪙 ${SHOP[item].price}`),
           amount > 1 ? el('span', { class: 'amount' }, `×${amount}`) : null,
+          el('span', { class: 'price' }, `🪙 ${SHOP[item].price}`),
         );
         card.addEventListener('click', () => {
           this.onBuy(item);
@@ -294,13 +306,14 @@ export class View {
     const now = Date.now();
     if (this.confirming && this.confirming.until < now) this.confirming = null;
     const show = (id: number, name: string, info: string, price: number): HTMLElement => {
+      // No aria-label: the card's name is its visible text, so a screen reader also hears the age, the
+      // food eaten and the "tap again" confirmation (WCAG 2.5.3, label in name).
       const card = query(`[data-animal="${id}"]`, list);
       const confirm = this.confirming?.id === id;
       card.classList.toggle('confirm', confirm);
       query('.name', card).textContent = name;
       query('.info', card).textContent = info;
       query('.price', card).textContent = confirm ? t('sell.confirm') : `🪙 ${price}`;
-      card.setAttribute('aria-label', `${name}: ${price} ${t('hud.coins')}`);
       return card;
     };
     for (const shark of sharks) show(shark.id, t('animal.shark'), '🙃', SHARK.value);

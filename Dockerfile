@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Stage 1: build the static site with the same Node.js major as the local pipeline.
-FROM node:24.21.0-alpine3.24 AS build
+FROM node:24.23.0-alpine3.24 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -11,7 +11,7 @@ COPY src ./src
 RUN npm run build
 
 # Stage 2: serve it with an unprivileged nginx; nothing of Node.js ends up in the image.
-FROM nginxinc/nginx-unprivileged:1.30.5-alpine3.24
+FROM nginxinc/nginx-unprivileged:1.30.6-alpine3.24
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Odoakers Aquarium" \
       org.opencontainers.image.description="Ein niedliches 3D-Aquarium-Spiel für Kinder im Browser." \

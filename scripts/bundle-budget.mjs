@@ -20,7 +20,7 @@ const BUDGET = {
   /** Everything in dist/, gzipped, in bytes. */
   totalGzip: 475_000,
   /** The largest single JavaScript file, uncompressed, in bytes. */
-  largestJs: 1_260_000,
+  largestJs: 1_520_000,
 };
 
 const dist = 'dist';

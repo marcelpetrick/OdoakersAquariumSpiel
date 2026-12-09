@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.2] — 2026-12-09
+
+### Changed
+
+- Updated Babylon.js from 9.29.0 to 9.39.0, Playwright from 1.63.0 to 1.65.2, @axe-core/playwright from 4.13.0 to 4.14.1, Vite from 8.3.2 to 8.4.2, Vitest and coverage from 5.0.3 to 5.1.2, ESLint from 10.12.0 to 10.16.0, typescript-eslint from 8.71.0 to 8.75.0, Stylelint from 17.16.0 to 18.2.0 with stylelint-config-standard 41.1.0, Prettier from 3.9.9 to 3.10.2, Knip from 6.39.0 to 6.55.0, markdownlint-cli2 from 0.23.3 to 0.24.2, globals from 17.13.0 to 17.15.0, @types/node from 24.19.1 to 24.19.4 and smol-toml from 1.9.0 to 1.9.1.
+- Updated the Docker base images to node 24.23.0 and nginx-unprivileged 1.30.6, hadolint to v2.16.1 and setup-uv to v10.4.2.
+- Raised the largest-script budget to 1484 KiB: Babylon.js 9.39.0 adds about 120 KiB to the main bundle.
+
+### Fixed
+
+- Screen readers now hear the visible text of the action buttons, the food pack size and the sell cards, including their age, food eaten and the "tap again" confirmation (WCAG 2.5.3, reported by axe-core 4.14).
+
 ## [0.20.1] — 2026-12-09
 
 ### Fixed

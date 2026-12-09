@@ -25,6 +25,12 @@ export default defineConfig([
     },
   },
   {
+    // Babylon.js 9.39 builds StandardMaterial from mixins (a `StandardMaterialBase_base` constant), so
+    // the rule cannot see that it extends Material and flags every `mesh.material = …` assignment.
+    files: ['src/render/**'],
+    rules: { '@typescript-eslint/no-unsafe-class-instance-assignment': 'off' },
+  },
+  {
     // Tests assert on state they just set up: a non-null assertion that fails is a failing test.
     files: ['tests/**', 'e2e/**'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
