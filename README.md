@@ -134,6 +134,29 @@ in einem eigenen Prozess-Namensraum starten, denn ein Mutant ist unberechenbarer
 MUTATION_SHARD=3/8 unshare --user --map-current-user --pid --fork --kill-child --mount-proc npm run mutation
 ```
 
+## Leistung messen
+
+[`scripts/perf.mjs`](scripts/perf.mjs) baut das Spiel, spielt Spielstände aus den echten Regeln und misst Bildaufwand,
+Rechenzeit und Speicher; `--help` erklärt alle Szenarien und Schalter:
+
+```bash
+node scripts/perf.mjs --scenario late                  # drei volle Aquarien, fünf Läufe
+node scripts/perf.mjs --scenario late --headed --gpu   # mit echter Grafikkarte
+```
+
+Augen, Bäckchen, Kiesel und Blasen sind seit 0.20.23 Instanzen weniger gemeinsamer Formen (`Kit.stamp()`).
+Vorher → nachher, Median aus fünf Läufen:
+
+| Szenario                                              | Zeichenaufrufe | Geometrien | Skript-CPU je Bild | Speicher       |
+| ----------------------------------------------------- | -------------- | ---------- | ------------------ | -------------- |
+| `start`: neues Spiel                                  | 150 → 111      | 149 → 110  | 2,9 → 2,6 ms       | 14,2 → 12,8 MB |
+| `play`: ein Aquarium, 3 gekaufte Eier, 5 Dekorationen | 244 → 172      | 247 → 172  | 4,0 → 3,7 ms       | 22,9 → 19,4 MB |
+| `late`: drei Aquarien, je 9 Eier und 40 Dekorationen  | 433 → 294      | 1235 → 782 | 8,3 → 7,4 ms       | 72,8 → 49,6 MB |
+
+Gemessen in Chromium mit Software-WebGL auf einem ausgelasteten Rechner (Intel i9-12900H). Zeichenaufrufe, Geometrien und
+Speicher hängen kaum vom Rechner ab; bei `start` und `play` überschneiden sich die Bereiche der Rechenzeit. Über die Bildrate
+auf einem echten Gerät sagen die Zahlen nichts, dafür ist `--gpu` da.
+
 ## Docker
 
 nginx ohne Root-Rechte auf Port 8080, mit gzip, Cache-Headern, strenger Content-Security-Policy und
@@ -172,6 +195,7 @@ weiter gelesen). Kaputte Stände starten ein neues Spiel statt abzustürzen.
 | [`scripts/bundle-budget.mjs`](scripts/bundle-budget.mjs)             | Größenbudget für `dist/` (`npm run budget`)                                           |
 | [`scripts/docker-smoke.sh`](scripts/docker-smoke.sh)                 | ein Image starten und prüfen, mit `--e2e` auch die `@smoke`-Tests                     |
 | [`scripts/capture-screenshots.mjs`](scripts/capture-screenshots.mjs) | README-Screenshots aus einem laufenden Build (`npm run screenshots`)                  |
+| [`scripts/perf.mjs`](scripts/perf.mjs)                               | Zeichenaufrufe, Rechenzeit und Speicher messen, Lecks suchen                          |
 | [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)         | Coverage-Badges als shields.io-Daten für GitHub Pages (`npm run badges`)              |
 | [`scripts/mutation-shards.mjs`](scripts/mutation-shards.mjs)         | teilt `src/` für die Mutationstests auf                                               |
 | [`scripts/mutation-score.mjs`](scripts/mutation-score.mjs)           | zählt die Mutationsberichte zusammen, 80-%-Schwelle, Badge (`npm run mutation:score`) |

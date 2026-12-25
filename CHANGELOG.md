@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.25] — 2026-12-25
+
+### Added
+
+- scripts/perf.mjs measures draw calls, CPU time and memory in games from a fresh start to three full aquariums and looks for leaks; the README shows the numbers before and after the shared shapes.
+
 ## [0.20.24] — 2026-12-25
 
 ### Added

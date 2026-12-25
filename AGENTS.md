@@ -50,6 +50,7 @@ npm run knip                    # unused files, exports and dependencies
 npm run e2e                     # Playwright, builds and serves on :4187
 npm run a11y                    # axe-core accessibility checks (Playwright, tagged @a11y)
 npm run budget                  # size budget for dist/ (after npm run build)
+node scripts/perf.mjs --help    # measures draw calls, CPU time and memory; see README "Leistung messen"
 npm run mutation                # Stryker over src/, hours; read "Mutation tests" below first
 ./localPipeline.sh --noRun      # everything CI runs: also hadolint, actionlint, audit, Docker
 npm run screenshots -- http://localhost:4187   # README screenshots from a preview build
