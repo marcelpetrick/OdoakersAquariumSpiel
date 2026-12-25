@@ -6,7 +6,7 @@
  *
  * Used by stryker.config.mjs (what to mutate) and scripts/mutation-score.mjs (was everything
  * mutated?). The files are read from src/, so a new file is mutated without being listed anywhere.
- * A shard "2/6" is the second of six parts. The largest files are dealt out first, each to the part
+ * A shard "2/8" is the second of eight parts. The largest files are dealt out first, each to the part
  * that has the least so far; every file is in exactly one part.
  */
 import { readdirSync, statSync } from 'node:fs';
@@ -19,13 +19,13 @@ export function sourceFiles() {
     .sort();
 }
 
-/** The files of one shard ("2/6"), or all files when no shard is given. */
+/** The files of one shard ("2/8"), or all files when no shard is given. */
 export function shardFiles(shard) {
   const files = sourceFiles();
   if (!shard) return files;
   const [index, count] = shard.split('/').map(Number);
   if (!Number.isInteger(index) || !Number.isInteger(count) || index < 1 || index > count) {
-    throw new Error(`"${shard}" is not a shard: use for example 2/6`);
+    throw new Error(`"${shard}" is not a shard: use for example 2/8`);
   }
   const parts = Array.from({ length: count }, () => ({ size: 0, files: [] }));
   const bySize = files.map((file) => ({ file, size: statSync(file).size })).sort((a, b) => b.size - a.size);

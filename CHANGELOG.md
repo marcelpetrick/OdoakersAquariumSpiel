@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.14] — 2026-12-25
+
+### Fixed
+
+- The usage example for one part of the mutation tests names eight parts, as CI runs them.
+
 ## [0.20.13] — 2026-12-25
 
 ### Fixed

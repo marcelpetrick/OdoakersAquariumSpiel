@@ -5,7 +5,7 @@
  * Mutation testing: Stryker breaks the code in src/ in many small ways and checks that a test fails.
  *
  *   npm run mutation                       everything (hours on one machine)
- *   MUTATION_SHARD=2/6 npm run mutation    the second of six parts, as CI runs them
+ *   MUTATION_SHARD=2/8 npm run mutation    the second of eight parts, as CI runs them
  *   npm run mutation:score                 add up the reports and apply the gate
  *
  * On a developer machine always run it in a process namespace of its own, see AGENTS.md.
