@@ -125,8 +125,8 @@ wenige Bilder pro Sekunde zeichnet.
 **Mutationstests** ([Stryker](https://stryker-mutator.io/)) bauen kleine Fehler in den Code von `src/` ein und
 prüfen, ob ein Test sie bemerkt. Weil das Stunden dauert, gehören sie nicht zur lokalen Pipeline:
 [`mutation.yml`](.github/workflows/mutation.yml) verteilt sie nach jedem Push auf `main` auf acht Teile, zählt
-deren Ergebnisse zusammen und schlägt unter 80 % fehl. Überlebende, nicht abgedeckte, übersprungene und
-abgelaufene (Timeout) Mutanten zählen gegen den Wert; keine Datei und kein Mutant ist ausgenommen. Lokal nur
+deren Ergebnisse zusammen und schlägt unter 80 % fehl. Überlebende, nicht abgedeckte, übersprungene,
+abgelaufene (Timeout) und abgestürzte Mutanten zählen gegen den Wert; keine Datei und kein Mutant ist ausgenommen. Lokal nur
 in einem eigenen Prozess-Namensraum starten, denn ein Mutant ist unberechenbarer Code:
 
 ```bash

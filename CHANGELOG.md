@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.15] — 2026-12-25
+
+### Fixed
+
+- Mutants that crash (compile or runtime errors) count against the mutation score and are listed; before, they were left out, so a broken shard could raise the score.
+
 ## [0.20.14] — 2026-12-25
 
 ### Fixed

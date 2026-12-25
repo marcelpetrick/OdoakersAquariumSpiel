@@ -9,11 +9,11 @@
  * Reads every *.json below report-dir (written by `npm run mutation`) and adds the raw counts; it
  * never averages the scores of shards. Strict on purpose:
  *
- *   score = killed / (killed + survived + no coverage + timeout + ignored)
+ *   score = killed / (killed + survived + no coverage + timeout + ignored + compile errors + runtime errors)
  *
  * A timeout may be an endless loop or just a slow machine, so it is listed and never counts as
- * killed. An ignored mutant counts like a survivor, so ignoring one cannot raise the score. Only
- * mutants that cannot run at all (compile or runtime errors) are left out, and they are listed.
+ * killed. An ignored mutant counts like a survivor, so ignoring one cannot raise the score. Neither
+ * can a crash: a mutant that ended in a compile or runtime error is listed and counts as not noticed.
  *
  * Every file in src/ must have been mutated exactly once and must have results, else the reports are
  * incomplete. Only the files in WITHOUT_MUTANTS may come without any.
@@ -41,11 +41,13 @@ function incomplete(reason) {
 const reports = existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((name) => String(name).endsWith('.json')) : [];
 if (reports.length === 0) incomplete(`there is no report in ${dir}, run npm run mutation first`);
 
+const firstLine = (text) => text.split('\n')[0];
 const none = () => Object.fromEntries(COLUMNS.map((status) => [status, 0]));
 const total = none();
 const perFile = new Map();
 const mutated = [];
 const timeouts = [];
+const crashes = [];
 for (const name of reports) {
   const report = JSON.parse(readFileSync(join(dir, String(name)), 'utf8'));
   mutated.push(...report.config.mutate);
@@ -56,9 +58,9 @@ for (const name of reports) {
       if (!(mutant.status in total)) incomplete(`a mutant in ${file} is "${mutant.status}"`);
       counts[mutant.status]++;
       total[mutant.status]++;
-      if (mutant.status === 'Timeout') {
-        timeouts.push(`${file}:${mutant.location.start.line} ${mutant.mutatorName} (${mutant.statusReason ?? 'time limit reached'})`);
-      }
+      const place = `${file}:${mutant.location.start.line} ${mutant.mutatorName}`;
+      if (mutant.status === 'Timeout') timeouts.push(`${place} (${firstLine(mutant.statusReason ?? 'time limit reached')})`);
+      if (mutant.status.endsWith('Error')) crashes.push(`${place} (${mutant.status}: ${firstLine(mutant.statusReason ?? 'no reason given')})`);
     }
   }
 }
@@ -76,7 +78,7 @@ const outdated = WITHOUT_MUTANTS.filter(tested);
 if (skipped.length > 0) incomplete(`no results for: ${skipped.join(', ')}`);
 if (outdated.length > 0) incomplete(`these have mutants now, take them off WITHOUT_MUTANTS: ${outdated.join(', ')}`);
 
-const eligible = (counts) => counts.Killed + counts.Survived + counts.NoCoverage + counts.Timeout + counts.Ignored;
+const eligible = (counts) => COLUMNS.reduce((sum, status) => sum + counts[status], 0);
 if (eligible(total) === 0) incomplete('no mutant was tested');
 
 const percent = (counts) => (eligible(counts) === 0 ? 'n/a' : `${((counts.Killed / eligible(counts)) * 100).toFixed(2)} %`);
@@ -91,6 +93,7 @@ for (const cells of rows) {
   console.log(cells.map((cell, i) => (i === 0 ? String(cell).padEnd(widths[i]) : String(cell).padStart(widths[i]))).join('  '));
 }
 if (timeouts.length > 0) console.log(`\nTimeouts, not counted as killed:\n  ${timeouts.join('\n  ')}`);
+if (crashes.length > 0) console.log(`\nCrashed, not counted as killed:\n  ${crashes.join('\n  ')}`);
 
 // Compare the exact ratio, and round the badge down: it never claims more than was measured.
 const passed = total.Killed * 100 >= GATE * eligible(total);

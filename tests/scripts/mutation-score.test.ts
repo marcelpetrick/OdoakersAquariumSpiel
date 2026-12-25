@@ -61,7 +61,7 @@ describe('the mutation gate', () => {
     expect(badge).toMatchObject({ message: '79.9 %', color: 'orange' });
   });
 
-  it.each(['Survived', 'NoCoverage', 'Timeout', 'Ignored'])('counts %s against the score', (kind) => {
+  it.each(['Survived', 'NoCoverage', 'Timeout', 'Ignored', 'RuntimeError', 'CompileError'])('counts %s against the score', (kind) => {
     shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 2, [kind]: 1 }, 'src/core/b.ts': { Killed: 1 } });
     const { status, output } = score();
     expect(output).toContain('Mutation score 75.0 % (3/4)');
@@ -73,9 +73,15 @@ describe('the mutation gate', () => {
     expect(score().output).toContain('Timeouts, not counted as killed:\n  src/core/b.ts:7 BooleanLiteral');
   });
 
-  it('leaves out mutants that cannot run', () => {
-    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 3, Survived: 1, RuntimeError: 50, CompileError: 50 }, 'src/core/b.ts': { Killed: 1 } });
-    expect(score().output).toContain('Mutation score 80.0 % (4/5), gate 80 %: passed');
+  it('lists every mutant that crashed, so a broken shard cannot raise the score', () => {
+    shard('1', ['src/a.ts'], { 'src/a.ts': { Killed: 4, Survived: 1 } });
+    shard('2', ['src/core/b.ts'], { 'src/core/b.ts': { RuntimeError: 4, CompileError: 1 } });
+    const { status, output, badge } = score();
+    expect(status).toBe(1);
+    expect(output).toContain('Mutation score 40.0 % (4/10), gate 80 %: FAILED');
+    expect(output).toContain('Crashed, not counted as killed:\n  src/core/b.ts:7 BooleanLiteral (RuntimeError: no reason given)');
+    expect(output).toContain('src/core/b.ts:7 BooleanLiteral (CompileError: no reason given)');
+    expect(badge).toMatchObject({ message: '40.0 %', color: 'orange' });
   });
 
   it.each([
