@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
-## [0.20.29] — 2026-12-25
+## [0.20.30] — 2026-12-25
 
 ### Changed
 
@@ -11,6 +11,13 @@ All notable changes to this project are documented here. Versions follow [SemVer
 - Babylon.js 9.40.0, and all tools, GitHub Actions and Docker base images are up to date. Updates that have to wait are listed in docs/maintenance-deferrals.md.
 - The coverage gate of 99 % and a new mutation gate of 80 % now cover all of src/; the README shows the measured values.
 - The browser tests no longer depend on the speed of the machine.
+- The README says that loading the Docker image from ghcr.io needs a login at present.
+- A deployment of the website that failed can be run again on GitHub; until now every further attempt failed too.
+
+## [0.20.29] — 2026-12-25
+
+### Changed
+
 - The README says that loading the Docker image from ghcr.io needs a login at present.
 
 ## [0.20.28] — 2026-12-25
