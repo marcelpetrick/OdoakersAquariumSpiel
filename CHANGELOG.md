@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.19] — 2026-12-25
+
+### Fixed
+
+- The browser tests no longer depend on how fast the machine is: the page's clock stands still while they look and tap, so no egg hatches, no hint fades and no "tap again" runs out between two steps.
+
 ## [0.20.18] — 2026-12-25
 
 ### Fixed

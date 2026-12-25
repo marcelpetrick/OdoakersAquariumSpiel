@@ -15,15 +15,18 @@ async function expectAccessible(page: Page): Promise<void> {
   expect(bad.map((v) => `${v.id}: ${v.help} (${v.nodes.map((n) => n.target.join(' ')).join(', ')})`)).toEqual([]);
 }
 
+/** axe waits with the page's timers, so the clock has to run; nothing here depends on the game's time. */
+const openRunning = (page: Page) => open(page, '/', { clock: 'running' });
+
 test.describe('accessibility @a11y', () => {
   test('the main screen', async ({ page }) => {
-    await open(page);
+    await openRunning(page);
     await hatchAll(page);
     await expectAccessible(page);
   });
 
   test('the shop, buying and selling', async ({ page }) => {
-    await open(page);
+    await openRunning(page);
     await hatchAll(page);
     await page.click('[data-cmd="shop"]');
     await expect(page.locator('dialog.shop')).toBeVisible();
@@ -34,7 +37,7 @@ test.describe('accessibility @a11y', () => {
   });
 
   test('the menu', async ({ page }) => {
-    await open(page);
+    await openRunning(page);
     await page.click('[data-cmd="menu"]');
     await expect(page.locator('dialog.menu')).toBeVisible();
     await expectAccessible(page);

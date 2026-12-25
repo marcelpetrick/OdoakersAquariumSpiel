@@ -120,7 +120,8 @@ npm run build                # statische Seite nach dist/
 
 Einzeln: `npm run lint`, `typecheck`, `test`, `coverage`, `knip`, `e2e`, `a11y`, `budget`. Die
 E2E-Tests steuern die Spielzeit über den Test-Hook `window.__aquarium`, weil headless Chrome nur
-wenige Bilder pro Sekunde zeichnet.
+wenige Bilder pro Sekunde zeichnet. Die Uhr der Seite steht dabei still, damit das Ergebnis nicht vom Tempo des
+Rechners abhängt.
 
 **Mutationstests** ([Stryker](https://stryker-mutator.io/)) bauen kleine Fehler in den Code von `src/` ein und
 prüfen, ob ein Test sie bemerkt. Weil das Stunden dauert, gehören sie nicht zur lokalen Pipeline:

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { expect, test } from '@playwright/test';
-import { advance, advanceUntil, expectHint, hatchAll, open, state } from './support';
+import { advance, advanceUntil, drawn, expectHint, hatchAll, open, pass, state } from './support';
 
 test.describe('start', () => {
   test('shows the aquarium with three eggs that hatch into crab, fish and turtle @smoke', async ({ page }) => {
@@ -11,8 +11,10 @@ test.describe('start', () => {
     await expect(page.locator('#stage')).toBeVisible();
     const start = await state(page);
     expect(start.eggs.map((e) => e.species)).toEqual(['crab', 'fish', 'turtle']);
+    await drawn(page);
     await expect.poll(() => page.evaluate(() => window.__aquarium!.counts().eggs)).toBe(3);
     const hatched = await hatchAll(page);
+    await drawn(page);
     expect(hatched.animals.map((a) => a.species).sort()).toEqual(['crab', 'fish', 'turtle']);
     await expectHint(page, 'Eine Schildkröte ist geschlüpft!');
     await expect.poll(() => page.evaluate(() => window.__aquarium!.counts().animals)).toBe(3);
@@ -50,8 +52,7 @@ test.describe('caring', () => {
     expect((await state(page)).boy.carry).toBe('food');
     const fed = await advanceUntil(page, (s) => s.coins > before.coins, 40);
     expect(fed.stock.pellet).toBe(before.stock.pellet - 1);
-    // The real frame loop keeps running, so more pellets may be eaten meanwhile: at least this many.
-    await expect.poll(async () => Number(await page.locator('[data-testid="coins"]').textContent())).toBeGreaterThanOrEqual(fed.coins);
+    await expect(page.locator('[data-testid="coins"]')).toHaveText(String(fed.coins));
     await expect(page.locator('[data-stock="pellet"]')).toHaveText(String(fed.stock.pellet));
   });
 
@@ -380,6 +381,7 @@ test.describe('money', () => {
     await advance(page, 180);
     await page.click('[data-cmd="shop"]');
     await page.click('[data-tab="sell"]');
+    await drawn(page);
     const cards = page.locator('.sell-item');
     await expect(cards).toHaveCount(3);
     const s = await state(page);
@@ -388,10 +390,12 @@ test.describe('money', () => {
     const price = Number((await card.locator('.price').textContent())?.replace(/\D/g, ''));
     expect(price).toBeGreaterThan(6);
     await card.click();
+    await drawn(page);
     await expect(card).toContainText('Nochmal tippen!');
     expect((await state(page)).animals.some((a) => a.id === fish.id)).toBe(true);
     const coins = (await state(page)).coins;
     await card.click();
+    await drawn(page);
     await expect(cards).toHaveCount(2);
     const after = await state(page);
     expect(after.animals.some((a) => a.id === fish.id)).toBe(false);
@@ -419,7 +423,6 @@ test.describe('money', () => {
 
   test('without animals the sell tab says so', async ({ page }) => {
     await open(page);
-    // Real frames keep running, so the eggs may already have hatched: sell whatever is there.
     const hatched = await hatchAll(page);
     await page.evaluate(
       (ids) => {
@@ -438,9 +441,10 @@ test.describe('money', () => {
     await open(page);
     const start = await state(page);
     await advance(page, 5);
-    await expect.poll(async () => Number(await page.locator('.allowance').getAttribute('aria-valuenow'))).toBeGreaterThanOrEqual(45);
-    await advance(page, 25);
-    expect((await state(page)).coins).toBeGreaterThanOrEqual(start.coins + 3);
+    await expect(page.locator('.allowance')).toHaveAttribute('aria-valuenow', '50');
+    // 31 seconds in all: the steps of the game do not add up to exactly 30.
+    await advance(page, 26);
+    expect((await state(page)).coins).toBe(start.coins + 3);
   });
 });
 
@@ -632,9 +636,10 @@ test.describe('saving', () => {
     await page.evaluate(() => {
       window.__aquarium!.buy('rock');
     });
-    await advance(page, 6);
-    const before = await state(page);
+    // Long enough for the game to save on its own.
+    await pass(page, 6);
     await page.waitForFunction(() => localStorage.getItem('odoakers-aquarium/save') !== null);
+    const before = await state(page);
     await page.reload();
     await page.waitForFunction(() => window.__aquarium !== undefined);
     const after = await state(page);
@@ -650,7 +655,7 @@ test.describe('saving', () => {
   });
 
   test('saves every few seconds on its own', async ({ page }) => {
-    await open(page);
+    await open(page, '/', { clock: 'running' });
     await page.evaluate(() => {
       localStorage.removeItem('odoakers-aquarium/save');
     });

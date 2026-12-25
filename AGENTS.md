@@ -74,7 +74,9 @@ npm run screenshots -- http://localhost:4187   # README screenshots from a previ
   one part with `MUTATION_SHARD=3/8`. If that is not possible, leave it to CI. Never let `src/` or a test
   signal processes.
 - **E2E in headless Chrome** renders at a few frames per second: drive time through
-  `window.__aquarium` (`advance`, `command`, `buy`, `state`) instead of waiting.
+  `window.__aquarium` (`advance`, `command`, `buy`, `state`) instead of waiting. `open()` in `e2e/support.ts`
+  stops the page's clock, so nothing hatches, fades or runs out between two steps on a slow machine; only a
+  test about real time, or one with axe, which needs timers, opens the game with `{ clock: 'running' }`.
 - **Babylon imports:** always from the symbol's own module, never from the package root.
 - **Licensing:** every file carries SPDX headers (GPL-3.0-or-later) or is covered by `REUSE.toml`;
   `npm run spdx:fix` adds them.

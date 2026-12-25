@@ -26,7 +26,7 @@ test('runs without browser storage, including save and new game', async ({ page 
 });
 
 test('a slow visible frame advances game time by its elapsed duration', async ({ page }) => {
-  await open(page);
+  await open(page, '/', { clock: 'running' });
   const elapsed = await page.evaluate(async () => {
     const before = window.__aquarium!.state().time;
     const realNow = performance.now.bind(performance);
