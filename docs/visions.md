@@ -92,8 +92,9 @@ Das Spiel nutzt denselben Stack wie `~/repos/AlliumAssault`:
 - **Rendering:** Babylon.js 9 (`@babylonjs/core`); Imports immer aus dem Modul des Symbols, nie aus
   dem Paket-Root
 - **Build/Dev:** Vite 8 mit `base: './'` für eine statische Auslieferung
-- **Tests:** Vitest 5 mit v8-Coverage (Schwelle ≥ 95 %, Ziel wie in AlliumAssault 98 % im
-  Regelkern) und Playwright (Google Chrome) für E2E über einen `window.__…`-Test-Hook
+- **Tests:** Vitest 5 mit v8-Coverage (Schwelle ≥ 99 % für alles in `src/`), Stryker für
+  Mutationstests (Schwelle ≥ 80 %) und Playwright (Google Chrome) für E2E über den Test-Hook
+  `window.__aquarium`
 - **Qualität:** ESLint (typescript-eslint, type-checked), Prettier, Stylelint, markdownlint
 - **Abhängigkeiten:** exakt gepinnt, transitive Fixes über `overrides`
 - **Architektur:** `src/core/` enthält die reinen Spielregeln ohne Babylon und ohne DOM (per Unit-Test

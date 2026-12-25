@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.11] — 2026-12-25
+
+### Added
+
+- Mutation testing with Stryker over all of src/: after every push to main the Mutation workflow breaks the code in about 4,900 small ways, in eight parts, and fails when the tests notice less than 80 % of them (npm run mutation, npm run mutation:score). Timeouts and ignored mutants count against the score. A README badge shows the measured value through GitHub Pages.
+- CI now checks every push to main to the end, even when the next one follows quickly.
+- npm overrides give Stryker the patched minimatch and qs, so npm audit still reports no vulnerabilities (MD-06 in docs/maintenance-deferrals.md).
+
 ## [0.20.10] — 2026-12-25
 
 ### Changed

@@ -50,6 +50,7 @@ npm run knip                    # unused files, exports and dependencies
 npm run e2e                     # Playwright, builds and serves on :4187
 npm run a11y                    # axe-core accessibility checks (Playwright, tagged @a11y)
 npm run budget                  # size budget for dist/ (after npm run build)
+npm run mutation                # Stryker over src/, hours; read "Mutation tests" below first
 ./localPipeline.sh --noRun      # everything CI runs: also hadolint, actionlint, audit, Docker
 npm run screenshots -- http://localhost:4187   # README screenshots from a preview build
 ```
@@ -66,6 +67,12 @@ npm run screenshots -- http://localhost:4187   # README screenshots from a previ
 - **Quality gates:** coverage stays ≥ 99 % for lines, branches, statements and functions over all of `src/` (never lower the threshold or exclude a file);
   new UI must pass `npm run a11y`; a bigger bundle means raising the budget in
   `scripts/bundle-budget.mjs` on purpose, in the same commit.
+- **Mutation tests:** the score over all of `src/` stays ≥ 80 % (`.github/workflows/mutation.yml`, every push
+  to `main`). Never exclude a file, ignore a mutant or lower the gate: write a test that notices.
+  A mutant is code nobody wrote, so on a developer machine always start them in a process namespace of
+  their own: `unshare --user --map-current-user --pid --fork --kill-child --mount-proc npm run mutation`,
+  one part with `MUTATION_SHARD=3/8`. If that is not possible, leave it to CI. Never let `src/` or a test
+  signal processes.
 - **E2E in headless Chrome** renders at a few frames per second: drive time through
   `window.__aquarium` (`advance`, `command`, `buy`, `state`) instead of waiting.
 - **Babylon imports:** always from the symbol's own module, never from the package root.

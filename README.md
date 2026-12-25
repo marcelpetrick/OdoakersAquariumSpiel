@@ -13,6 +13,7 @@
 [![REUSE 3.3 compliant](https://img.shields.io/badge/REUSE-3.3%20compliant-green.svg)](https://reuse.software/)
 [![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FOdoakersAquariumSpiel%2Fbadges%2Fline-coverage.json)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml)
 [![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FOdoakersAquariumSpiel%2Fbadges%2Fbranch-coverage.json)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml)
+[![Mutation score](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FOdoakersAquariumSpiel%2Fbadges%2Fmutation-score.json)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/mutation.yml)
 [![Babylon.js 9.40.0](https://img.shields.io/badge/Babylon.js-9.40.0-bb464b.svg)](https://www.babylonjs.com/)
 [![TypeScript 6.0.3](https://img.shields.io/badge/TypeScript-6.0.3-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite 8.4.6](https://img.shields.io/badge/Vite-8.4.6-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
@@ -121,6 +122,17 @@ Einzeln: `npm run lint`, `typecheck`, `test`, `coverage`, `knip`, `e2e`, `a11y`,
 E2E-Tests steuern die Spielzeit über den Test-Hook `window.__aquarium`, weil headless Chrome nur
 wenige Bilder pro Sekunde zeichnet.
 
+**Mutationstests** ([Stryker](https://stryker-mutator.io/)) bauen kleine Fehler in den Code von `src/` ein und
+prüfen, ob ein Test sie bemerkt. Weil das Stunden dauert, gehören sie nicht zur lokalen Pipeline:
+[`mutation.yml`](.github/workflows/mutation.yml) verteilt sie nach jedem Push auf `main` auf acht Teile, zählt
+deren Ergebnisse zusammen und schlägt unter 80 % fehl. Überlebende, nicht abgedeckte, übersprungene und
+abgelaufene (Timeout) Mutanten zählen gegen den Wert; keine Datei und kein Mutant ist ausgenommen. Lokal nur
+in einem eigenen Prozess-Namensraum starten, denn ein Mutant ist unberechenbarer Code:
+
+```bash
+MUTATION_SHARD=3/8 unshare --user --map-current-user --pid --fork --kill-child --mount-proc npm run mutation
+```
+
 ## Docker
 
 nginx ohne Root-Rechte auf Port 8080, mit gzip, Cache-Headern, strenger Content-Security-Policy und
@@ -151,16 +163,18 @@ weiter gelesen). Kaputte Stände starten ein neues Spiel statt abzustürzen.
 
 ## Skripte
 
-| Skript                                                               | Zweck                                                                      |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| [`localPipeline.sh`](localPipeline.sh)                               | die komplette Prüfung, Grundlage der CI                                    |
-| [`scripts/commit.sh`](scripts/commit.sh)                             | formatieren, prüfen (`--full`: ganze Pipeline), committen, pushen          |
-| [`scripts/bump-version.sh`](scripts/bump-version.sh)                 | Version erhöhen und CHANGELOG-Abschnitt anlegen                            |
-| [`scripts/bundle-budget.mjs`](scripts/bundle-budget.mjs)             | Größenbudget für `dist/` (`npm run budget`)                                |
-| [`scripts/docker-smoke.sh`](scripts/docker-smoke.sh)                 | ein Image starten und prüfen, mit `--e2e` auch die `@smoke`-Tests          |
-| [`scripts/capture-screenshots.mjs`](scripts/capture-screenshots.mjs) | README-Screenshots aus einem laufenden Build (`npm run screenshots`)       |
-| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)         | Coverage-Badges als shields.io-Daten für GitHub Pages (`npm run badges`)   |
-| [`scripts/spdx.mjs`](scripts/spdx.mjs)                               | SPDX-Header prüfen (`npm run lint:spdx`) und ergänzen (`npm run spdx:fix`) |
+| Skript                                                               | Zweck                                                                                 |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [`localPipeline.sh`](localPipeline.sh)                               | die komplette Prüfung, Grundlage der CI                                               |
+| [`scripts/commit.sh`](scripts/commit.sh)                             | formatieren, prüfen (`--full`: ganze Pipeline), committen, pushen                     |
+| [`scripts/bump-version.sh`](scripts/bump-version.sh)                 | Version erhöhen und CHANGELOG-Abschnitt anlegen                                       |
+| [`scripts/bundle-budget.mjs`](scripts/bundle-budget.mjs)             | Größenbudget für `dist/` (`npm run budget`)                                           |
+| [`scripts/docker-smoke.sh`](scripts/docker-smoke.sh)                 | ein Image starten und prüfen, mit `--e2e` auch die `@smoke`-Tests                     |
+| [`scripts/capture-screenshots.mjs`](scripts/capture-screenshots.mjs) | README-Screenshots aus einem laufenden Build (`npm run screenshots`)                  |
+| [`scripts/coverage-badges.mjs`](scripts/coverage-badges.mjs)         | Coverage-Badges als shields.io-Daten für GitHub Pages (`npm run badges`)              |
+| [`scripts/mutation-shards.mjs`](scripts/mutation-shards.mjs)         | teilt `src/` für die Mutationstests auf                                               |
+| [`scripts/mutation-score.mjs`](scripts/mutation-score.mjs)           | zählt die Mutationsberichte zusammen, 80-%-Schwelle, Badge (`npm run mutation:score`) |
+| [`scripts/spdx.mjs`](scripts/spdx.mjs)                               | SPDX-Header prüfen (`npm run lint:spdx`) und ergänzen (`npm run spdx:fix`)            |
 
 Jedes Skript erklärt sich im Kopfkommentar.
 
@@ -174,7 +188,8 @@ Jeder Push auf `main` baut außerdem die statische Seite mit [`pages.yml`](.gith
 und veröffentlicht sie unter
 [`marcelpetrick.github.io/OdoakersAquariumSpiel`](https://marcelpetrick.github.io/OdoakersAquariumSpiel/).
 GitHub Pages verwendet dabei in den Repository-Einstellungen **GitHub Actions** als Quelle. Derselbe Lauf misst
-die Coverage (mit der 99-%-Schwelle) und legt die Daten der Coverage-Badges unter `badges/` auf die Seite.
+die Coverage (mit der 99-%-Schwelle) und legt die Daten der Badges unter `badges/` auf die Seite; sobald ein neuer
+Mutationswert gemessen ist, läuft er noch einmal und veröffentlicht auch diesen.
 
 ## Lizenz
 

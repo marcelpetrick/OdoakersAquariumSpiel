@@ -1,0 +1,94 @@
+// SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+/**
+ * Add up the mutation reports of all shards, apply the 80 % gate and write the README badge.
+ *
+ *   node scripts/mutation-score.mjs [report-dir] [badge-dir]   (default reports/mutation, no badge)
+ *
+ * Reads every *.json below report-dir (written by `npm run mutation`) and adds the raw counts; it
+ * never averages the scores of shards. Strict on purpose:
+ *
+ *   score = killed / (killed + survived + no coverage + timeout + ignored)
+ *
+ * A timeout may be an endless loop or just a slow machine, so it is listed and never counts as
+ * killed. An ignored mutant counts like a survivor, so ignoring one cannot raise the score. Only
+ * mutants that cannot run at all (compile or runtime errors) are left out, and they are listed.
+ *
+ * Every file in src/ must have been mutated exactly once, else the reports are incomplete.
+ *
+ * With badge-dir it writes mutation-score.json in the shields.io endpoint format, below the gate
+ * too. Exit codes: 0 gate passed, 1 score below the gate, 2 reports missing or incomplete.
+ */
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { sourceFiles } from './mutation-shards.mjs';
+
+const GATE = 80;
+const COLUMNS = ['Killed', 'Survived', 'NoCoverage', 'Timeout', 'Ignored', 'CompileError', 'RuntimeError'];
+
+const dir = process.argv[2] ?? 'reports/mutation';
+const out = process.argv[3];
+
+function incomplete(reason) {
+  console.error(`No mutation score: ${reason}`);
+  process.exit(2);
+}
+
+const reports = existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((name) => String(name).endsWith('.json')) : [];
+if (reports.length === 0) incomplete(`there is no report in ${dir}, run npm run mutation first`);
+
+const none = () => Object.fromEntries(COLUMNS.map((status) => [status, 0]));
+const total = none();
+const perFile = new Map();
+const mutated = [];
+const timeouts = [];
+for (const name of reports) {
+  const report = JSON.parse(readFileSync(join(dir, String(name)), 'utf8'));
+  mutated.push(...report.config.mutate);
+  for (const [file, { mutants }] of Object.entries(report.files)) {
+    const counts = perFile.get(file) ?? none();
+    perFile.set(file, counts);
+    for (const mutant of mutants) {
+      if (!(mutant.status in total)) incomplete(`a mutant in ${file} is "${mutant.status}"`);
+      counts[mutant.status]++;
+      total[mutant.status]++;
+      if (mutant.status === 'Timeout') {
+        timeouts.push(`${file}:${mutant.location.start.line} ${mutant.mutatorName} (${mutant.statusReason ?? 'time limit reached'})`);
+      }
+    }
+  }
+}
+
+const expected = sourceFiles();
+const missing = expected.filter((file) => !mutated.includes(file));
+const extra = mutated.filter((file, i) => !expected.includes(file) || mutated.indexOf(file) !== i);
+if (missing.length > 0) incomplete(`not mutated: ${missing.join(', ')}`);
+if (extra.length > 0) incomplete(`mutated twice or not in src/: ${extra.join(', ')}`);
+
+const eligible = (counts) => counts.Killed + counts.Survived + counts.NoCoverage + counts.Timeout + counts.Ignored;
+if (eligible(total) === 0) incomplete('no mutant was tested');
+
+const percent = (counts) => (eligible(counts) === 0 ? 'n/a' : `${((counts.Killed / eligible(counts)) * 100).toFixed(2)} %`);
+const row = (name, counts) => [name, percent(counts), ...COLUMNS.map((status) => counts[status])];
+const rows = [
+  ['File', 'Score', ...COLUMNS],
+  ...[...perFile].sort(([a], [b]) => a.localeCompare(b)).map(([file, counts]) => row(file, counts)),
+  row('All files', total),
+];
+const widths = rows[0].map((_, column) => Math.max(...rows.map((cells) => String(cells[column]).length)));
+for (const cells of rows) {
+  console.log(cells.map((cell, i) => (i === 0 ? String(cell).padEnd(widths[i]) : String(cell).padStart(widths[i]))).join('  '));
+}
+if (timeouts.length > 0) console.log(`\nTimeouts, not counted as killed:\n  ${timeouts.join('\n  ')}`);
+
+// Compare the exact ratio, and round the badge down: it never claims more than was measured.
+const passed = total.Killed * 100 >= GATE * eligible(total);
+const shown = (Math.floor((total.Killed * 1000) / eligible(total)) / 10).toFixed(1);
+console.log(`\nMutation score ${shown} % (${total.Killed}/${eligible(total)}), gate ${GATE} %: ${passed ? 'passed' : 'FAILED'}`);
+if (out) {
+  mkdirSync(out, { recursive: true });
+  const badge = { schemaVersion: 1, label: 'mutation score', message: `${shown} %`, color: passed ? 'brightgreen' : 'orange' };
+  writeFileSync(join(out, 'mutation-score.json'), `${JSON.stringify(badge)}\n`);
+}
+process.exitCode = passed ? 0 : 1;

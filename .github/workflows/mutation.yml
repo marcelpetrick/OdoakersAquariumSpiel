@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Mutation testing over all of src/ after every push to main: Stryker breaks the code in thousands of
+# small ways, and the tests have to notice. The work is split into shards; the gate adds up their raw
+# counts and fails below 80 %. The measured score is kept as an artifact, also when it is too low, and
+# pages.yml publishes it for the README badge. There is no concurrency group on purpose: no push may
+# cancel or skip the measurement of another one.
+name: Mutation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shard:
+    name: Shard ${{ matrix.shard }} of 8
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Run the tests against every mutant of this shard
+        run: npm run mutation
+        env:
+          MUTATION_SHARD: ${{ matrix.shard }}/8
+          MUTATION_CONCURRENCY: 4
+
+      - name: Upload the report
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation-report-${{ matrix.shard }}
+          path: reports/mutation/mutation.json
+          if-no-files-found: error
+          retention-days: 14
+
+  gate:
+    name: Mutation gate
+    needs: shard
+    # Also after a failed shard: the script then reports which files are missing, and fails.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: mutation-report-*
+          path: reports/mutation
+
+      - name: Add up the shards and apply the 80 % gate
+        shell: bash
+        run: npm run --silent mutation:score -- reports/mutation badges | tee mutation-score.txt
+
+      - name: Show the score on the run page
+        if: ${{ !cancelled() && hashFiles('mutation-score.txt') != '' }}
+        run: |
+          {
+            echo '```text'
+            cat mutation-score.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the badge data for GitHub Pages
+        if: ${{ !cancelled() && hashFiles('badges/mutation-score.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation-badge
+          path: badges/mutation-score.json
+          retention-days: 90

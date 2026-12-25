@@ -8,7 +8,8 @@
 # Purpose:
 #   Run the complete verification pipeline of Odoakers Aquarium locally and
 #   summarize the outcome in one place. GitHub Actions runs exactly this script
-#   (with --noRun), so a green local run means a green CI run.
+#   (with --noRun), so a green local run means a green CI run. Mutation testing is
+#   not part of it: it takes hours on one machine and has its own workflow.
 #
 # What it does:
 #   1. Check prerequisites (Node.js 24+, npm)

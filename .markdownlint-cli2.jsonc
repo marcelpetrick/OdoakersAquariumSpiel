@@ -9,5 +9,5 @@
     // The CHANGELOG repeats "Added"/"Changed"/"Fixed" headings under every version.
     "MD024": { "siblings_only": true },
   },
-  "ignores": ["node_modules", "dist", "test-results", "playwright-report", "coverage", "LICENSES"],
+  "ignores": ["node_modules", "dist", "test-results", "playwright-report", "coverage", "reports", ".stryker-tmp", "LICENSES"],
 }

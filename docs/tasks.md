@@ -54,20 +54,21 @@ und den Tests, die sie absichern.
 
 ## Arbeitsauftrag
 
-| Anforderung                                                                     | Stand | Umsetzung                                          |
-| ------------------------------------------------------------------------------- | ----- | -------------------------------------------------- |
-| Gleicher Stack wie AlliumAssault                                                | ✅    | TypeScript, Babylon.js 9, Vite, Vitest, Playwright |
-| Direkt auf `main`, atomare Conventional Commits, SemVer je Commit               | ✅    | `scripts/bump-version.sh`, `scripts/commit.sh`     |
-| `localPipeline.sh` mit Tests, Lint, Format, Typen, Coverage, Build, E2E, Docker | ✅    | [`localPipeline.sh`](../localPipeline.sh)          |
-| Coverage ≥ 99 % (Zeilen und Zweige)                                             | ✅    | Schwelle in `vite.config.ts`, für alles in `src/`  |
-| GitHub Actions spiegeln die Pipeline                                            | ✅    | `ci.yml` ruft `localPipeline.sh --noRun`           |
-| Kleine, dokumentierte Skripte                                                   | ✅    | `scripts/`, README „Skripte“                       |
-| Docker, Build und Veröffentlichung auf GHCR                                     | ✅    | `Dockerfile`, `docker.yml`                         |
-| GPLv3 mit `LICENSE` und Headern                                                 | ✅    | SPDX/REUSE, `npm run lint:spdx`, `uvx reuse lint`  |
-| README mit Badges, Setup, Tests, Pipeline, Docker, Nutzung, Screenshot          | ✅    | [`README.md`](../README.md)                        |
-| Unit-, Integrations- und E2E-Tests                                              | ✅    | `tests/`, `e2e/`                                   |
-| GitHub-Release                                                                  | ✅    | `release.yml`, Tag `vX.Y.Z`                        |
-| Fragenkatalog als Markdown                                                      | ✅    | [`docs/FRAGENKATALOG.md`](FRAGENKATALOG.md)        |
-| ShellCheck, hadolint, actionlint in der Pipeline                                | ✅    | `npm run lint:sh`, Stufen `hadolint`, `actionlint` |
-| Barrierefreiheit geprüft                                                        | ✅    | axe-core, `npm run a11y`, Stufe `a11y`             |
-| Größenbudget, toter Code, Abhängigkeits-Audit                                   | ✅    | Stufen `budget`, `knip`, `audit`                   |
+| Anforderung                                                                        | Stand | Umsetzung                                          |
+| ---------------------------------------------------------------------------------- | ----- | -------------------------------------------------- |
+| Gleicher Stack wie AlliumAssault                                                   | ✅    | TypeScript, Babylon.js 9, Vite, Vitest, Playwright |
+| Direkt auf `main`, atomare Conventional Commits, SemVer je Commit                  | ✅    | `scripts/bump-version.sh`, `scripts/commit.sh`     |
+| `localPipeline.sh` mit Tests, Lint, Format, Typen, Coverage, Build, E2E, Docker    | ✅    | [`localPipeline.sh`](../localPipeline.sh)          |
+| Coverage ≥ 99 % (Zeilen und Zweige)                                                | ✅    | Schwelle in `vite.config.ts`, für alles in `src/`  |
+| Mutationswert ≥ 80 % für alles in `src/` (Schwelle in CI, erste Messung steht aus) | ⏳    | `mutation.yml`, `scripts/mutation-score.mjs`       |
+| GitHub Actions spiegeln die Pipeline                                               | ✅    | `ci.yml` ruft `localPipeline.sh --noRun`           |
+| Kleine, dokumentierte Skripte                                                      | ✅    | `scripts/`, README „Skripte“                       |
+| Docker, Build und Veröffentlichung auf GHCR                                        | ✅    | `Dockerfile`, `docker.yml`                         |
+| GPLv3 mit `LICENSE` und Headern                                                    | ✅    | SPDX/REUSE, `npm run lint:spdx`, `uvx reuse lint`  |
+| README mit Badges, Setup, Tests, Pipeline, Docker, Nutzung, Screenshot             | ✅    | [`README.md`](../README.md)                        |
+| Unit-, Integrations- und E2E-Tests                                                 | ✅    | `tests/`, `e2e/`                                   |
+| GitHub-Release                                                                     | ✅    | `release.yml`, Tag `vX.Y.Z`                        |
+| Fragenkatalog als Markdown                                                         | ✅    | [`docs/FRAGENKATALOG.md`](FRAGENKATALOG.md)        |
+| ShellCheck, hadolint, actionlint in der Pipeline                                   | ✅    | `npm run lint:sh`, Stufen `hadolint`, `actionlint` |
+| Barrierefreiheit geprüft                                                           | ✅    | axe-core, `npm run a11y`, Stufe `a11y`             |
+| Größenbudget, toter Code, Abhängigkeits-Audit                                      | ✅    | Stufen `budget`, `knip`, `audit`                   |

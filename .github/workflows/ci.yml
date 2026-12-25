@@ -4,7 +4,8 @@
 # CI runs the very same verification as a local run: ./localPipeline.sh --noRun performs install,
 # lint (with ShellCheck), REUSE, hadolint, actionlint, typecheck, knip, coverage with its 99 % gate,
 # npm audit, build with its size budget, Playwright E2E, the axe accessibility checks and the Docker
-# build plus smoke test. --noRun only suppresses the final preview server.
+# build plus smoke test. --noRun only suppresses the final preview server. Mutation testing takes far
+# longer and has its own workflow, mutation.yml.
 name: CI
 
 on:
@@ -16,8 +17,9 @@ on:
 permissions:
   contents: read
 
+# A newer push to a pull request replaces the older run; on main every push is checked to the end.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'push' && github.sha || github.ref }}
   cancel-in-progress: true
 
 jobs:
