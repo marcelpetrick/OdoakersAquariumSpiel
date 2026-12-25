@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.10] — 2026-12-25
+
+### Changed
+
+- The 99 % coverage gate now covers all of src/: the 3D views, the interface, the sounds and the frame loop too, not only the rules and the interface logic. The coverage badges show the whole game.
+
 ## [0.20.9] — 2026-12-25
 
 ### Changed

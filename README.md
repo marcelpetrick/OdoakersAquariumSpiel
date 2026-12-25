@@ -95,20 +95,20 @@ npm run build                # statische Seite nach dist/
 [`localPipeline.sh`](localPipeline.sh) ist die Pipeline; [`ci.yml`](.github/workflows/ci.yml) ruft sie mit
 `--noRun` auf. Jede Stufe schreibt ihr Log nach `.localPipeline/`.
 
-| Stufe         | Prüft                                                                                              |
-| ------------- | -------------------------------------------------------------------------------------------------- |
-| lint          | ESLint (typgeprüft), Prettier, Stylelint, markdownlint, SPDX-Header, ShellCheck                    |
-| reuse         | REUSE-Konformität (`uvx reuse lint`; ohne uv übersprungen)                                         |
-| hadolint      | `Dockerfile` (Werkzeug oder Docker-Image; sonst übersprungen)                                      |
-| actionlint    | GitHub-Workflows (Werkzeug oder Docker-Image; sonst übersprungen)                                  |
-| typecheck     | `tsc --noEmit`, strikt mit `noUncheckedIndexedAccess`                                              |
-| knip          | keine unbenutzten Dateien, Exporte oder Abhängigkeiten                                             |
-| coverage      | Vitest für `src/core` und `src/logic`, Schwelle ≥ 99 % für Anweisungen, Zweige, Funktionen, Zeilen |
-| audit         | `npm audit --omit=dev --audit-level=high` (ohne Netz übersprungen)                                 |
-| build, budget | Vite-Build; `dist/` höchstens 464 KiB gzip, größtes Skript höchstens 1484 KiB                      |
-| e2e           | Playwright in Google Chrome: jedes Feature, Handy hoch und quer, Speichern und Laden               |
-| a11y          | axe-core auf Startbild, Laden, Verkaufen, Menü; ernste Verstöße schlagen fehl                      |
-| docker        | Image bauen, Smoke-Test, `@smoke`-E2E gegen den Container                                          |
+| Stufe         | Prüft                                                                                   |
+| ------------- | --------------------------------------------------------------------------------------- |
+| lint          | ESLint (typgeprüft), Prettier, Stylelint, markdownlint, SPDX-Header, ShellCheck         |
+| reuse         | REUSE-Konformität (`uvx reuse lint`; ohne uv übersprungen)                              |
+| hadolint      | `Dockerfile` (Werkzeug oder Docker-Image; sonst übersprungen)                           |
+| actionlint    | GitHub-Workflows (Werkzeug oder Docker-Image; sonst übersprungen)                       |
+| typecheck     | `tsc --noEmit`, strikt mit `noUncheckedIndexedAccess`                                   |
+| knip          | keine unbenutzten Dateien, Exporte oder Abhängigkeiten                                  |
+| coverage      | Vitest für alles in `src/`, Schwelle ≥ 99 % für Anweisungen, Zweige, Funktionen, Zeilen |
+| audit         | `npm audit --omit=dev --audit-level=high` (ohne Netz übersprungen)                      |
+| build, budget | Vite-Build; `dist/` höchstens 464 KiB gzip, größtes Skript höchstens 1484 KiB           |
+| e2e           | Playwright in Google Chrome: jedes Feature, Handy hoch und quer, Speichern und Laden    |
+| a11y          | axe-core auf Startbild, Laden, Verkaufen, Menü; ernste Verstöße schlagen fehl           |
+| docker        | Image bauen, Smoke-Test, `@smoke`-E2E gegen den Container                               |
 
 ```bash
 ./localPipeline.sh --noRun      # wie CI
@@ -136,13 +136,14 @@ Images auf `ghcr.io/marcelpetrick/odoakersaquariumspiel`: `latest` (jeder Push a
 
 ## Architektur
 
-| Pfad          | Inhalt                                                                                                     |
-| ------------- | ---------------------------------------------------------------------------------------------------------- |
-| `src/core/`   | Spielregeln ohne Babylon und DOM: Aquarien, Eier, Schwimmen, Futter, Junge, Krebse, Haie, Laden, Speichern |
-| `src/logic/`  | Texte (i18n), Hotkeys, HUD-Modell und Hinweise, Zoom                                                       |
-| `src/render/` | Babylon.js-Szene: Zimmer, ein Stand pro Aquarium, Tiere, Haie, Deko als Instanzen                          |
-| `src/ui/`     | HTML-Oberfläche: Statusleiste, Knöpfe, Laden, Menü, Hinweise                                               |
-| `src/app.ts`  | Bildschleife, Befehle, Ereignisse → Töne und Hinweise, Autosave, Test-Hook                                 |
+| Pfad           | Inhalt                                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------- |
+| `src/core/`    | Spielregeln ohne Babylon und DOM: Aquarien, Eier, Schwimmen, Futter, Junge, Krebse, Haie, Laden, Speichern |
+| `src/logic/`   | Texte (i18n), Hotkeys, HUD-Modell und Hinweise, Zoom                                                       |
+| `src/render/`  | Babylon.js-Szene: Zimmer, ein Stand pro Aquarium, Tiere, Haie, Deko als Instanzen                          |
+| `src/ui/`      | HTML-Oberfläche: Statusleiste, Knöpfe, Laden, Menü, Hinweise                                               |
+| `src/audio.ts` | Töne aus Web Audio, ohne Audiodateien                                                                      |
+| `src/app.ts`   | Bildschleife, Befehle, Ereignisse → Töne und Hinweise, Autosave, Test-Hook                                 |
 
 Der Kern sendet `GameEvent`s; Oberfläche und Ton reagieren, die Szene zeichnet jeden Frame den Zustand.
 Der Spielstand ist kompaktes, versioniertes JSON (Version 2 mit allen Aquarien; Version 1 wird

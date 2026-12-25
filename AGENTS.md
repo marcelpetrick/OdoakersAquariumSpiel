@@ -19,19 +19,19 @@ live in [`docs/visions.md`](docs/visions.md) (German, with IDs F-01 …), their 
 
 ## Layout
 
-| Path                  | Contents                                                                                               | Rule                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
-| `src/core/`           | Game rules: home and tanks, eggs, swimming, food, boy, care, mood, breeding, crabs, sharks, shop, save | Pure TypeScript — no Babylon, no DOM. Unit tested, ≥ 99 %. |
-| `src/core/balance.ts` | Every tuning number                                                                                    | Values follow the question catalogue's assumptions         |
-| `src/logic/`          | DOM-free interface logic: i18n, hotkeys, HUD model and hints, zoom limits                              | Unit tested                                                |
-| `src/render/`         | Babylon.js scene: room, one stand per tank, animals, sharks, boy, items                                | Reads core state, never changes rules                      |
-| `src/ui/`             | HTML/CSS overlay: status bar, buttons, shop, menu, hints                                               | Shows state, reports commands                              |
-| `src/audio.ts`        | Web Audio synthesizer; no audio files                                                                  |                                                            |
-| `src/app.ts`          | Frame loop, commands, events → sounds and hints, autosave, `window.__aquarium` test hook               |                                                            |
-| `tests/`              | Vitest unit and integration tests                                                                      |                                                            |
-| `e2e/`                | Playwright tests; `@smoke` ones also run against the Docker image                                      | Every user-visible feature gets an E2E test                |
-| `scripts/`            | Pipeline helpers, see README "Skripte"                                                                 | Every script documents itself in its header                |
-| `docker/`             | nginx configuration of the image                                                                       |                                                            |
+| Path                  | Contents                                                                                               | Rule                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| `src/core/`           | Game rules: home and tanks, eggs, swimming, food, boy, care, mood, breeding, crabs, sharks, shop, save | Pure TypeScript — no Babylon, no DOM. Unit tested, ≥ 99 %.       |
+| `src/core/balance.ts` | Every tuning number                                                                                    | Values follow the question catalogue's assumptions               |
+| `src/logic/`          | DOM-free interface logic: i18n, hotkeys, HUD model and hints, zoom limits                              | Unit tested                                                      |
+| `src/render/`         | Babylon.js scene: room, one stand per tank, animals, sharks, boy, items                                | Reads core state, never changes rules                            |
+| `src/ui/`             | HTML/CSS overlay: status bar, buttons, shop, menu, hints                                               | Shows state, reports commands                                    |
+| `src/audio.ts`        | Web Audio synthesizer; no audio files                                                                  |                                                                  |
+| `src/app.ts`          | Frame loop, commands, events → sounds and hints, autosave, `window.__aquarium` test hook               |                                                                  |
+| `tests/`              | Vitest unit and integration tests; `tests/support/` replaces the GPU, the DOM and Web Audio            | Assert behaviour; read every snapshot change before accepting it |
+| `e2e/`                | Playwright tests; `@smoke` ones also run against the Docker image                                      | Every user-visible feature gets an E2E test                      |
+| `scripts/`            | Pipeline helpers, see README "Skripte"                                                                 | Every script documents itself in its header                      |
+| `docker/`             | nginx configuration of the image                                                                       |                                                                  |
 
 The core emits `GameEvent`s; the interface and sounds consume them. The renderer reads the state
 every frame. `src/core` never holds a sentence: player-facing text goes through `t()` in
@@ -63,7 +63,7 @@ npm run screenshots -- http://localhost:4187   # README screenshots from a previ
 - **Commits:** small, atomic, Conventional Commits (`feat(core): …`, `fix(render): …`, `docs: …`)
   with a body saying why.
 - **Tasks:** update `docs/tasks.md` when a requirement is added or done.
-- **Quality gates:** coverage stays ≥ 99 % for lines, branches, statements and functions (never lower the threshold or exclude core/logic files);
+- **Quality gates:** coverage stays ≥ 99 % for lines, branches, statements and functions over all of `src/` (never lower the threshold or exclude a file);
   new UI must pass `npm run a11y`; a bigger bundle means raising the budget in
   `scripts/bundle-budget.mjs` on purpose, in the same commit.
 - **E2E in headless Chrome** renders at a few frames per second: drive time through

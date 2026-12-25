@@ -19,10 +19,9 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text-summary', 'text', 'html', 'lcov', 'json-summary'],
       reportsDirectory: 'coverage',
-      // The rules core and the DOM-free UI logic are unit tested. `src/render`, `src/ui/view.ts`,
-      // `src/audio.ts` and `src/app.ts` need a GPU context, the DOM or Web Audio and are covered by
-      // the Playwright suite in `e2e/` instead.
-      include: ['src/core/**/*.ts', 'src/logic/**/*.ts'],
+      // Everything the game is made of. The views, the interface and the sounds run on stand-ins for
+      // the GPU, the DOM and Web Audio, see `tests/support/`.
+      include: ['src/**/*.ts'],
       thresholds: { statements: 99, branches: 99, functions: 99, lines: 99 },
     },
   },
