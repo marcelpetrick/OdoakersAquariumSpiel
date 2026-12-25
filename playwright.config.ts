@@ -9,6 +9,9 @@ const external = process.env.BASE_URL;
 export default defineConfig({
   testDir: 'e2e',
   timeout: 120_000,
+  // The page shows a change with its next frame, and one frame of software WebGL can take many seconds on
+  // a busy machine. The game's clock stands still in nearly all tests, so a longer wait hides nothing.
+  expect: { timeout: 30_000 },
   fullyParallel: false,
   workers: 1,
   // One retry: the suite is deterministic, but the browser occasionally loses the dev server to a

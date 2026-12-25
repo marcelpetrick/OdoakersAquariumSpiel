@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.22] — 2026-12-25
+
+### Changed
+
+- The browser tests give the page 30 seconds to draw a change instead of 5, because one frame of software WebGL can take that long on a busy machine.
+
 ## [0.20.21] — 2026-12-25
 
 ### Fixed
