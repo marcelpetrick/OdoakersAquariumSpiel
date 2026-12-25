@@ -83,6 +83,14 @@ export function stillness(): boolean {
 /** Asked once and kept up to date by the browser, since every frame wants to know. */
 const calm = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 
+/** A material from `Kit.painted`: its picture is always there. */
+export type PaintedMaterial = StandardMaterial & { diffuseTexture: DynamicTexture };
+
+/** The `i`-th of the items, starting over when they run out. */
+export function cycle<T>(items: readonly [T, ...T[]], i: number): T {
+  return items[i % items.length] ?? items[0];
+}
+
 /** Materials by name, so hundreds of meshes share a handful of them. */
 export class Kit {
   private readonly materials = new Map<string, StandardMaterial>();
@@ -102,9 +110,9 @@ export class Kit {
   }
 
   /** A material painted on a canvas: eggs, the turtle shell, signs. */
-  painted(name: string, size: number, paint: (ctx: CanvasRenderingContext2D, size: number) => void): StandardMaterial {
+  painted(name: string, size: number, paint: (ctx: CanvasRenderingContext2D, size: number) => void): PaintedMaterial {
     const found = this.materials.get(name);
-    if (found) return found;
+    if (found) return found as PaintedMaterial;
     const texture = new DynamicTexture(`${name}-tex`, { width: size, height: size }, this.scene, true);
     const ctx = texture.getContext() as CanvasRenderingContext2D;
     paint(ctx, size);
@@ -114,7 +122,7 @@ export class Kit {
     material.emissiveColor = new Color3(0.25, 0.25, 0.25);
     material.specularColor = new Color3(0.1, 0.1, 0.1);
     this.materials.set(name, material);
-    return material;
+    return material as PaintedMaterial;
   }
 
   sphere(name: string, parent: TransformNode, size: [number, number, number], at: [number, number, number], material: StandardMaterial): Mesh {

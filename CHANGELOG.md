@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.9] — 2026-12-25
+
+### Changed
+
+- Removed branches of the 3D views that could never run: fallback colours for lists that are never empty, checks for textures and limbs that always exist, and the unused World.setDistance. The scene looks exactly as before.
+
 ## [0.20.8] — 2026-12-25
 
 ### Added

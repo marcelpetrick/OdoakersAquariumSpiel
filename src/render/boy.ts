@@ -9,8 +9,9 @@ import { BOY_Z, COLORS, type Kit } from './kit';
 /** The boy: big head, yellow shirt, blue trousers. He walks, turns to the tank and works with his hands. */
 export class BoyView {
   readonly root: TransformNode;
-  private readonly legs: TransformNode[] = [];
-  private readonly arms: TransformNode[] = [];
+  /** Left and right. */
+  private readonly legs: readonly [TransformNode, TransformNode];
+  private readonly arms: readonly [TransformNode, TransformNode];
   private readonly items = new Map<Carry, Mesh>();
   private facing = 0;
   private lastX: number;
@@ -22,14 +23,15 @@ export class BoyView {
     const shirt = kit.mat('boy-shirt', COLORS.shirt);
     const pants = kit.mat('boy-pants', COLORS.pants);
     const hair = kit.mat('boy-hair', COLORS.hair, 0.1);
-    for (const side of [-1, 1]) {
+    const leg = (side: number): TransformNode => {
       const hip = new TransformNode('hip', scene);
       hip.parent = this.root;
       hip.position.set(side * 0.35, 2.1, 0);
       kit.cylinder('leg', hip, 2, 0.5, [0, -1, 0], pants);
       kit.sphere('shoe', hip, [0.6, 0.35, 0.85], [0, -2, -0.15], kit.mat('boy-shoe', COLORS.darkWood, 0.1));
-      this.legs.push(hip);
-    }
+      return hip;
+    };
+    this.legs = [leg(-1), leg(1)];
     kit.cylinder('torso', this.root, 2, 1.4, [0, 3, 0], shirt);
     kit.sphere('belly', this.root, [1.4, 0.6, 1.4], [0, 2.05, 0], shirt);
     const head = new TransformNode('head', scene);
@@ -43,16 +45,16 @@ export class BoyView {
     kit.eyes(eyes, [0.75, 0.1, 0], 0.32, 0.32);
     const mouth = kit.mouth(eyes, [0.86, -0.35, 0], 0.5);
     mouth.rotation.z = -0.2;
-    for (const side of [-1, 1]) {
+    const arm = (side: number): TransformNode => {
       const shoulder = new TransformNode('shoulder', scene);
       shoulder.parent = this.root;
       shoulder.position.set(side * 0.9, 3.8, 0);
       kit.cylinder('arm', shoulder, 1.6, 0.36, [0, -0.8, 0], shirt);
       kit.sphere('hand', shoulder, [0.45, 0.45, 0.45], [0, -1.65, 0], skin);
-      this.arms.push(shoulder);
-    }
-    const hand = this.arms[1];
-    if (hand) this.buildItems(kit, hand);
+      return shoulder;
+    };
+    this.arms = [arm(-1), arm(1)];
+    this.buildItems(kit, this.arms[1]);
     this.lastX = boy.x;
     this.root.position.set(boy.x, 0, BOY_Z);
   }
@@ -83,18 +85,14 @@ export class BoyView {
 
     const swing = walking ? Math.sin(time * 10) * 0.6 : 0;
     const [left, right] = this.legs;
-    if (left && right) {
-      left.rotation.x = swing;
-      right.rotation.x = -swing;
-    }
+    left.rotation.x = swing;
+    right.rotation.x = -swing;
     const [leftArm, rightArm] = this.arms;
-    if (leftArm && rightArm) {
-      leftArm.rotation.x = -swing * 0.7;
-      const working = boy.task !== null && !walking;
-      const scrub = boy.carry === 'sponge' ? Math.sin(time * 12) * 0.5 : 0;
-      rightArm.rotation.x = working ? -2.4 + scrub : swing * 0.7;
-      rightArm.rotation.z = working && boy.carry === 'bucket' ? Math.sin(time * 3) * 0.3 : 0;
-    }
+    leftArm.rotation.x = -swing * 0.7;
+    const working = boy.task !== null && !walking;
+    const scrub = boy.carry === 'sponge' ? Math.sin(time * 12) * 0.5 : 0;
+    rightArm.rotation.x = working ? -2.4 + scrub : swing * 0.7;
+    rightArm.rotation.z = working && boy.carry === 'bucket' ? Math.sin(time * 3) * 0.3 : 0;
     this.root.position.y = walking ? Math.abs(Math.sin(time * 10)) * 0.12 : 0;
 
     for (const [carry, mesh] of this.items) mesh.setEnabled(carry === boy.carry);

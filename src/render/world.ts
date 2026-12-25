@@ -10,7 +10,7 @@ import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Scene } from '@babylonjs/core/scene';
 import type { GameState } from '../core/state';
-import { clampZoom, ZOOM, zoomStep } from '../logic/zoom';
+import { ZOOM, zoomStep } from '../logic/zoom';
 import { TANK_SPACING } from '../core/balance';
 import { BoyView } from './boy';
 import { Sparkles } from './effects';
@@ -80,10 +80,6 @@ export class World {
 
   zoom(direction: 'in' | 'out'): void {
     this.camera.radius = zoomStep(this.camera.radius, direction);
-  }
-
-  setDistance(distance: number): void {
-    this.camera.radius = clampZoom(distance);
   }
 
   /** Bring every view in line with the game state and draw a frame. */

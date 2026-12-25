@@ -11,7 +11,7 @@ import type { Care, Tank } from '../core/state';
 import { AnimalView, EggView } from './animals';
 import type { Sparkles } from './effects';
 import { DecorView, FoodView } from './items';
-import { COLORS, type Kit, stillness, TANK_BASE, toWorld } from './kit';
+import { COLORS, cycle, type Kit, stillness, TANK_BASE, toWorld } from './kit';
 import { Scenery } from './scenery';
 import { SharkView } from './sharks';
 
@@ -94,13 +94,7 @@ export class TankStand {
     for (let i = 0; i < 26; i++) {
       const x = TANK.minX + 0.4 + ((i * 7.3) % (WIDTH - 1));
       const z = TANK.minZ + 0.3 + ((i * 3.1) % (DEPTH - 0.8));
-      kit.sphere(
-        'pebble',
-        tank,
-        [0.3, 0.18, 0.26],
-        [x, SAND_Y, z],
-        kit.mat(`pebble-${i % 3}`, [COLORS.rock, COLORS.shell, COLORS.white][i % 3] ?? COLORS.rock, 0.2),
-      );
+      kit.sphere('pebble', tank, [0.3, 0.18, 0.26], [x, SAND_Y, z], kit.mat(`pebble-${i % 3}`, cycle([COLORS.rock, COLORS.shell, COLORS.white], i), 0.2));
     }
     this.water = kit.mat(`water-${index}`, COLORS.water.clone(), 0.35);
     this.water.alpha = 0.3;
@@ -131,7 +125,7 @@ export class TankStand {
         ctx.fill();
       }
     });
-    if (algae.diffuseTexture) algae.diffuseTexture.hasAlpha = true;
+    algae.diffuseTexture.hasAlpha = true;
     algae.useAlphaFromDiffuseTexture = true;
     this.algae = kit.box('algae', tank, [WIDTH - 0.1, HEIGHT - 0.2, 0.02], [0, HEIGHT / 2, -DEPTH / 2 - 0.02], algae);
     this.algae.alphaIndex = 3;

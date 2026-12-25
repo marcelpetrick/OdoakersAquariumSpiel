@@ -239,8 +239,8 @@ export class AnimalView {
 
     if (animal.species === 'crab' && animal.temper !== this.temper) {
       this.temper = animal.temper;
-      const tint = this.tints[0];
-      if (tint) tint.base = animal.temper === 'thief' ? COLORS.crabThief : COLORS.crabNice;
+      // A crab has one paint only.
+      for (const tint of this.tints) tint.base = animal.temper === 'thief' ? COLORS.crabThief : COLORS.crabNice;
       this.brows?.setEnabled(animal.temper === 'thief');
     }
 
@@ -255,8 +255,8 @@ export class AnimalView {
     this.tear.setEnabled(alive && animal.mood === 'verySad');
     this.tear.position.y = 0.1 - ((time * 0.8) % 1) * 0.6;
 
-    if (!alive) {
-      const fade = 1 - (animal.deadFor ?? 0) / FADE_SECONDS;
+    if (animal.deadFor !== null) {
+      const fade = 1 - animal.deadFor / FADE_SECONDS;
       for (const mesh of this.root.getChildMeshes()) mesh.visibility = Math.max(0, fade);
     }
   }

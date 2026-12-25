@@ -10,7 +10,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Decoration, Food } from '../core/state';
-import { COLORS, type Kit, SAND_TOP, stillness, toWorld } from './kit';
+import { COLORS, cycle, type Kit, SAND_TOP, stillness, toWorld } from './kit';
 
 /** Pellets are little brown balls, treats long sticks, red and blue food glowing balls. */
 export class FoodView {
@@ -159,14 +159,13 @@ function buildCastle(kit: Kit, parts: TransformNode): void {
 
 /** A bushy plant with leaves in four greens and a flower on a long stem. */
 function buildPlant(kit: Kit, parts: TransformNode, blossom: Color3, variant: number): void {
-  const greens = [COLORS.plant, COLORS.plantLight, COLORS.plantDark, COLORS.turtleSkin];
+  const greens = [COLORS.plant, COLORS.plantLight, COLORS.plantDark, COLORS.turtleSkin] as const;
   for (let i = 0; i < 7; i++) {
     const a = (i / 7) * Math.PI * 2 + variant;
     const height = 1.3 + ((i * 5) % 7) * 0.17;
     const lean = 0.22 + (i % 3) * 0.1;
     const leaf = pivot(kit, parts, [Math.cos(a) * 0.15, 0, Math.sin(a) * 0.12], [Math.sin(a) * lean, 0, -Math.cos(a) * lean]);
-    const green = greens[i % greens.length] ?? COLORS.plant;
-    kit.sphere('leaf', leaf, [0.36, height, 0.16], [0, height / 2, 0], kit.mat(`plant-green-${i % greens.length}`, green, 0.25));
+    kit.sphere('leaf', leaf, [0.36, height, 0.16], [0, height / 2, 0], kit.mat(`plant-green-${i % greens.length}`, cycle(greens, i), 0.25));
   }
   const stem = pivot(kit, parts, [0.1, 0, -0.1], [-0.12, 0, -0.12]);
   kit.cylinder('stem', stem, 2.1, 0.07, [0, 1.05, 0], kit.mat('plant-green-2', COLORS.plantDark, 0.25), 6);
@@ -282,8 +281,8 @@ function buildChest(kit: Kit, parts: TransformNode): void {
   }
 }
 
-const BLOSSOMS = [COLORS.blossomPink, COLORS.blossomLilac, COLORS.blossomCoral];
-const SHELLS = [COLORS.shellPink, COLORS.shellPeach];
+const BLOSSOMS = [COLORS.blossomPink, COLORS.blossomLilac, COLORS.blossomCoral] as const;
+const SHELLS = [COLORS.shellPink, COLORS.shellPeach] as const;
 
 /** The template for a decoration; plants and shells come in a few colours. */
 function templateFor(kit: Kit, decor: Decoration): Mesh {
@@ -291,13 +290,13 @@ function templateFor(kit: Kit, decor: Decoration): Mesh {
     case 'plant': {
       const variant = decor.id % BLOSSOMS.length;
       return template(kit, `plant-${variant}`, (parts) => {
-        buildPlant(kit, parts, BLOSSOMS[variant] ?? COLORS.blossomPink, variant);
+        buildPlant(kit, parts, cycle(BLOSSOMS, variant), variant);
       });
     }
     case 'shell': {
       const variant = decor.id % SHELLS.length;
       return template(kit, `shell-${variant}`, (parts) => {
-        buildShell(kit, parts, SHELLS[variant] ?? COLORS.shellPink, variant);
+        buildShell(kit, parts, cycle(SHELLS, variant), variant);
       });
     }
     case 'rock':

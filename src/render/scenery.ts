@@ -1,13 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Marcel Petrick <mail@marcelpetrick.it>
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import type { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { SAND_Y, TANK } from '../core/balance';
-import { COLORS, type Kit, stillness, TANK_BASE } from './kit';
+import { COLORS, cycle, type Kit, type PaintedMaterial, stillness, TANK_BASE } from './kit';
 
 /** Pseudo random but fixed, so the scenery looks the same every time. */
 function scatter(i: number, salt: number): number {
@@ -16,15 +15,13 @@ function scatter(i: number, salt: number): number {
 }
 
 /** A texture that only glows: no lighting, colour and transparency from the painting. */
-function glowing(material: StandardMaterial): StandardMaterial {
+function glowing(material: PaintedMaterial): PaintedMaterial {
   material.disableLighting = true;
   material.emissiveColor = new Color3(1, 1, 1);
   material.useAlphaFromDiffuseTexture = true;
   material.backFaceCulling = false;
-  if (material.diffuseTexture) {
-    material.diffuseTexture.hasAlpha = true;
-    material.emissiveTexture = material.diffuseTexture;
-  }
+  material.diffuseTexture.hasAlpha = true;
+  material.emissiveTexture = material.diffuseTexture;
   return material;
 }
 
@@ -126,7 +123,7 @@ export class Scenery {
         }),
       );
       material.alpha = 0.55;
-      const texture = material.diffuseTexture as Texture;
+      const texture = material.diffuseTexture;
       texture.uScale = 3;
       texture.vScale = 1;
       const plane = MeshBuilder.CreateGround(`caustics-${layer}`, { width: TANK.maxX - TANK.minX, height: TANK.maxZ - TANK.minZ }, this.kit.scene);
@@ -156,7 +153,7 @@ export class Scenery {
       }),
     );
     material.alpha = 0.5;
-    const texture = material.diffuseTexture as Texture;
+    const texture = material.diffuseTexture;
     texture.uScale = 2;
     const plane = MeshBuilder.CreateGround('surface', { width: TANK.maxX - TANK.minX, height: TANK.maxZ - TANK.minZ }, this.kit.scene);
     plane.parent = tank;
@@ -168,7 +165,7 @@ export class Scenery {
 
   /** A few plants and rocks along the back from the start, so the tank never looks bare. */
   private starterPlants(tank: TransformNode): void {
-    const greens = [COLORS.plant, Color3.FromHexString('#1f9e4a'), Color3.FromHexString('#63d46b')];
+    const greens = [COLORS.plant, Color3.FromHexString('#1f9e4a'), Color3.FromHexString('#63d46b')] as const;
     for (const [x, z, count, tall] of [
       [-7.6, 1.9, 6, 4.5],
       [-5.9, 2.1, 4, 3],
@@ -180,8 +177,7 @@ export class Scenery {
         blade.parent = tank;
         blade.position.set(x + (scatter(i, x) - 0.5) * 1.1, SAND_Y, z + (scatter(i, z) - 0.5) * 0.6);
         const height = tall * (0.6 + scatter(i, x + z) * 0.5);
-        const green = greens[i % greens.length] ?? COLORS.plant;
-        this.kit.cylinder('leaf', blade, height, 0.22, [0, height / 2, 0], this.kit.mat(`starter-green-${i % greens.length}`, green, 0.25), 6, 0.08);
+        this.kit.cylinder('leaf', blade, height, 0.22, [0, height / 2, 0], this.kit.mat(`starter-green-${i % greens.length}`, cycle(greens, i), 0.25), 6, 0.08);
         this.blades.push(blade);
       }
     }
@@ -258,9 +254,9 @@ export class Scenery {
     this.kit.box('picture', room, [3, 3, 0.1], [14.6, 9.2, 5.78], picture);
 
     const rug = this.kit.painted('rug', 256, (ctx, size) => {
-      const colors = ['#ff9f6b', '#ffd46b', '#8fd8ff', '#b9f28c'];
+      const colors = ['#ff9f6b', '#ffd46b', '#8fd8ff', '#b9f28c'] as const;
       for (let r = 8; r >= 1; r--) {
-        ctx.fillStyle = colors[r % colors.length] ?? '#ffd46b';
+        ctx.fillStyle = cycle(colors, r);
         ctx.beginPath();
         ctx.arc(size / 2, size / 2, (size / 2) * (r / 8), 0, Math.PI * 2);
         ctx.fill();
