@@ -12,7 +12,7 @@
  *   score = killed / (killed + survived + no coverage + timeout + ignored + compile errors + runtime errors)
  *
  * A timeout may be an endless loop or just a slow machine, so it is listed and never counts as
- * killed. An ignored mutant counts like a survivor, so ignoring one cannot raise the score. Neither
+ * killed, also when it was Vitest's time limit that stopped the test and Stryker says "Killed". An ignored mutant counts like a survivor, so ignoring one cannot raise the score. Neither
  * can a crash: a mutant that ended in a compile or runtime error is listed and counts as not noticed.
  *
  * Every file in src/ must have been mutated exactly once and must have results, else the reports are
@@ -42,6 +42,9 @@ const reports = existsSync(dir) ? readdirSync(dir, { recursive: true }).filter((
 if (reports.length === 0) incomplete(`there is no report in ${dir}, run npm run mutation first`);
 
 const firstLine = (text) => text.split('\n')[0];
+/** Vitest's message for a test or hook that ran into its limit; Stryker takes it for a failed test. */
+const TIME_LIMIT = /^(Test|Hook) timed out in \d+ms/;
+const statusOf = (mutant) => (mutant.status === 'Killed' && TIME_LIMIT.test(mutant.statusReason ?? '') ? 'Timeout' : mutant.status);
 const none = () => Object.fromEntries(COLUMNS.map((status) => [status, 0]));
 const total = none();
 const perFile = new Map();
@@ -55,12 +58,13 @@ for (const name of reports) {
     const counts = perFile.get(file) ?? none();
     perFile.set(file, counts);
     for (const mutant of mutants) {
-      if (!(mutant.status in total)) incomplete(`a mutant in ${file} is "${mutant.status}"`);
-      counts[mutant.status]++;
-      total[mutant.status]++;
+      const status = statusOf(mutant);
+      if (!(status in total)) incomplete(`a mutant in ${file} is "${status}"`);
+      counts[status]++;
+      total[status]++;
       const place = `${file}:${mutant.location.start.line} ${mutant.mutatorName}`;
-      if (mutant.status === 'Timeout') timeouts.push(`${place} (${firstLine(mutant.statusReason ?? 'time limit reached')})`);
-      if (mutant.status.endsWith('Error')) crashes.push(`${place} (${mutant.status}: ${firstLine(mutant.statusReason ?? 'no reason given')})`);
+      if (status === 'Timeout') timeouts.push(`${place} (${firstLine(mutant.statusReason ?? 'time limit reached')})`);
+      if (status.endsWith('Error')) crashes.push(`${place} (${status}: ${firstLine(mutant.statusReason ?? 'no reason given')})`);
     }
   }
 }

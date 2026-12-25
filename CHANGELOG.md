@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.16] — 2026-12-25
+
+### Fixed
+
+- A mutant that only made a test run too long no longer counts as noticed: mutation runs use Vitest time limits of 120 s (vitest.mutation.config.mjs), so Stryker stops such a mutant itself, and the score script counts Vitest's own time-limit errors as timeouts.
+
 ## [0.20.15] — 2026-12-25
 
 ### Fixed

@@ -24,11 +24,11 @@ afterEach(() => {
 
 type Counts = Record<string, number>;
 
-/** Write the report of one shard, the way Stryker's JSON reporter does. */
-function shard(name: string, mutate: string[], files: Record<string, Counts>): void {
+/** Write the report of one shard, the way Stryker's JSON reporter does. All its mutants give the same reason. */
+function shard(name: string, mutate: string[], files: Record<string, Counts>, statusReason?: string): void {
   const mutants = (counts: Counts) =>
     Object.entries(counts).flatMap(([status, count]) =>
-      Array.from({ length: count }, () => ({ status, mutatorName: 'BooleanLiteral', location: { start: { line: 7, column: 1 } } })),
+      Array.from({ length: count }, () => ({ status, statusReason, mutatorName: 'BooleanLiteral', location: { start: { line: 7, column: 1 } } })),
     );
   const report = { config: { mutate }, files: Object.fromEntries(Object.entries(files).map(([file, counts]) => [file, { mutants: mutants(counts) }])) };
   mkdirSync(join(project, 'reports/mutation', name), { recursive: true });
@@ -71,6 +71,20 @@ describe('the mutation gate', () => {
   it('lists every timeout with its place', () => {
     shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 1 }, 'src/core/b.ts': { Killed: 9, Timeout: 1 } });
     expect(score().output).toContain('Timeouts, not counted as killed:\n  src/core/b.ts:7 BooleanLiteral');
+  });
+
+  it.each(['Test timed out in 120000ms.', 'Hook timed out in 120000ms.'])('counts "%s" as a timeout, not as killed', (reason) => {
+    shard('1', ['src/a.ts'], { 'src/a.ts': { Killed: 1 } }, 'expected 1 to be 2');
+    shard('2', ['src/core/b.ts'], { 'src/core/b.ts': { Killed: 1 } }, `${reason}\nIf this is a long-running test, pass a timeout value.`);
+    const { status, output } = score();
+    expect(status).toBe(1);
+    expect(output).toContain('Mutation score 50.0 % (1/2), gate 80 %: FAILED');
+    expect(output).toContain(`Timeouts, not counted as killed:\n  src/core/b.ts:7 BooleanLiteral (${reason})\n`);
+  });
+
+  it('counts an assertion about a time limit as killed', () => {
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 1 }, 'src/core/b.ts': { Killed: 1 } }, "expected 'Test timed out in 5ms' to be ''");
+    expect(score().output).toContain('Mutation score 100.0 % (2/2)');
   });
 
   it('lists every mutant that crashed, so a broken shard cannot raise the score', () => {
@@ -125,6 +139,18 @@ describe('the mutation gate', () => {
     const { status, output } = score();
     expect(status).toBe(2);
     expect(output).toContain('take them off WITHOUT_MUTANTS: src/core/events.ts');
+  });
+});
+
+describe('a mutation run', () => {
+  it('lets Stryker stop a slow mutant, long before a time limit of Vitest does', async () => {
+    const { default: stryker } = (await import(resolve('stryker.config.mjs'))) as { default: { timeoutMS: number; vitest: { configFile: string } } };
+    const { default: vitest } = (await import(resolve(stryker.vitest.configFile))) as { default: { test: Record<string, unknown> } };
+    const { default: usual } = (await import(resolve('vite.config.ts'))) as { default: { test: Record<string, unknown> } };
+    expect(vitest.test.testTimeout).toBeGreaterThanOrEqual(4 * stryker.timeoutMS);
+    expect(vitest.test.hookTimeout).toBeGreaterThanOrEqual(4 * stryker.timeoutMS);
+    // Nothing else differs from the usual tests.
+    expect({ ...vitest.test, testTimeout: 0, hookTimeout: 0 }).toEqual({ ...usual.test, testTimeout: 0, hookTimeout: 0 });
   });
 });
 

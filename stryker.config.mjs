@@ -18,6 +18,8 @@ export default {
   mutate: shardFiles(process.env.MUTATION_SHARD),
   testRunner: 'vitest',
   plugins: ['@stryker-mutator/vitest-runner'],
+  // The usual tests, with Vitest's own time limits out of the way.
+  vitest: { configFile: 'vitest.mutation.config.mjs' },
   coverageAnalysis: 'perTest',
   ignoreStatic: false,
   concurrency: Number(process.env.MUTATION_CONCURRENCY ?? 2),
