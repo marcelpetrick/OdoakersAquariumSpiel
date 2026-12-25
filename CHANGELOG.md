@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.20] — 2026-12-25
+
+### Fixed
+
+- The app tests leave no hint timers behind; on a slow machine one could fire after the test page was gone and fail the whole run with "window is not defined".
+
 ## [0.20.19] — 2026-12-25
 
 ### Fixed

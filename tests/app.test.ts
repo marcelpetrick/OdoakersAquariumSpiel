@@ -30,6 +30,8 @@ beforeEach(() => {
   Speaker.made.length = 0;
   vi.stubGlobal('AudioContext', Speaker);
   clock = 1000;
+  // Hints fade after seconds. With real timers that could happen when the page of this file is gone already.
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   vi.spyOn(performance, 'now').mockImplementation(() => clock);
   visibility = 'visible';
   Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => visibility });
@@ -52,6 +54,7 @@ afterEach(() => {
   document.body.replaceChildren();
   reduceMotion(false);
   setLanguage('de');
+  vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
 });
