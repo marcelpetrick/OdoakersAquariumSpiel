@@ -5,6 +5,7 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
@@ -94,6 +95,7 @@ export function cycle<T>(items: readonly [T, ...T[]], i: number): T {
 /** Materials by name, so hundreds of meshes share a handful of them. */
 export class Kit {
   private readonly materials = new Map<string, StandardMaterial>();
+  private readonly moulds = new Map<string, Mesh>();
 
   constructor(readonly scene: Scene) {}
 
@@ -130,6 +132,53 @@ export class Kit {
     return place(mesh, parent, at, material);
   }
 
+  /**
+   * Like `sphere`, but all equal parts are instances of one hidden mould, so hundreds of eyes and
+   * pebbles cost a handful of draw calls. They share visibility and colour; see `separate`.
+   */
+  stamp(name: string, parent: TransformNode, size: [number, number, number], at: [number, number, number], material: StandardMaterial): InstancedMesh {
+    const key = [name, ...size, material.name].join('/');
+    const mould = this.moulds.get(key) ?? this.mould(name, size, material);
+    this.moulds.set(key, mould);
+    const part = mould.createInstance(name);
+    // The last part takes the mould with it, so nothing is left behind.
+    part.onDisposeObservable.add(() => {
+      if (mould.instances.length > 0) return;
+      mould.dispose();
+      this.moulds.delete(key);
+    });
+    part.scaling.setAll(1);
+    part.parent = parent;
+    part.position.set(at[0], at[1], at[2]);
+    part.isPickable = false;
+    return part;
+  }
+
+  /** The hidden mesh that equal parts are copied from. */
+  private mould(name: string, size: [number, number, number], material: StandardMaterial): Mesh {
+    const mould = MeshBuilder.CreateSphere(`mould-${name}`, { diameterX: size[0], diameterY: size[1], diameterZ: size[2], segments: 12 }, this.scene);
+    mould.material = material;
+    mould.isVisible = false;
+    mould.isPickable = false;
+    // Some parts are squeezed (closed eyes); this makes the shader correct their normals.
+    mould.scaling.y = 0.5;
+    return mould;
+  }
+
+  /** Gives everything stamped under `root` a mesh of its own, so that it can fade alone. */
+  separate(root: TransformNode): void {
+    for (const part of root.getChildMeshes()) {
+      if (!(part instanceof InstancedMesh)) continue;
+      const own = part.sourceMesh.clone(part.name, part.parent);
+      own.position.copyFrom(part.position);
+      own.rotation.copyFrom(part.rotation);
+      own.scaling.copyFrom(part.scaling);
+      own.isVisible = true;
+      for (const child of part.getChildren()) child.parent = own;
+      part.dispose();
+    }
+  }
+
   box(name: string, parent: TransformNode, size: [number, number, number], at: [number, number, number], material: StandardMaterial): Mesh {
     const mesh = MeshBuilder.CreateBox(name, { width: size[0], height: size[1], depth: size[2] }, this.scene);
     return place(mesh, parent, at, material);
@@ -154,18 +203,18 @@ export class Kit {
    * Two cartoon eyes with pupils and a glint. They sit at ±`spread` along z and look forward (+x)
    * and a little outward, so they read both from the side and from the front.
    */
-  eyes(parent: TransformNode, at: [number, number, number], size: number, spread: number): Mesh[] {
-    const pupils: Mesh[] = [];
+  eyes(parent: TransformNode, at: [number, number, number], size: number, spread: number): InstancedMesh[] {
+    const pupils: InstancedMesh[] = [];
     for (const side of [-1, 1]) {
-      const eye = this.sphere('eye', parent, [size, size, size], [at[0], at[1], at[2] + side * spread], this.mat('eye-white', COLORS.white, 0.6));
-      const pupil = this.sphere(
+      const eye = this.stamp('eye', parent, [size, size, size], [at[0], at[1], at[2] + side * spread], this.mat('eye-white', COLORS.white, 0.6));
+      const pupil = this.stamp(
         'pupil',
         eye,
         [size * 0.55, size * 0.55, size * 0.55],
         [size * 0.2, 0, side * size * 0.22],
         this.mat('eye-black', COLORS.black, 0),
       );
-      this.sphere('glint', pupil, [size * 0.18, size * 0.18, size * 0.18], [size * 0.18, size * 0.12, 0], this.mat('eye-glint', COLORS.white, 1));
+      this.stamp('glint', pupil, [size * 0.18, size * 0.18, size * 0.18], [size * 0.18, size * 0.12, 0], this.mat('eye-glint', COLORS.white, 1));
       pupils.push(pupil);
     }
     return pupils;

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.23] — 2026-12-25
+
+### Changed
+
+- Eyes, cheeks, pebbles and bubbles are drawn as copies of a few shared shapes. With three full aquariums that takes a third fewer draw calls (433 → 294) and a third less memory (72.8 → 49.6 MB); the picture stays the same.
+
 ## [0.20.22] — 2026-12-25
 
 ### Changed

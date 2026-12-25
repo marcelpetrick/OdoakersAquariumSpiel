@@ -75,6 +75,7 @@ export class AnimalView {
   private readonly brows: TransformNode | null = null;
   private readonly tear: Mesh;
   private heading = 0;
+  private fading = false;
   private age = 0;
   private last = { x: 0, z: 0 };
   private temper: Animal['temper'];
@@ -111,7 +112,7 @@ export class AnimalView {
   /** Rosy cheeks on both sides, for extra cuteness. */
   private cheeks(parent: TransformNode, at: [number, number, number], size: number, spread: number): void {
     const blush = this.kit.mat('cheek', Color3.FromHexString('#ff8fb1'), 0.5);
-    for (const side of [-1, 1]) this.kit.sphere('cheek', parent, [size, size * 0.6, size * 0.3], [at[0], at[1], at[2] + side * spread], blush);
+    for (const side of [-1, 1]) this.kit.stamp('cheek', parent, [size, size * 0.6, size * 0.3], [at[0], at[1], at[2] + side * spread], blush);
   }
 
   private buildFish(id: number): void {
@@ -256,6 +257,8 @@ export class AnimalView {
     this.tear.position.y = 0.1 - ((time * 0.8) % 1) * 0.6;
 
     if (animal.deadFor !== null) {
+      if (!this.fading) this.kit.separate(this.root);
+      this.fading = true;
       const fade = 1 - animal.deadFor / FADE_SECONDS;
       for (const mesh of this.root.getChildMeshes()) mesh.visibility = Math.max(0, fade);
     }

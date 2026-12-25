@@ -3,7 +3,7 @@
 
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
-import type { Mesh } from '@babylonjs/core/Meshes/mesh';
+import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { phaseOf, sharkScale } from '../core/sharks';
 import type { Shark } from '../core/state';
@@ -24,7 +24,7 @@ export class SharkView {
   private readonly body: TransformNode;
   private readonly tail: TransformNode;
   private readonly skin: StandardMaterial;
-  private readonly pupils: Mesh[];
+  private readonly pupils: InstancedMesh[];
   private heading = 0;
   private roll = 0;
   private last = { x: 0, z: 0 };

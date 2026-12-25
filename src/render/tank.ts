@@ -4,6 +4,7 @@
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { SAND_Y, STATIONS, TANK, TANK_SPACING } from '../core/balance';
@@ -64,7 +65,7 @@ export class TankStand {
   private readonly water: StandardMaterial;
   private readonly sand: StandardMaterial;
   private readonly algae: Mesh;
-  private readonly bubbles: Mesh[] = [];
+  private readonly bubbles: InstancedMesh[] = [];
   private readonly scenery: Scenery;
   private readonly animals: ViewSet<Tank['animals'][number], AnimalView>;
   private readonly eggs: ViewSet<Tank['eggs'][number], EggView>;
@@ -94,7 +95,7 @@ export class TankStand {
     for (let i = 0; i < 26; i++) {
       const x = TANK.minX + 0.4 + ((i * 7.3) % (WIDTH - 1));
       const z = TANK.minZ + 0.3 + ((i * 3.1) % (DEPTH - 0.8));
-      kit.sphere('pebble', tank, [0.3, 0.18, 0.26], [x, SAND_Y, z], kit.mat(`pebble-${i % 3}`, cycle([COLORS.rock, COLORS.shell, COLORS.white], i), 0.2));
+      kit.stamp('pebble', tank, [0.3, 0.18, 0.26], [x, SAND_Y, z], kit.mat(`pebble-${i % 3}`, cycle([COLORS.rock, COLORS.shell, COLORS.white], i), 0.2));
     }
     this.water = kit.mat(`water-${index}`, COLORS.water.clone(), 0.35);
     this.water.alpha = 0.3;
@@ -131,7 +132,7 @@ export class TankStand {
     this.algae.alphaIndex = 3;
 
     for (let i = 0; i < 10; i++)
-      this.bubbles.push(kit.sphere('bubble', tank, [0.2, 0.2, 0.2], [TANK.minX + 1, SAND_Y, 1.5], kit.mat('bubble', COLORS.white, 0.8)));
+      this.bubbles.push(kit.stamp('bubble', tank, [0.2, 0.2, 0.2], [TANK.minX + 1, SAND_Y, 1.5], kit.mat('bubble', COLORS.white, 0.8)));
     kit.cylinder('air-stone', tank, 0.3, 0.5, [TANK.minX + 1, SAND_Y + 0.1, 1.5], kit.mat('rock', COLORS.rock, 0.1));
     this.animals = new ViewSet(root, (a) => {
       // A freshly hatched animal arrives with a sparkle; restored ones from a save do not.
