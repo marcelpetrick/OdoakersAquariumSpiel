@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.18] — 2026-12-25
+
+### Fixed
+
+- Two app tests now check what their names say: a saved shark and a further aquarium come back on screen, and blue food in stock stays there while no shark is around.
+
 ## [0.20.17] — 2026-12-25
 
 ### Fixed

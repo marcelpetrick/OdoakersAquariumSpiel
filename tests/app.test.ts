@@ -5,14 +5,14 @@
 import { reduceMotion } from './support/browser';
 import { TestEngine } from './support/engine';
 import { Speaker } from './support/speaker';
-import { pet } from './support/pets';
+import { pet, wildShark } from './support/pets';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/app';
 import { Audio, type Sound } from '../src/audio';
 import type { GameEvent } from '../src/core/events';
 import { Game } from '../src/core/game';
 import { AUTOSAVE_SECONDS, loadGame, SAVE_KEY, saveGame } from '../src/core/save';
-import { createGame } from '../src/core/state';
+import { createGame, emptyTank } from '../src/core/state';
 import { setLanguage } from '../src/logic/i18n';
 import { World } from '../src/render/world';
 import { el, query } from '../src/ui/dom';
@@ -281,6 +281,30 @@ describe('commands', () => {
   });
 
   it('blue food needs a shark', () => {
+    const old = createGame(5);
+    old.stock.blue = 1;
+    saveGame(localStorage, old);
+    const { hook } = play();
+    hook.command('blue');
+    hook.advance(0.1);
+    expect(hook.hints()).toEqual(['Hier ist gerade kein Hai. Das Haifutter bleibt im Vorrat.']);
+    expect(hook.state().boy.task).toBeNull();
+    expect(hook.state().stock.blue).toBe(1);
+  });
+
+  it('with a shark and blue food in stock the boy sets off', () => {
+    const old = createGame(5);
+    old.stock.blue = 1;
+    old.sharks = [wildShark({ id: 90 })];
+    saveGame(localStorage, old);
+    const { hook } = play();
+    hook.command('blue');
+    hook.advance(0.1);
+    expect(hook.hints()).toEqual([]);
+    expect(hook.state().boy.task).toBe('blue');
+  });
+
+  it('blue food that has run out sends nobody off', () => {
     const { hook } = play();
     hook.command('blue');
     expect(hook.hints()).toEqual(['Kein Haifutter mehr – ab in den Laden!']);
@@ -508,10 +532,17 @@ describe('the whole game', () => {
   it('a saved shark, thief and further aquarium come back on screen', () => {
     const old = createGame(9);
     old.animals = [pet('crab', { id: 90, wild: true, temper: 'thief' })];
+    old.sharks = [wildShark({ id: 91 })];
+    old.tanks.push({ ...emptyTank(), animals: [pet('turtle', { id: 92 }), pet('fish', { id: 93 })] });
     saveGame(localStorage, old);
     const { app, hook, frame } = play();
     app.start();
     frame(0.1);
-    expect(hook.counts()).toMatchObject({ animals: 1, eggs: 3 });
+    expect(hook.counts()).toMatchObject({ tanks: 2, sharks: 1, animals: 3, eggs: 3 });
+    const [first, second] = hook.state().tanks;
+    expect(first!.animals).toMatchObject([{ species: 'crab', temper: 'thief', wild: true }]);
+    expect(first!.sharks).toHaveLength(1);
+    expect(second!.animals.map((a) => a.species)).toEqual(['turtle', 'fish']);
+    expect(second!.sharks).toEqual([]);
   });
 });
