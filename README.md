@@ -188,8 +188,9 @@ Jeder Push auf `main` baut außerdem die statische Seite mit [`pages.yml`](.gith
 und veröffentlicht sie unter
 [`marcelpetrick.github.io/OdoakersAquariumSpiel`](https://marcelpetrick.github.io/OdoakersAquariumSpiel/).
 GitHub Pages verwendet dabei in den Repository-Einstellungen **GitHub Actions** als Quelle. Derselbe Lauf misst
-die Coverage (mit der 99-%-Schwelle) und legt die Daten der Badges unter `badges/` auf die Seite; sobald ein neuer
-Mutationswert gemessen ist, läuft er noch einmal und veröffentlicht auch diesen.
+die Coverage (mit der 99-%-Schwelle) und legt die Daten der Badges unter `badges/` auf die Seite; sobald ein
+Mutationslauf fertig ist, läuft er noch einmal und veröffentlicht dessen Wert, oder „unknown“, wenn der Lauf ohne
+Wert endete.
 
 ## Lizenz
 

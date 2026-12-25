@@ -5,8 +5,8 @@
 # https://marcelpetrick.github.io/OdoakersAquariumSpiel/ after every push to main, together with the
 # shields.io data for the README's badges (badges/line-coverage.json, branch-coverage.json and
 # mutation-score.json). The coverage run enforces the 99 % gate here too. The mutation score takes much
-# longer, so it is measured by mutation.yml: a push publishes the site with the latest score there is,
-# and once a new score is measured this workflow runs again to publish it.
+# longer, so it is measured by mutation.yml: a push publishes the site with the score of the newest
+# completed run, and once another run is completed this workflow runs again to publish its score.
 name: Pages
 
 on:
@@ -59,20 +59,26 @@ jobs:
           npm run coverage
           npm run badges -- dist/badges
 
-      # Only runs of pushes to main count; a pull request cannot put a number on the badge.
-      - name: Add the latest measured mutation score
+      # The newest completed run on main counts, after a push or started by hand; mutation.yml has no other
+      # triggers. If it ended without a score, the badge says "unknown" instead of showing an older number.
+      - name: Add the mutation score of the newest completed run
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          runs=$(gh run list --workflow mutation.yml --branch main --event push --status completed --limit 20 --json databaseId --jq '.[].databaseId')
-          for run in $runs; do
-            if gh run download "$run" --name mutation-badge --dir "$RUNNER_TEMP/mutation"; then
-              cp "$RUNNER_TEMP/mutation/mutation-score.json" dist/badges/
-              echo "Mutation score of run $run: $(cat dist/badges/mutation-score.json)"
-              exit 0
-            fi
-          done
-          echo "::notice::No mutation score has been measured yet; the badge follows after the first run."
+          run=$(gh run list --workflow mutation.yml --branch main --status completed --limit 1 --json databaseId --jq '.[].databaseId')
+          badge=""
+          if [[ -n "$run" ]]; then
+            # Asked separately, so that a failed download stops the job instead of passing for "no score".
+            badge=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?name=mutation-badge" --jq '.artifacts[] | select(.expired | not) | .name')
+          fi
+          if [[ -n "$badge" ]]; then
+            gh run download "$run" --name mutation-badge --dir "$RUNNER_TEMP/mutation"
+            cp "$RUNNER_TEMP/mutation/mutation-score.json" dist/badges/
+          else
+            echo "::warning::The newest completed mutation run (${run:-there is none}) has no score."
+            echo '{"schemaVersion":1,"label":"mutation score","message":"unknown","color":"lightgrey"}' > dist/badges/mutation-score.json
+          fi
+          echo "Mutation score of run ${run:-none}: $(cat dist/badges/mutation-score.json)"
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v5

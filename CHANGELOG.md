@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.17] — 2026-12-25
+
+### Fixed
+
+- The mutation score badge shows the newest completed run on main, also one started by hand, and says "unknown" when that run ended without a score; before, it went on showing the score of an older run.
+
 ## [0.20.16] — 2026-12-25
 
 ### Fixed
