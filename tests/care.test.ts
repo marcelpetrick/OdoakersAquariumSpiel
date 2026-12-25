@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { DIRT_SECONDS, ROT_DIRT, STATIONS } from '../src/core/balance';
-import { dirtiness } from '../src/core/care';
+import { dirtiness, soilSand } from '../src/core/care';
 import { Game } from '../src/core/game';
 import { createGame } from '../src/core/state';
 
@@ -35,6 +35,12 @@ describe('cleaning and water', () => {
     const rotted = game.drainEvents().filter((e) => e.type === 'foodRotted').length;
     expect(rotted).toBeGreaterThan(0);
     expect(game.state.care.sand).toBeCloseTo(60 / DIRT_SECONDS.sand + rotted * ROT_DIRT, 3);
+  });
+
+  it('only rotting food leaves muck, not everything that happens', () => {
+    const state = createGame(1);
+    soilSand(state, [{ type: 'cleaned' }, { type: 'foodRotted', id: 1 }, { type: 'ate', id: 1, food: 'pellet', coins: 1 }]);
+    expect(state.care.sand).toBeCloseTo(ROT_DIRT);
   });
 
   it('cleaning makes glass and sand sparkle, but not the water', () => {

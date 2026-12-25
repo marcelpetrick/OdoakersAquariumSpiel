@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { BREED_POINTS, LAID_EGG_HATCH, MAX_PETS, SAND_Y } from '../src/core/balance';
 import { stepBreeding } from '../src/core/breeding';
+import { spawnThief } from '../src/core/crabs';
 import type { GameEvent } from '../src/core/events';
 import { Game } from '../src/core/game';
 import { createGame, layEgg, petCount } from '../src/core/state';
@@ -41,6 +42,27 @@ describe('breeding', () => {
     const state = createGame(1);
     stepBreeding(state, [ate('pellet'), ate('treat')], () => undefined);
     expect(state.fed).toBe(4);
+  });
+
+  it('the last point is enough for an egg', () => {
+    const { state } = hatched();
+    const events: GameEvent[] = [];
+    state.fed = BREED_POINTS - 1;
+    stepBreeding(state, [], (e) => events.push(e));
+    expect(events).toEqual([]);
+    stepBreeding(state, [ate('pellet')], (e) => events.push(e));
+    expect(events).toEqual([expect.objectContaining({ type: 'eggLaid' })]);
+    expect(state.fed).toBe(0);
+  });
+
+  it('only the living animals of the player and their eggs take up room', () => {
+    const { state } = hatched();
+    layEgg(state, 'fish', { x: 0, y: 0, z: 0 });
+    expect(petCount(state)).toBe(4);
+    spawnThief(state);
+    expect(petCount(state)).toBe(4);
+    state.animals[0]!.deadFor = 0;
+    expect(petCount(state)).toBe(3);
   });
 
   it('nobody lays eggs in a full tank or when nobody is happy', () => {

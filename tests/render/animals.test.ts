@@ -241,6 +241,13 @@ describe('animals', () => {
     expect(seen()).toEqual(new Set([0]));
   });
 
+  it.each<Species>(['fish', 'turtle', 'crab'])('a sad %s frowns', (species) => {
+    const { animal, view } = meet(species, { mood: 'sad' });
+    view.update(animal, 0, 0);
+    const smiles = parts(view.root, 'mouth').map((m) => m.scaling.y);
+    expect(new Set(smiles)).toEqual(new Set([-1]));
+  });
+
   it('even a happy animal frowns once it died', () => {
     const { animal, view } = meet('fish', { deadFor: 0 });
     view.update(animal, 0, 0);

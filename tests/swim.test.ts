@@ -3,10 +3,12 @@
 
 import { describe, expect, it } from 'vitest';
 import { FULL_HUNGER, SAND_Y, TANK, THIEF_SPEED } from '../src/core/balance';
+import { spawnThief } from '../src/core/crabs';
 import { Game } from '../src/core/game';
 import { distance, moveTowards } from '../src/core/geometry';
 import { createGame } from '../src/core/state';
-import { speedOf, WALK_Y } from '../src/core/swim';
+import { speedOf, stepAnimals, WALK_Y } from '../src/core/swim';
+import { dropFood } from '../src/core/food';
 
 function inside(p: { x: number; y: number; z: number }): boolean {
   return p.x >= TANK.minX && p.x <= TANK.maxX && p.y >= SAND_Y && p.y <= TANK.maxY && p.z >= TANK.minZ && p.z <= TANK.maxZ;
@@ -43,6 +45,21 @@ describe('swimming', () => {
     game.advance(3);
     expect(game.drainEvents().filter((e) => e.type === 'ate')).toEqual([]);
     expect(game.state.animals.every((a) => a.hunger > 0 && a.hunger < FULL_HUNGER * 2)).toBe(true);
+  });
+
+  it.each([
+    ['dead animals', { deadFor: 0 }],
+    ['chased thieves', { leaving: true }],
+  ])('%s neither swim about nor eat', (_, more) => {
+    const { state } = new Game(createGame(5));
+    const thief = Object.assign(spawnThief(state), more);
+    const [pellet] = dropFood(state, 'pellet', 0);
+    pellet!.pos = { ...thief.pos, y: SAND_Y };
+    const before = structuredClone(thief);
+    const food = state.food.length;
+    stepAnimals(state, 0.1, () => undefined);
+    expect(thief).toEqual(before);
+    expect(state.food).toHaveLength(food);
   });
 
   it('thieves are faster than nice crabs', () => {

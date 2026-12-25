@@ -2,10 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { describe, expect, it } from 'vitest';
-import { SHARK } from '../src/core/balance';
+import { SAND_Y, SHARK } from '../src/core/balance';
 import { spawnThief } from '../src/core/crabs';
 import { Game } from '../src/core/game';
 import { clearSave, decode, encode, loadGame, SAVE_KEY, saveGame, type SaveStorage } from '../src/core/save';
+import { spawnShark } from '../src/core/sharks';
 import { createGame, type GameState } from '../src/core/state';
 
 function memory(): SaveStorage & { data: Map<string, string> } {
@@ -50,6 +51,8 @@ describe('saving', () => {
       expect(a.hunger).toBeCloseTo(game.state.animals[i]!.hunger, 1);
     }
     expect(state.eggs.map((e) => e.species)).toEqual(['fish']);
+    const [egg] = game.state.eggs;
+    expect(state.eggs[0]!.pos).toEqual({ x: expect.closeTo(egg!.pos.x, 0) as number, y: SAND_Y, z: expect.closeTo(egg!.pos.z, 0) as number });
     expect(state.decor.map((d) => d.kind)).toEqual(['castle']);
     expect(state.care.glass).toBeCloseTo(game.state.care.glass, 1);
     expect(state.boy.x).toBeCloseTo(game.state.boy.x, 0);
@@ -108,6 +111,17 @@ describe('saving', () => {
     const state = decode(JSON.stringify(good))!;
     expect(state.animals[0]!.pos.x).toBe(9);
     expect(state.animals[0]!.hunger).toBe(1);
+  });
+
+  it('never hands out an id twice, even when the save says so', () => {
+    const newest: ((state: GameState) => { id: number })[] = [(s) => s.animals[0]!, (s) => s.eggs[0]!, (s) => s.decor[0]!, (s) => s.sharks[0]!];
+    for (const pick of newest) {
+      const { state } = played();
+      spawnShark(state);
+      pick(state).id = 500;
+      const saved = JSON.parse(encode(state)) as Record<string, unknown>;
+      expect(decode(JSON.stringify({ ...saved, n: 1 }))!.nextId).toBe(501);
+    }
   });
 
   it('stores, loads and clears through the storage', () => {

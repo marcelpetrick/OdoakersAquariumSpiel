@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.27] — 2026-12-25
+
+### Added
+
+- Tests for rules that could break unnoticed, found by the mutation tests: how fast the boy and a hunting shark move, that the boy fills his bucket at the right aquarium, where thieves flee to, that only red food keeps them away, that dead animals and chased thieves do nothing any more and take up no room, and that a saved egg keeps its place.
+
 ## [0.20.26] — 2026-12-25
 
 ### Fixed

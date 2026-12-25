@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { describe, expect, it } from 'vitest';
-import { MAX_QUEUE, STATIONS } from '../src/core/balance';
+import { BOY_RUN, BOY_SPEED, MAX_QUEUE, STATIONS, TANK_SPACING, WORK_SECONDS } from '../src/core/balance';
 import { foodOf, plan, requestTask, stepBoy } from '../src/core/boy';
 import type { GameEvent } from '../src/core/events';
 import { Game } from '../src/core/game';
@@ -31,6 +31,37 @@ describe('the boy', () => {
   it('feeds from where he stands when he is already at the tank', () => {
     expect(plan('treat', 2)).toEqual([{ x: 2, seconds: expect.any(Number) as number, carry: 'treat' }]);
     expect(plan('red', -20)[0].x).toBe(STATIONS.tankMinX);
+  });
+
+  it('carries what the task needs', () => {
+    const carried = (['feed', 'treat', 'red', 'blue', 'clean', 'shop'] as const).map((task) => plan(task, 0)[0].carry);
+    expect(carried).toEqual(['food', 'treat', 'red', 'blue', 'sponge', 'bag']);
+  });
+
+  it('fills the bucket at the tap of the right aquarium, then pours it in there', () => {
+    for (const tank of [0, 2])
+      expect(plan('water', 0, tank)).toEqual([
+        { x: STATIONS.tap + tank * TANK_SPACING, seconds: WORK_SECONDS.fetch, carry: 'bucket' },
+        { x: STATIONS.tankMaxX + tank * TANK_SPACING, seconds: WORK_SECONDS.pour, carry: 'bucket' },
+      ]);
+  });
+
+  it('walks at his own pace and runs when it is far', () => {
+    const after = (x: number, seconds: number): number => {
+      const boy = newBoy();
+      boy.x = x;
+      requestTask(boy, 'shop');
+      stepBoy(
+        boy,
+        seconds,
+        () => undefined,
+        () => true,
+      );
+      return x - boy.x;
+    };
+    expect(after(STATIONS.door + 10, 0.1)).toBeCloseTo(BOY_SPEED * 0.1);
+    expect(after(STATIONS.door + 10, 1)).toBeCloseTo(BOY_SPEED);
+    expect(after(STATIONS.door + BOY_RUN.distance + 10, 0.1)).toBeCloseTo(BOY_SPEED * BOY_RUN.factor * 0.1);
   });
 
   it('goes to the door to shop', () => {

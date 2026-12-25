@@ -7,6 +7,7 @@ import type { GameEvent } from '../src/core/events';
 import { Game } from '../src/core/game';
 import { createGame } from '../src/core/state';
 import { commandFor, HOTKEYS, keyFor } from '../src/logic/hotkeys';
+import { spawnThief } from '../src/core/crabs';
 import { spawnShark } from '../src/core/sharks';
 import { hintFor, hudModel } from '../src/logic/hud';
 import { CATALOGUES, language, languageFrom, setLanguage, t } from '../src/logic/i18n';
@@ -104,6 +105,14 @@ describe('hud', () => {
     expect(model.water).toBeCloseTo(1 - SAD_AT);
   });
 
+  it('does not worry about a hungry thief or an animal that has died', () => {
+    const { state } = new Game(createGame(1));
+    spawnThief(state);
+    const dead = spawnThief(state);
+    Object.assign(dead, { wild: false, mood: 'verySad', deadFor: 0 });
+    expect(hudModel(state).warnings).toEqual([]);
+  });
+
   it('has a hint for the events worth telling and none for the rest', () => {
     const events: GameEvent[] = [
       { type: 'hatched', id: 1, species: 'turtle' },
@@ -134,6 +143,9 @@ describe('hud', () => {
     expect(hintFor(events[12]!)?.text).toContain('blaues Haifutter geben');
     expect(hintFor(events[13]!)?.text).toContain('im Laden kaufen');
     expect(hintFor(events[16]!)?.text).toContain('Bauch nach oben');
+    expect(hintFor(events[4]!)?.text).toBe('Dafür ist kein Platz mehr im Aquarium.');
+    expect(hintFor({ type: 'full', item: 'tank' })?.text).toBe('Mehr Aquarien passen nicht ins Zimmer.');
+    expect(hintFor(events[9]!)?.tone).toBe('good');
     expect(hintFor({ type: 'thievesFled', count: 0 })).toBeNull();
     expect(hintFor({ type: 'allowance', coins: 1 })).toBeNull();
     expect(hintFor({ type: 'cleaned' })?.tone).toBe('good');

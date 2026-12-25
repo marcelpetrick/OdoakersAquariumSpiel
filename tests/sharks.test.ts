@@ -66,6 +66,18 @@ describe('sharks', () => {
     expect(game.state.animals.map((a) => a.id)).toEqual(others);
   });
 
+  it('chases its fish instead of being there at once', () => {
+    const { state } = hatched();
+    const shark = spawnShark(state);
+    const victim = state.animals.find((a) => a.species === 'fish')!;
+    shark.pos = { x: -5, y: 4, z: 0 };
+    victim.pos = { x: 5, y: 4, z: 0 };
+    shark.biteIn = 0;
+    stepSharks(state, 0.1, () => undefined);
+    expect(shark.pos.x).toBeCloseTo(-5 + SHARK.chaseSpeed * 0.1);
+    expect(state.animals).toContain(victim);
+  });
+
   it('swims away once there is no fish left', () => {
     const game = hatched();
     game.state.animals = game.state.animals.filter((a) => a.species !== 'fish');

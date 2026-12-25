@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { describe, expect, it } from 'vitest';
-import { CRAB_CLEAN_SECONDS, MAX_THIEVES, RED_CALM_SECONDS, TANK, TEMPER_SWITCH, THIEF_ARRIVAL } from '../src/core/balance';
+import { CRAB_CLEAN_SECONDS, MAX_THIEVES, RED_CALM_SECONDS, TANK, TEMPER_SWITCH, THIEF_ARRIVAL, THIEF_SPEED } from '../src/core/balance';
 import { chaseThieves, isWildThief, spawnThief, stepCrabs } from '../src/core/crabs';
+import { dropFood } from '../src/core/food';
 import type { GameEvent } from '../src/core/events';
 import { Game } from '../src/core/game';
 import { createGame, type GameState } from '../src/core/state';
-import { WALK_Y } from '../src/core/swim';
+import { speedOf, WALK_Y } from '../src/core/swim';
 
 function hatched(seed = 11): Game {
   const game = new Game(createGame(seed));
@@ -37,6 +38,10 @@ describe('crabs', () => {
     empty.eggs = [];
     stepCrabs(empty, THIEF_ARRIVAL.max + 1, () => undefined);
     expect(empty.animals).toEqual([]);
+  });
+
+  it('a wild thief scuttles at full speed', () => {
+    expect(speedOf(spawnThief(createGame(1)))).toBe(THIEF_SPEED);
   });
 
   it('thieves steal food meant for the others', () => {
@@ -82,12 +87,15 @@ describe('crabs', () => {
     expect(wild(game.state)).toEqual([]);
   });
 
-  it('thieves chased to the left leave to the left', () => {
+  it('thieves chased to the left leave to the left, the others to the right', () => {
     const state = createGame(1);
     const thief = spawnThief(state);
     thief.pos.x = -1;
+    const other = spawnThief(state);
+    other.pos.x = 1;
     chaseThieves(state, () => undefined);
     expect(thief.target.x).toBe(TANK.minX);
+    expect(other.target.x).toBe(TANK.maxX);
     const events: GameEvent[] = [];
     chaseThieves(state, (e) => events.push(e));
     expect(events).toContainEqual({ type: 'thievesFled', count: 0 });
@@ -103,6 +111,18 @@ describe('crabs', () => {
     game.feed('red');
     game.advance(0.1);
     expect(wild(game.state)).toEqual([]);
+  });
+
+  it('red food keeps thieves away from pets, other food does not', () => {
+    const arrivals = (kind: 'pellet' | 'red'): number => {
+      const { state } = hatched();
+      state.thiefIn = 0.05;
+      dropFood(state, kind, 0);
+      stepCrabs(state, 0.1, () => undefined);
+      return wild(state).length;
+    };
+    expect(arrivals('red')).toBe(0);
+    expect(arrivals('pellet')).toBe(1);
   });
 
   it('the own crab switches between nice and thief now and then', () => {
@@ -140,5 +160,11 @@ describe('crabs', () => {
     state.care.sand = 0.5;
     stepCrabs(state, CRAB_CLEAN_SECONDS / 4, () => undefined);
     expect(state.care.sand).toBeCloseTo(0.25);
+    // Once it has died it neither tidies nor changes its mind.
+    own.deadFor = 0;
+    own.temperIn = 1;
+    stepCrabs(state, CRAB_CLEAN_SECONDS / 4, () => undefined);
+    expect(state.care.sand).toBeCloseTo(0.25);
+    expect(own.temper).toBe('nice');
   });
 });
