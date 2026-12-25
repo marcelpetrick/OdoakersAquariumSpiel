@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.12] — 2026-12-25
+
+### Fixed
+
+- The README names the main image tag too, and the question catalogue shows the feed button's real symbol.
+
 ## [0.20.11] — 2026-12-25
 
 ### Added

@@ -88,7 +88,7 @@ einer Antwort gebaut wird. Einfach die Antwort dahinterschreiben – dann wird d
 ### Bedienung
 
 1. **Sollen die Knöpfe Text haben oder nur Bilder?**
-   _Annahme:_ Bild und kurzes Wort, zum Beispiel 🍤 „Füttern“.
+   _Annahme:_ Bild und kurzes Wort, zum Beispiel 🟤 „Füttern“.
 2. **Soll es Musik geben oder nur Geräusche?**
    _Annahme:_ Leise Blubber- und Klick-Geräusche, keine Dauermusik. Mit einem Knopf stumm schaltbar.
 3. **Soll man neu anfangen können?**

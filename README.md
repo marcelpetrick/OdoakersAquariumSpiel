@@ -143,7 +143,7 @@ docker build -t odoakers-aquarium .
 docker run --rm -p 8080:8080 odoakers-aquarium
 ```
 
-Images auf `ghcr.io/marcelpetrick/odoakersaquariumspiel`: `latest` (jeder Push auf `main`),
+Images auf `ghcr.io/marcelpetrick/odoakersaquariumspiel`: `latest` und `main` (jeder Push auf `main`),
 `sha-<commit>`, `X.Y.Z` und `X.Y` (Release-Tags).
 
 ## Architektur
