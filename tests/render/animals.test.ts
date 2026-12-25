@@ -248,6 +248,51 @@ describe('animals', () => {
     expect(mesh(view.root, 'eye').visibility).toBe(1);
   });
 
+  describe('share the balls of their eyes and cheeks', () => {
+    const face = (view: AnimalView): string[] => look(view.root).filter((line) => /^ *(eye|pupil|glint|cheek),/.test(line));
+    const visibilities = (view: AnimalView): number[] => [...new Set(view.root.getChildMeshes().map((m) => m.visibility))];
+
+    it.each<Species>(['fish', 'turtle', 'crab'])('a dying %s fades alone, with its whole face in place', (species) => {
+      const { kit, animal, view } = meet(species);
+      const friend = pet(species, { id: 2 });
+      const friendView = new AnimalView(kit, friend);
+      const both = (deadFor: number | null): void => {
+        animal.deadFor = deadFor;
+        view.update(animal, 0, 0);
+        friendView.update(friend, 0, 0);
+      };
+      both(null);
+      const before = face(view);
+      expect(before).toHaveLength(8);
+      both(0);
+      expect(face(view)).toEqual(before);
+      for (const part of [1, 2, 3, 4]) {
+        both((FADE_SECONDS * part) / 4);
+        expect(visibilities(view)).toEqual([1 - part / 4]);
+        expect(visibilities(friendView)).toEqual([1]);
+      }
+      view.dispose();
+      expect(face(friendView)).toEqual(before);
+      expect(visibilities(friendView)).toEqual([1]);
+    });
+
+    it('one that hatches while the last of its kind fades away gets a face of its own and keeps it', () => {
+      const { kit, animal, view } = meet('fish');
+      const fresh = face(view);
+      animal.deadFor = FADE_SECONDS / 2;
+      view.update(animal, 0, 0);
+      const young = pet('fish', { id: 2 });
+      const youngView = new AnimalView(kit, young);
+      youngView.update(young, 0, 0);
+      expect(visibilities(youngView)).toEqual([1]);
+      view.dispose();
+      expect(face(youngView)).toEqual(fresh);
+      youngView.dispose();
+      expect(kit.scene.meshes).toEqual([]);
+      expect(kit.scene.geometries).toEqual([]);
+    });
+  });
+
   it('leave nothing behind but the shared paint', () => {
     const { kit, view } = meet('fish');
     view.dispose();

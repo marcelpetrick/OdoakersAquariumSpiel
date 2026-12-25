@@ -124,6 +124,17 @@ describe('the shark', () => {
     expect(view.root.rotation.x).toBe(0);
   });
 
+  it('closes only its own eyes', () => {
+    const { kit, shark, view } = meet({ poisoned: DEAD });
+    const hunter = wildShark({ id: 2 });
+    const hunterView = new SharkView(kit, hunter);
+    view.update(shark, ROLLED, 0);
+    hunterView.update(hunter, ROLLED, 0);
+    const pupils = (it: SharkView) => parts(it.root, 'pupil').map((p) => xyz(p.scaling));
+    expect(pupils(view)).toEqual(Array(2).fill([1, 0.15, 1]));
+    expect(pupils(hunterView)).toEqual(Array(2).fill([1, 1, 1]));
+  });
+
   it('does not wiggle on devices that ask for less motion', () => {
     reduceMotion(true);
     const { shark, view } = meet();

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import { reduceMotion } from '../support/browser';
-import { look, material, newKit, painting, palette, xyz } from '../support/stage';
+import { look, material, newKit, painting, palette, part, xyz } from '../support/stage';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -103,6 +103,109 @@ describe('the building kit', () => {
         "  mouth, at 0 1 2, from -0.14 -0.821 -1.119 to 0.14 0.022 1.119, corners 91, in mouth",
       ]
     `);
+  });
+});
+
+describe('parts stamped from one mould', () => {
+  type Triple = [number, number, number];
+
+  /** Parts that differ in one thing each: name, width, height, depth, paint. */
+  const batch: [string, Triple, 'red' | 'blue'][] = [
+    ['ball', [1, 2, 3], 'red'],
+    ['bead', [1, 2, 3], 'red'],
+    ['ball', [4, 2, 3], 'red'],
+    ['ball', [1, 5, 3], 'red'],
+    ['ball', [1, 2, 6], 'red'],
+    ['ball', [1, 2, 3], 'blue'],
+  ];
+
+  function build(how: 'sphere' | 'stamp') {
+    const kit = newKit();
+    const root = new TransformNode('root', kit.scene);
+    const paint = { red: kit.mat('red', Color3.Red()), blue: kit.mat('blue', Color3.Blue()) };
+    // Every part twice, so the second one comes out of a mould that is already there.
+    for (const z of [0, 7]) batch.forEach(([name, size, color], x) => kit[how](name, root, size, [x, 1, z], paint[color]));
+    return { kit, root };
+  }
+
+  it('look exactly like parts made one by one', () => {
+    expect(look(build('stamp').root)).toEqual(look(build('sphere').root));
+  });
+
+  it('need one geometry for each kind, however many there are', () => {
+    expect(build('stamp').kit.scene.geometries).toHaveLength(batch.length);
+    expect(build('sphere').kit.scene.geometries).toHaveLength(batch.length * 2);
+  });
+
+  it('come from a mould that nobody sees or taps and that lights squeezed parts correctly', () => {
+    const kit = newKit();
+    const root = new TransformNode('root', kit.scene);
+    const eye = kit.stamp('eye', root, [1, 1, 1], [0, 0, 0], kit.mat('white', Color3.White()));
+    const mould = eye.sourceMesh;
+    expect([mould.isVisible, mould.isPickable, mould.parent]).toEqual([false, false, null]);
+    // A closed eye is a squeezed ball. The mould decides for all its parts whether the shader corrects their normals.
+    mould.computeWorldMatrix(true);
+    expect(mould.nonUniformScaling).toBe(true);
+    expect(xyz(eye.scaling)).toEqual([1, 1, 1]);
+  });
+
+  it('take the mould with them when the last one goes, and a new one can follow', () => {
+    const kit = newKit();
+    const root = new TransformNode('root', kit.scene);
+    const stamp = () => kit.stamp('ball', root, [1, 1, 1], [0, 0, 0], kit.mat('red', Color3.Red()));
+    for (let round = 0; round < 3; round++) {
+      const [first, second] = [stamp(), stamp()];
+      expect(first.sourceMesh).toBe(second.sourceMesh);
+      first.dispose();
+      expect(second.sourceMesh.isDisposed()).toBe(false);
+      expect(kit.scene.geometries).toHaveLength(1);
+      second.dispose();
+      expect(kit.scene.meshes).toEqual([]);
+      expect(kit.scene.geometries).toEqual([]);
+    }
+  });
+
+  it('keep their place, turn, size, paint and children when they are separated', () => {
+    const kit = newKit();
+    const root = new TransformNode('root', kit.scene);
+    const paint = kit.mat('red', Color3.Red());
+    const outer = kit.stamp('outer', root, [1, 2, 3], [1, 2, 3], paint);
+    outer.rotation.set(0.1, 0.2, 0.3);
+    outer.scaling.set(1, 0.15, 2);
+    const inner = kit.stamp('inner', outer, [0.5, 0.5, 0.5], [0, 1, 0], paint);
+    const plain = kit.sphere('plain', inner, [0.1, 0.1, 0.1], [0, 0, 1], paint);
+    const node = new TransformNode('node', kit.scene);
+    node.parent = outer;
+    const before = look(root).sort();
+    const place = [...plain.computeWorldMatrix(true).asArray()];
+
+    kit.separate(root);
+    expect(look(root).sort()).toEqual(before);
+    expect([...plain.computeWorldMatrix(true).asArray()]).toEqual(place.map((n) => expect.closeTo(n, 5) as number));
+    expect(plain.parent).toBe(part(root, 'inner'));
+    expect(part(root, 'inner').parent).toBe(part(root, 'outer'));
+    expect(node.parent).toBe(part(root, 'outer'));
+    expect([outer.isDisposed(), inner.isDisposed(), plain.isDisposed()]).toEqual([true, true, false]);
+    // Three balls and no mould are left.
+    expect(kit.scene.meshes).toHaveLength(3);
+
+    // Doing it again changes nothing.
+    const own = root.getChildMeshes();
+    kit.separate(root);
+    expect(root.getChildMeshes()).toEqual(own);
+    root.dispose();
+    expect(kit.scene.meshes).toEqual([]);
+    expect(kit.scene.geometries).toEqual([]);
+  });
+
+  it('fade alone once they are separated', () => {
+    const kit = newKit();
+    const [one, other] = [new TransformNode('one', kit.scene), new TransformNode('other', kit.scene)];
+    for (const root of [one, other]) kit.eyes(root, [0, 0, 0], 1, 1);
+    kit.separate(one);
+    for (const mesh of one.getChildMeshes()) mesh.visibility = 0.25;
+    expect(one.getChildMeshes().map((m) => [m.isVisible, m.visibility])).toEqual(Array(6).fill([true, 0.25]));
+    expect(other.getChildMeshes().map((m) => [m.isVisible, m.visibility])).toEqual(Array(6).fill([true, 1]));
   });
 });
 

@@ -6,11 +6,14 @@ import { reduceMotion } from '../support/browser';
 import { xyz } from '../support/stage';
 import { decoration, egg, pet, piece, wildShark } from '../support/pets';
 import { TestEngine } from '../support/engine';
+import type { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh';
+import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import type { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Game } from '../../src/core/game';
-import { createGame } from '../../src/core/state';
+import { MAX_PETS, MAX_TANKS } from '../../src/core/balance';
+import { createGame, type Species } from '../../src/core/state';
 import { World } from '../../src/render/world';
 
 vi.mock('@babylonjs/core/Engines/engine', async () => ({ Engine: (await import('../support/engine')).TestEngine }));
@@ -190,6 +193,90 @@ describe('the 3D world', () => {
     game.show(2);
     world.render(game.state, 0.01);
     expect(world.lookingAt).toBe(64);
+  });
+
+  describe('stays light', () => {
+    const KINDS: Species[] = ['fish', 'turtle', 'crab'];
+    const SMALL_PARTS = ['eye', 'pupil', 'glint', 'cheek', 'pebble', 'bubble'];
+
+    /** Puts `each` animals of every kind and a shark into every aquarium; ids never repeat. */
+    function populate(game: Game, each: number, more: Parameters<typeof pet>[1] = {}): void {
+      for (const tank of game.state.tanks) {
+        tank.eggs = [];
+        tank.animals = KINDS.flatMap((species) => Array.from({ length: each }, () => pet(species, { id: game.state.nextId++, ...more })));
+        tank.sharks = [wildShark({ id: game.state.nextId++ })];
+      }
+    }
+
+    function clear(game: Game): void {
+      for (const tank of game.state.tanks) Object.assign(tank, { eggs: [], animals: [], sharks: [] });
+    }
+
+    const nodes = ({ scene }: World) => ({
+      meshes: scene.meshes.map((m) => m.name).sort(),
+      nodes: scene.transformNodes.map((n) => n.name).sort(),
+      geometries: scene.geometries.length,
+    });
+
+    it('a full game with three aquariums needs no more shapes for its small balls than a small one', () => {
+      const shapes = (game: Game, each: number) => {
+        const world = new World(stage());
+        populate(game, each);
+        world.render(game.state, 0.1);
+        const balls = world.scene.meshes.filter((m) => SMALL_PARTS.includes(m.name));
+        return { balls: balls.length, shapes: new Set(balls.map((m) => (m as Mesh | InstancedMesh).geometry)).size };
+      };
+      const small = shapes(new Game(createGame(1)), 1);
+      const full = shapes(rich(), MAX_PETS / KINDS.length);
+      // The boy's eyes, three animals, a shark, 26 pebbles and 10 bubbles; then the same for three full aquariums.
+      expect(small.balls).toBe(6 + 3 * 8 + 6 + 36);
+      expect(full.balls).toBe(6 + MAX_TANKS * (MAX_PETS * 8 + 6 + 36));
+      expect(full.shapes).toBe(small.shapes);
+    });
+
+    it('nothing stays behind of animals and sharks that hatched, were sold, died and were bought again', () => {
+      const world = new World(stage());
+      const game = rich();
+      clear(game);
+      world.render(game.state, 0.1);
+      const empty = nodes(world);
+      let paints = 0;
+      for (let round = 0; round < 5; round++) {
+        populate(game, 2);
+        world.render(game.state, 0.1);
+        // Some are sold, the rest dies, and new ones come while they fade.
+        for (const tank of game.state.tanks) {
+          tank.animals.splice(0, 2);
+          for (const animal of tank.animals) animal.deadFor = 1;
+        }
+        world.render(game.state, 0.1);
+        for (const tank of game.state.tanks) tank.animals.push(pet('fish', { id: game.state.nextId++ }));
+        world.render(game.state, 0.1);
+        clear(game);
+        world.render(game.state, 0.1);
+        expect(nodes(world)).toEqual(empty);
+        paints ||= world.scene.materials.length;
+        expect(world.scene.materials).toHaveLength(paints);
+      }
+    });
+
+    it('nothing stays behind of aquariums, and the boy keeps his eyes', () => {
+      const world = new World(stage());
+      const one = new Game(createGame(1));
+      world.render(one.state, 0.1);
+      world.reset();
+      const room = nodes(world);
+      expect(room.meshes.filter((name) => name === 'eye')).toHaveLength(2);
+      for (let round = 0; round < 3; round++) {
+        const game = rich();
+        populate(game, 2);
+        world.render(game.state, 0.1);
+        populate(game, 1, { deadFor: 1 });
+        world.render(game.state, 0.1);
+        world.reset();
+        expect(nodes(world)).toEqual(room);
+      }
+    });
   });
 
   it('forgets the aquariums of the old game when a new one starts', () => {

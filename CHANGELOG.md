@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.24] — 2026-12-25
+
+### Added
+
+- Tests for the shared shapes: a full game with three aquariums needs no more of them than a small one, nothing stays behind when animals, sharks and aquariums go, and a dying animal fades alone.
+
 ## [0.20.23] — 2026-12-25
 
 ### Changed
