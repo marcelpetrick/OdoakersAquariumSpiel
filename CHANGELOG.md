@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.26] — 2026-12-25
+
+### Fixed
+
+- The tests that look for leftovers of animals and aquariums build less, so they no longer run out of time on a busy machine.
+
 ## [0.20.25] — 2026-12-25
 
 ### Added

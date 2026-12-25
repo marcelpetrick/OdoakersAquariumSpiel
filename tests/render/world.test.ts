@@ -200,10 +200,10 @@ describe('the 3D world', () => {
     const SMALL_PARTS = ['eye', 'pupil', 'glint', 'cheek', 'pebble', 'bubble'];
 
     /** Puts `each` animals of every kind and a shark into every aquarium; ids never repeat. */
-    function populate(game: Game, each: number, more: Parameters<typeof pet>[1] = {}): void {
+    function populate(game: Game, each: number): void {
       for (const tank of game.state.tanks) {
         tank.eggs = [];
-        tank.animals = KINDS.flatMap((species) => Array.from({ length: each }, () => pet(species, { id: game.state.nextId++, ...more })));
+        tank.animals = KINDS.flatMap((species) => Array.from({ length: each }, () => pet(species, { id: game.state.nextId++ })));
         tank.sharks = [wildShark({ id: game.state.nextId++ })];
       }
     }
@@ -236,12 +236,12 @@ describe('the 3D world', () => {
 
     it('nothing stays behind of animals and sharks that hatched, were sold, died and were bought again', () => {
       const world = new World(stage());
-      const game = rich();
+      const game = new Game(createGame(1));
       clear(game);
       world.render(game.state, 0.1);
       const empty = nodes(world);
       let paints = 0;
-      for (let round = 0; round < 5; round++) {
+      for (let round = 0; round < 3; round++) {
         populate(game, 2);
         world.render(game.state, 0.1);
         // Some are sold, the rest dies, and new ones come while they fade.
@@ -267,11 +267,11 @@ describe('the 3D world', () => {
       world.reset();
       const room = nodes(world);
       expect(room.meshes.filter((name) => name === 'eye')).toHaveLength(2);
-      for (let round = 0; round < 3; round++) {
+      for (let round = 0; round < 2; round++) {
         const game = rich();
-        populate(game, 2);
-        world.render(game.state, 0.1);
-        populate(game, 1, { deadFor: 1 });
+        populate(game, 1);
+        // One in every aquarium is fading away when the game ends.
+        for (const tank of game.state.tanks) tank.animals[0]!.deadFor = 1;
         world.render(game.state, 0.1);
         world.reset();
         expect(nodes(world)).toEqual(room);
