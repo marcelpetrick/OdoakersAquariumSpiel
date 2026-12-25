@@ -48,7 +48,7 @@ Ein niedliches 3D-Aquarium-Spiel für Kinder – im Browser, auf Computer, Table
 
 Direkt und ohne Installation: **[Odoakers Aquarium auf GitHub Pages spielen](https://marcelpetrick.github.io/OdoakersAquariumSpiel/)**
 
-Alternativ als lokaler Container:
+Alternativ als lokaler Container (das Laden braucht zurzeit eine [Anmeldung](#docker)):
 
 ```bash
 docker run --rm -p 8080:8080 ghcr.io/marcelpetrick/odoakersaquariumspiel:latest   # dann http://localhost:8080
@@ -168,7 +168,8 @@ docker run --rm -p 8080:8080 odoakers-aquarium
 ```
 
 Images auf `ghcr.io/marcelpetrick/odoakersaquariumspiel`: `latest` und `main` (jeder Push auf `main`),
-`sha-<commit>`, `X.Y.Z` und `X.Y` (Release-Tags).
+`sha-<commit>`, `X.Y.Z` und `X.Y` (Release-Tags). Das Paket ist zurzeit nicht öffentlich: Vor dem Laden ist
+`docker login ghcr.io` mit einem Token nötig, das `read:packages` darf. Ohne Token das Image wie oben selbst bauen.
 
 ## Architektur
 

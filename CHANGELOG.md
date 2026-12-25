@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.29] — 2026-12-25
+
+### Changed
+
+- Summary of this release (everything since 0.20.6): the game itself plays as before, and existing saves keep working.
+- The game needs about a third less memory in a full aquarium: 50 MB instead of 73 MB, because eyes, cheeks, pebbles and bubbles share their shapes. It also draws with a third fewer calls; the time per picture stays about the same.
+- Babylon.js 9.40.0, and all tools, GitHub Actions and Docker base images are up to date. Updates that have to wait are listed in docs/maintenance-deferrals.md.
+- The coverage gate of 99 % and a new mutation gate of 80 % now cover all of src/; the README shows the measured values.
+- The browser tests no longer depend on the speed of the machine.
+- The README says that loading the Docker image from ghcr.io needs a login at present.
+
 ## [0.20.28] — 2026-12-25
 
 ### Fixed
