@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.8] — 2026-12-25
+
+### Added
+
+- Tests for the 3D views, the interface, the sounds, the frame loop and the start page, running on happy-dom, Babylon's NullEngine and a recording canvas and Web Audio (tests/support). Snapshots pin how every animal, decoration and room part looks: its place, size, colour and painting.
+
 ## [0.20.7] — 2026-12-25
 
 ### Changed

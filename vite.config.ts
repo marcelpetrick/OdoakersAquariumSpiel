@@ -13,6 +13,8 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // Loading Babylon.js takes seconds on a busy machine; no test waits for real time to pass.
+    testTimeout: 30_000,
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'text', 'html', 'lcov', 'json-summary'],

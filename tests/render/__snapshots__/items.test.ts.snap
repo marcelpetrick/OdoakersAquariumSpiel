@@ -1,0 +1,305 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`decorations > the castle (1) is made of these pieces 1`] = `
+[
+  "castle-wall: corners 216, from -0.95 0 -0.6 to 0.95 1.75 0.6, centre 0 1.523 0, spread 0.597 0.39 0.521",
+  "castle-tower: corners 450, from -1.567 0 -0.467 to 1.567 2.71 0.467, centre 0.011 2.198 0.012, spread 1.071 0.86 0.282",
+  "castle-roof-pink: corners 108, from -1.625 2.6 -0.525 to 1.625 3.7 0.525, centre 0.019 3.15 0, spread 1.132 0.55 0.247",
+  "castle-roof-blue: corners 54, from -0.475 2.445 -0.375 to 0.475 3.495 0.575, centre 0.018 2.97 0.1, spread 0.241 0.525 0.224",
+  "castle-flag: corners 48, from -1.09 3.95 -0.015 to 1.45 4.15 0.015, centre 0.18 4.05 0, spread 1.113 0.1 0.015",
+  "castle-pole: corners 60, from -1.12 3.625 -0.017 to 1.12 4.175 0.017, centre 0.003 3.9 0, spread 1.1 0.275 0.013",
+  "castle-window: corners 304, from -1.2 0.92 -0.63 to 1.2 2.15 -0.23, centre 0.005 1.532 -0.49, spread 0.824 0.388 0.114",
+  "castle-door: corners 94, from -0.28 0 -0.64 to 0.28 0.8 -0.56, centre 0.012 0.454 -0.6, spread 0.223 0.238 0.04",
+  "gold-shiny: corners 435, from 0.1 0.26 -0.7 to 0.18 0.34 -0.62, centre 0.141 0.3 -0.66, spread 0.02 0.029 0.019",
+]
+`;
+
+exports[`decorations > the castle (1) is made of these pieces 2`] = `
+[
+  "castle-wall: #ffffff, glow #4d4d4d, shine #1a1a1a 64, texture castle-wall-tex 128x128 x1 y1",
+  "castle-tower: #ffffff, glow #4d4d4d, shine #1a1a1a 64, texture castle-tower-tex 128x128 x1 y1",
+  "castle-roof-pink: #ff6fa8, glow #401c2a, shine #262626 64",
+  "castle-roof-blue: #5aa9ff, glow #172a40, shine #262626 64",
+  "castle-flag: #ffd23f, glow #594a16, shine #262626 64",
+  "castle-pole: #ffffff, glow #666666, shine #262626 64",
+  "castle-window: #ffd23f, glow #b3932c, shine #262626 64",
+  "castle-door: #c98f5a, glow #281d12, shine #262626 64",
+  "gold-shiny: #f5c542, glow #564517, shine #cccccc 24",
+  "decor-bubble: #dff6ff, glow #707b80, shine #ffffff 64, alpha 0.45",
+]
+`;
+
+exports[`decorations > the castle is built from painted bricks in two shades 1`] = `
+[
+  "fillStyle = #cfc6f2",
+  "fillRect(0, 0, 128, 128)",
+  "fillStyle = #ece6ff",
+  "fillRect(-39.667, 3, 36.667, 15.333)",
+  "fillRect(3, 3, 36.667, 15.333)",
+  "fillRect(45.667, 3, 36.667, 15.333)",
+  "fillRect(88.333, 3, 36.667, 15.333)",
+  "fillRect(-18.333, 24.333, 36.667, 15.333)",
+  "fillRect(24.333, 24.333, 36.667, 15.333)",
+  "fillRect(67, 24.333, 36.667, 15.333)",
+  "fillRect(109.667, 24.333, 36.667, 15.333)",
+  "fillRect(-39.667, 45.667, 36.667, 15.333)",
+  "fillRect(3, 45.667, 36.667, 15.333)",
+  "fillRect(45.667, 45.667, 36.667, 15.333)",
+  "fillRect(88.333, 45.667, 36.667, 15.333)",
+  "fillRect(-18.333, 67, 36.667, 15.333)",
+  "fillRect(24.333, 67, 36.667, 15.333)",
+  "fillRect(67, 67, 36.667, 15.333)",
+  "fillRect(109.667, 67, 36.667, 15.333)",
+  "fillRect(-39.667, 88.333, 36.667, 15.333)",
+  "fillRect(3, 88.333, 36.667, 15.333)",
+  "fillRect(45.667, 88.333, 36.667, 15.333)",
+  "fillRect(88.333, 88.333, 36.667, 15.333)",
+  "fillRect(-18.333, 109.667, 36.667, 15.333)",
+  "fillRect(24.333, 109.667, 36.667, 15.333)",
+  "fillRect(67, 109.667, 36.667, 15.333)",
+  "fillRect(109.667, 109.667, 36.667, 15.333)",
+]
+`;
+
+exports[`decorations > the castle is built from painted bricks in two shades 2`] = `
+[
+  "fillStyle = #b3a7e6",
+  "fillRect(0, 0, 128, 128)",
+  "fillStyle = #d4cbf5",
+  "fillRect(-39.667, 3, 36.667, 15.333)",
+  "fillRect(3, 3, 36.667, 15.333)",
+  "fillRect(45.667, 3, 36.667, 15.333)",
+  "fillRect(88.333, 3, 36.667, 15.333)",
+  "fillRect(-18.333, 24.333, 36.667, 15.333)",
+  "fillRect(24.333, 24.333, 36.667, 15.333)",
+  "fillRect(67, 24.333, 36.667, 15.333)",
+  "fillRect(109.667, 24.333, 36.667, 15.333)",
+  "fillRect(-39.667, 45.667, 36.667, 15.333)",
+  "fillRect(3, 45.667, 36.667, 15.333)",
+  "fillRect(45.667, 45.667, 36.667, 15.333)",
+  "fillRect(88.333, 45.667, 36.667, 15.333)",
+  "fillRect(-18.333, 67, 36.667, 15.333)",
+  "fillRect(24.333, 67, 36.667, 15.333)",
+  "fillRect(67, 67, 36.667, 15.333)",
+  "fillRect(109.667, 67, 36.667, 15.333)",
+  "fillRect(-39.667, 88.333, 36.667, 15.333)",
+  "fillRect(3, 88.333, 36.667, 15.333)",
+  "fillRect(45.667, 88.333, 36.667, 15.333)",
+  "fillRect(88.333, 88.333, 36.667, 15.333)",
+  "fillRect(-18.333, 109.667, 36.667, 15.333)",
+  "fillRect(24.333, 109.667, 36.667, 15.333)",
+  "fillRect(67, 109.667, 36.667, 15.333)",
+  "fillRect(109.667, 109.667, 36.667, 15.333)",
+]
+`;
+
+exports[`decorations > the chest (1) is made of these pieces 1`] = `
+[
+  "chest-wood: corners 102, from -0.65 0 -0.425 to 0.65 1.472 0.575, centre 0 0.993 0.24, spread 0.65 0.453 0.321",
+  "coin-gold: corners 1143, from -0.74 -0.005 -0.82 to 0.74 1.492 0.595, centre 0.045 0.688 -0.072, spread 0.387 0.386 0.341",
+  "keyhole: corners 435, from -0.03 0.53 -0.5 to 0.03 0.59 -0.46, centre 0.001 0.56 -0.48, spread 0.015 0.022 0.009",
+  "ruby: corners 435, from 0.22 0.78 -0.03 to 0.38 0.94 0.13, centre 0.302 0.86 0.05, spread 0.039 0.058 0.038",
+  "sapphire: corners 435, from -0.22 0.81 -0.29 to -0.08 0.95 -0.15, centre -0.149 0.88 -0.22, spread 0.034 0.051 0.033",
+]
+`;
+
+exports[`decorations > the chest (1) is made of these pieces 2`] = `
+[
+  "chest-wood: #b8692f, glow #371f0e, shine #262626 64",
+  "coin-gold: #ffa51f, glow #734a0e, shine #e6e6e6 24",
+  "keyhole: #1b1b24, glow #000000, shine #262626 64",
+  "ruby: #ff2d2d, glow #661212, shine #ffffff 48",
+  "sapphire: #5aa9ff, glow #244466, shine #ffffff 48",
+  "glint: #ffffff, glow #ffffff, shine #262626 64",
+]
+`;
+
+exports[`decorations > the plant (0) is made of these pieces 1`] = `
+[
+  "plant-green-0: corners 870, from -0.837 0 -0.379 to 0.518 2.203 0.08, centre -0.083 0.868 -0.103, spread 0.43 0.697 0.136",
+  "plant-green-1: corners 870, from -0.327 0 -0.908 to 0.583 2.042 0.626, centre 0.094 0.962 -0.078, spread 0.262 0.707 0.497",
+  "plant-green-2: corners 930, from -0.563 -0.009 -0.392 to 0.415 2.076 0.842, centre 0.041 0.814 0.107, spread 0.21 0.617 0.4",
+  "plant-green-3: corners 435, from -0.508 0 0.016 to -0.052 1.435 0.226, centre -0.276 0.718 0.121, spread 0.137 0.524 0.063",
+  "blossom-0: corners 2610, from -0.654 1.137 -0.446 to 0.665 2.408 0.179, centre 0.209 1.978 -0.3, spread 0.362 0.344 0.173",
+  "blossom-heart: corners 435, from 0.258 2.013 -0.485 to 0.457 2.211 -0.345, centre 0.359 2.112 -0.415, spread 0.05 0.072 0.034",
+]
+`;
+
+exports[`decorations > the plant (0) is made of these pieces 2`] = `
+[
+  "plant-green-0: #2fbf5f, glow #0c3018, shine #262626 64",
+  "plant-green-1: #63d46b, glow #19351b, shine #262626 64",
+  "plant-green-2: #1f9e4a, glow #082813, shine #262626 64",
+  "plant-green-3: #9be07a, glow #27381f, shine #262626 64",
+  "blossom-0: #ff8fc8, glow #593246, shine #262626 64",
+  "blossom-heart: #ffd23f, glow #735f1c, shine #262626 64",
+]
+`;
+
+exports[`decorations > the plant (1) is made of these pieces 1`] = `
+[
+  "plant-green-0: corners 870, from -0.249 0 -0.851 to 0.353 2.202 0.362, centre 0.051 0.868 -0.131, spread 0.149 0.697 0.404",
+  "plant-green-1: corners 870, from -0.368 0 -0.656 to 0.725 2.041 0.761, centre 0.12 0.963 0.034, spread 0.329 0.707 0.457",
+  "plant-green-2: corners 930, from -0.875 -0.009 -0.38 to 0.576 2.076 0.302, centre -0.076 0.815 0.082, spread 0.456 0.617 0.113",
+  "plant-green-3: corners 435, from -0.488 0 -0.26 to -0.041 1.435 -0.031, centre -0.261 0.718 -0.146, spread 0.132 0.524 0.071",
+  "blossom-1: corners 2610, from -0.654 1.137 -0.446 to 0.665 2.408 0.179, centre 0.209 1.978 -0.3, spread 0.362 0.344 0.173",
+  "blossom-heart: corners 435, from 0.258 2.013 -0.485 to 0.457 2.211 -0.345, centre 0.359 2.112 -0.415, spread 0.05 0.072 0.034",
+]
+`;
+
+exports[`decorations > the plant (1) is made of these pieces 2`] = `
+[
+  "plant-green-0: #2fbf5f, glow #0c3018, shine #262626 64",
+  "plant-green-1: #63d46b, glow #19351b, shine #262626 64",
+  "plant-green-2: #1f9e4a, glow #082813, shine #262626 64",
+  "plant-green-3: #9be07a, glow #27381f, shine #262626 64",
+  "blossom-1: #b98cff, glow #413159, shine #262626 64",
+  "blossom-heart: #ffd23f, glow #735f1c, shine #262626 64",
+]
+`;
+
+exports[`decorations > the plant (2) is made of these pieces 1`] = `
+[
+  "plant-green-0: corners 870, from -0.31 0 -0.545 to 0.729 2.203 0.388, centre 0.142 0.868 -0.033, spread 0.312 0.697 0.305",
+  "plant-green-1: corners 870, from -0.844 0 -0.009 to 0.971 2.041 0.22, centre 0.038 0.962 0.105, spread 0.579 0.707 0.069",
+  "plant-green-2: corners 930, from -0.756 -0.009 -0.518 to 0.386 2.076 0.444, centre -0.125 0.815 -0.018, spread 0.335 0.617 0.306",
+  "plant-green-3: corners 435, from -0.186 0 -0.459 to 0.174 1.435 -0.102, centre -0.002 0.717 -0.28, spread 0.088 0.524 0.123",
+  "blossom-2: corners 2610, from -0.654 1.137 -0.446 to 0.665 2.408 0.179, centre 0.209 1.978 -0.3, spread 0.362 0.344 0.173",
+  "blossom-heart: corners 435, from 0.258 2.013 -0.485 to 0.457 2.211 -0.345, centre 0.359 2.112 -0.415, spread 0.05 0.072 0.034",
+]
+`;
+
+exports[`decorations > the plant (2) is made of these pieces 2`] = `
+[
+  "plant-green-0: #2fbf5f, glow #0c3018, shine #262626 64",
+  "plant-green-1: #63d46b, glow #19351b, shine #262626 64",
+  "plant-green-2: #1f9e4a, glow #082813, shine #262626 64",
+  "plant-green-3: #9be07a, glow #27381f, shine #262626 64",
+  "blossom-2: #ff6f61, glow #592722, shine #262626 64",
+  "blossom-heart: #ffd23f, glow #735f1c, shine #262626 64",
+]
+`;
+
+exports[`decorations > the rock (1) is made of these pieces 1`] = `
+[
+  "boulder: corners 435, from -0.75 -0.205 -0.55 to 0.75 0.845 0.65, centre 0.015 0.32 0.05, spread 0.368 0.383 0.285",
+  "rock-dark: corners 435, from 0.35 -0.17 -0.15 to 1.25 0.53 0.65, centre 0.809 0.18 0.25, spread 0.221 0.256 0.19",
+  "moss: corners 1305, from -0.53 0.41 -0.18 to 1.05 0.93 0.47, centre 0.302 0.68 0.147, spread 0.443 0.152 0.159",
+  "pebble-sand: corners 435, from -1.03 -0.05 -0.45 to -0.67 0.17 -0.15, centre -0.846 0.06 -0.3, spread 0.088 0.08 0.071",
+  "pebble-lilac: corners 435, from 0.2 -0.05 -0.75 to 0.5 0.15 -0.49, centre 0.353 0.05 -0.62, spread 0.074 0.073 0.062",
+  "starfish: corners 2610, from -0.588 0.312 -0.678 to 0.01 0.772 -0.282, centre -0.3 0.52 -0.48, spread 0.108 0.087 0.072",
+]
+`;
+
+exports[`decorations > the rock (1) is made of these pieces 2`] = `
+[
+  "boulder: #9aa3b5, glow #17181b, shine #262626 64",
+  "rock-dark: #7d8597, glow #0f1012, shine #262626 64",
+  "moss: #7fcf6a, glow #20341b, shine #262626 64",
+  "pebble-sand: #e8c9a0, glow #2e2820, shine #262626 64",
+  "pebble-lilac: #b9b3d6, glow #25242b, shine #262626 64",
+  "starfish: #ff9a4a, glow #4d2e16, shine #262626 64",
+]
+`;
+
+exports[`decorations > the shell (0) is made of these pieces 1`] = `
+[
+  "shell-0: corners 1479, from -0.589 -0.034 -0.285 to 0.589 0.874 0.58, centre 0.001 0.345 0.326, spread 0.205 0.261 0.193",
+  "shell-inside: corners 1044, from -0.589 -0.004 -0.285 to 0.589 0.848 0.496, centre 0 0.367 0.249, spread 0.239 0.283 0.187",
+  "pearl: corners 435, from -0.17 0.03 -0.17 to 0.17 0.37 0.17, centre 0.003 0.2 0, spread 0.083 0.124 0.081",
+]
+`;
+
+exports[`decorations > the shell (0) is made of these pieces 2`] = `
+[
+  "shell-0: #ff7fb0, glow #4d2635, shine #404040 16",
+  "shell-inside: #ffc4dc, glow #59454d, shine #e6e6e6 48",
+  "pearl: #fbf4ff, glow #585559, shine #ffffff 64",
+]
+`;
+
+exports[`decorations > the shell (1) is made of these pieces 1`] = `
+[
+  "shell-1: corners 1479, from -0.589 -0.034 -0.285 to 0.589 0.874 0.58, centre 0.001 0.345 0.326, spread 0.205 0.261 0.193",
+  "shell-inside: corners 1044, from -0.589 -0.004 -0.285 to 0.589 0.848 0.496, centre 0 0.367 0.249, spread 0.239 0.283 0.187",
+  "pearl: corners 435, from -0.17 0.03 -0.17 to 0.17 0.37 0.17, centre 0.003 0.2 0, spread 0.083 0.124 0.081",
+]
+`;
+
+exports[`decorations > the shell (1) is made of these pieces 2`] = `
+[
+  "shell-1: #ffa066, glow #4d301f, shine #404040 16",
+  "shell-inside: #ffc4dc, glow #59454d, shine #e6e6e6 48",
+  "pearl: #fbf4ff, glow #585559, shine #ffffff 64",
+]
+`;
+
+exports[`decorations > the treasure chest glints now and then 1`] = `
+[
+  "glint: corners 1305, from -0.275 -0.275 -0.02 to 0.275 0.275 0.02, centre 0.002 0 0, spread 0.08 0.119 0.007",
+]
+`;
+
+exports[`decorations > three bubbles rise from the castle, grow, and pop at the top 1`] = `
+[
+  "decor-bubble: corners 435, from -0.09 -0.09 -0.09 to 0.09 0.09 0.09, centre 0.002 0 0, spread 0.044 0.066 0.043",
+]
+`;
+
+exports[`decorations > three bubbles rise from the castle, grow, and pop at the top 2`] = `
+[
+  "decor-bubble: #dff6ff, glow #707b80, shine #ffffff 64, alpha 0.45",
+]
+`;
+
+exports[`food > blue has its own shape and colour 1`] = `
+[
+  "food-1, at 1 5 -1, turned 0 1 0",
+  "  blue, at 0 0 0, from -0.2 -0.2 -0.2 to 0.2 0.2 0.2, corners 435, in blue-food",
+]
+`;
+
+exports[`food > blue has its own shape and colour 2`] = `
+[
+  "blue-food: #2f7dff, glow #183f80, shine #262626 64",
+]
+`;
+
+exports[`food > pellet has its own shape and colour 1`] = `
+[
+  "food-1, at 1 5 -1, turned 0 1 0",
+  "  pellet, at 0 0 0, from -0.12 -0.12 -0.12 to 0.12 0.12 0.12, corners 435, in pellet",
+]
+`;
+
+exports[`food > pellet has its own shape and colour 2`] = `
+[
+  "pellet: #8c5a2b, glow #2a1b0d, shine #262626 64",
+]
+`;
+
+exports[`food > red has its own shape and colour 1`] = `
+[
+  "food-1, at 1 5 -1, turned 0 1 0",
+  "  red, at 0 0 0, from -0.2 -0.2 -0.2 to 0.2 0.2 0.2, corners 435, in red-food",
+]
+`;
+
+exports[`food > red has its own shape and colour 2`] = `
+[
+  "red-food: #ff2d2d, glow #801717, shine #262626 64",
+]
+`;
+
+exports[`food > treat has its own shape and colour 1`] = `
+[
+  "food-1, at 1 5 -1, turned 0 1 0",
+  "  treat, at 0 0 0, turned 0 0 1.571, from -0.09 -0.5 -0.09 to 0.09 0.5 0.09, corners 70, in treat",
+]
+`;
+
+exports[`food > treat has its own shape and colour 2`] = `
+[
+  "treat: #e0863a, glow #432811, shine #262626 64",
+]
+`;

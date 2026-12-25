@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the shark > is grey-blue with a white belly, fins, big eyes and a toothy grin 1`] = `
+[
+  "shark-1, at 0 7 0",
+  "  body, at 0 0 0",
+  "    body, at 0 0 0, from -1.5 -0.6 -0.55 to 1.5 0.6 0.55, corners 435, in shark-1",
+  "    belly, at 0.1 -0.25 0, from -1.25 -0.35 -0.475 to 1.25 0.35 0.475, corners 435, in shark-belly",
+  "    back-fin, at -0.1 0.85 0, turned 0 0 -0.4, scaled 1 1 0.25, from -0.275 -0.55 -0.476 to 0.55 0.55 0.476, corners 18, in shark-1",
+  "    flipper, at 0.2 -0.4 -0.55, turned -0.5 0 0, from -0.4 -0.06 -0.2 to 0.4 0.06 0.2, corners 435, in shark-1",
+  "    flipper, at 0.2 -0.4 0.55, turned 0.5 0 0, from -0.4 -0.06 -0.2 to 0.4 0.06 0.2, corners 435, in shark-1",
+  "    tail, at -1.4 0 0",
+  "      tail-lobe, at -0.3 -0.3 0, turned 0 0 -0.9, from -0.45 -0.15 -0.06 to 0.45 0.15 0.06, corners 435, in shark-1",
+  "      tail-lobe, at -0.3 0.3 0, turned 0 0 0.9, from -0.45 -0.15 -0.06 to 0.45 0.15 0.06, corners 435, in shark-1",
+  "    eye, at 0.95 0.22 -0.36, from -0.16 -0.16 -0.16 to 0.16 0.16 0.16, corners 435, in eye-white",
+  "      pupil, at 0.064 0 -0.07, from -0.088 -0.088 -0.088 to 0.088 0.088 0.088, corners 435, in eye-black",
+  "        glint, at 0.058 0.038 0, from -0.029 -0.029 -0.029 to 0.029 0.029 0.029, corners 435, in eye-glint",
+  "    eye, at 0.95 0.22 0.36, from -0.16 -0.16 -0.16 to 0.16 0.16 0.16, corners 435, in eye-white",
+  "      pupil, at 0.064 0 0.07, from -0.088 -0.088 -0.088 to 0.088 0.088 0.088, corners 435, in eye-black",
+  "        glint, at 0.058 0.038 0, from -0.029 -0.029 -0.029 to 0.029 0.029 0.029, corners 435, in eye-glint",
+  "    mouth, at 1.2 -0.2 -0.3, turned 0 1.571 0, from -0.024 -0.14 -0.19 to 0.024 0.004 0.19, corners 91, in mouth",
+  "    tooth, at 1.12 -0.25 -0.2, turned 3.142 0 0, from -0.02 -0.06 -0.035 to 0.04 0.06 0.035, corners 18, in shark-belly",
+  "    tooth, at 1.19 -0.25 -0.3, turned 3.142 0 0, from -0.02 -0.06 -0.035 to 0.04 0.06 0.035, corners 18, in shark-belly",
+  "    tooth, at 1.26 -0.25 -0.4, turned 3.142 0 0, from -0.02 -0.06 -0.035 to 0.04 0.06 0.035, corners 18, in shark-belly",
+  "    mouth, at 1.2 -0.2 0.3, turned 0 1.571 0, from -0.024 -0.14 -0.19 to 0.024 0.004 0.19, corners 91, in mouth",
+  "    tooth, at 1.12 -0.25 0.2, turned 3.142 0 0, from -0.02 -0.06 -0.035 to 0.04 0.06 0.035, corners 18, in shark-belly",
+  "    tooth, at 1.19 -0.25 0.3, turned 3.142 0 0, from -0.02 -0.06 -0.035 to 0.04 0.06 0.035, corners 18, in shark-belly",
+  "    tooth, at 1.26 -0.25 0.4, turned 3.142 0 0, from -0.02 -0.06 -0.035 to 0.04 0.06 0.035, corners 18, in shark-belly",
+]
+`;
+
+exports[`the shark > is grey-blue with a white belly, fins, big eyes and a toothy grin 2`] = `
+[
+  "shark-1: #4f6f8f, glow #0c1115, shine #404040 64",
+  "shark-belly: #ffffff, glow #4d4d4d, shine #262626 64",
+  "eye-white: #ffffff, glow #999999, shine #262626 64",
+  "eye-black: #1b1b24, glow #000000, shine #262626 64",
+  "eye-glint: #ffffff, glow #ffffff, shine #262626 64",
+  "mouth: #1b1b24, glow #000000, shine #262626 64",
+]
+`;

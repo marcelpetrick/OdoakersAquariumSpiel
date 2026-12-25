@@ -1,0 +1,197 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`sounds > bought is a short tune 1`] = `
+{
+  "notes": [
+    "784 at 10",
+    "1047 at 10.1",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.22",
+  ],
+  "type": "triangle",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.2",
+  ],
+}
+`;
+
+exports[`sounds > click is a short tune 1`] = `
+{
+  "notes": [
+    "660 at 10",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.06",
+  ],
+  "type": "sine",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.04",
+  ],
+}
+`;
+
+exports[`sounds > coin is a short tune 1`] = `
+{
+  "notes": [
+    "988 at 10",
+    "1319 at 10.08",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.18",
+  ],
+  "type": "sine",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.16",
+  ],
+}
+`;
+
+exports[`sounds > died is a short tune 1`] = `
+{
+  "notes": [
+    "392 at 10",
+    "330 at 10.25",
+    "262 at 10.5",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.77",
+  ],
+  "type": "sine",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.75",
+  ],
+}
+`;
+
+exports[`sounds > gulp is a short tune 1`] = `
+{
+  "notes": [
+    "glide to 300 by 10.001",
+    "glide to 90 by 10.2",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.22",
+  ],
+  "type": "sine",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.2",
+  ],
+}
+`;
+
+exports[`sounds > hatch is a short tune 1`] = `
+{
+  "notes": [
+    "523 at 10",
+    "659 at 10.1",
+    "784 at 10.2",
+    "1047 at 10.3",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.42",
+  ],
+  "type": "triangle",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.4",
+  ],
+}
+`;
+
+exports[`sounds > plop is a short tune 1`] = `
+{
+  "notes": [
+    "glide to 520 by 10.001",
+    "glide to 180 by 10.12",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.14",
+  ],
+  "type": "sine",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.12",
+  ],
+}
+`;
+
+exports[`sounds > shark is a short tune 1`] = `
+{
+  "notes": [
+    "220 at 10",
+    "233 at 10.22",
+    "220 at 10.44",
+    "233 at 10.66",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.9",
+  ],
+  "type": "triangle",
+  "volume": [
+    "0.001 at 10",
+    "glide to 0.5 by 10.01",
+    "glide to 0.001 by 10.88",
+  ],
+}
+`;
+
+exports[`sounds > thief is a short tune 1`] = `
+{
+  "notes": [
+    "392 at 10",
+    "330 at 10.09",
+    "392 at 10.18",
+    "330 at 10.27",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.38",
+  ],
+  "type": "square",
+  "volume": [
+    "0.001 at 10",
+    "glide to 0.4 by 10.01",
+    "glide to 0.001 by 10.36",
+  ],
+}
+`;
+
+exports[`sounds > warn is a short tune 1`] = `
+{
+  "notes": [
+    "262 at 10",
+    "220 at 10.2",
+  ],
+  "times": [
+    "start 10",
+    "stop 10.42",
+  ],
+  "type": "triangle",
+  "volume": [
+    "0.001 at 10",
+    "glide to 1 by 10.01",
+    "glide to 0.001 by 10.4",
+  ],
+}
+`;

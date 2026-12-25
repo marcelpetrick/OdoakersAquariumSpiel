@@ -1,0 +1,60 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the boy > looks like Odoaker: brown hair, yellow shirt, blue trousers, everything he may carry still hidden 1`] = `
+[
+  "boy, at 3 0 -7.5",
+  "  hip, at -0.35 2.1 0",
+  "    leg, at 0 -1 0, from -0.25 -1 -0.25 to 0.25 1 0.25, corners 70, in boy-pants",
+  "    shoe, at 0 -2 -0.15, from -0.3 -0.175 -0.425 to 0.3 0.175 0.425, corners 435, in boy-shoe",
+  "  hip, at 0.35 2.1 0",
+  "    leg, at 0 -1 0, from -0.25 -1 -0.25 to 0.25 1 0.25, corners 70, in boy-pants",
+  "    shoe, at 0 -2 -0.15, from -0.3 -0.175 -0.425 to 0.3 0.175 0.425, corners 435, in boy-shoe",
+  "  torso, at 0 3 0, from -0.7 -1 -0.7 to 0.7 1 0.7, corners 70, in boy-shirt",
+  "  belly, at 0 2.05 0, from -0.7 -0.3 -0.7 to 0.7 0.3 0.7, corners 435, in boy-shirt",
+  "  head, at 0 4.9 0",
+  "    face, at 0 0 0, from -0.9 -0.9 -0.9 to 0.9 0.9 0.9, corners 435, in boy-skin",
+  "    hair, at 0 0.45 0.12, from -0.95 -0.6 -0.95 to 0.95 0.6 0.95, corners 435, in boy-hair",
+  "    eyes, at 0 0 0, turned 0 1.571 0",
+  "      eye, at 0.75 0.1 -0.32, from -0.16 -0.16 -0.16 to 0.16 0.16 0.16, corners 435, in eye-white",
+  "        pupil, at 0.064 0 -0.07, from -0.088 -0.088 -0.088 to 0.088 0.088 0.088, corners 435, in eye-black",
+  "          glint, at 0.058 0.038 0, from -0.029 -0.029 -0.029 to 0.029 0.029 0.029, corners 435, in eye-glint",
+  "      eye, at 0.75 0.1 0.32, from -0.16 -0.16 -0.16 to 0.16 0.16 0.16, corners 435, in eye-white",
+  "        pupil, at 0.064 0 0.07, from -0.088 -0.088 -0.088 to 0.088 0.088 0.088, corners 435, in eye-black",
+  "          glint, at 0.058 0.038 0, from -0.029 -0.029 -0.029 to 0.029 0.029 0.029, corners 435, in eye-glint",
+  "      mouth, at 0.86 -0.35 0, turned 0 0 -0.2, from -0.035 -0.205 -0.28 to 0.035 0.006 0.28, corners 91, in mouth",
+  "  shoulder, at -0.9 3.8 0",
+  "    arm, at 0 -0.8 0, from -0.18 -0.8 -0.18 to 0.18 0.8 0.18, corners 70, in boy-shirt",
+  "    hand, at 0 -1.65 0, from -0.225 -0.225 -0.225 to 0.225 0.225 0.225, corners 435, in boy-skin",
+  "  shoulder, at 0.9 3.8 0",
+  "    arm, at 0 -0.8 0, from -0.18 -0.8 -0.18 to 0.18 0.8 0.18, corners 70, in boy-shirt",
+  "    hand, at 0 -1.65 0, from -0.225 -0.225 -0.225 to 0.225 0.225 0.225, corners 435, in boy-skin",
+  "    food-box, at 0 -1.9 -0.25, from -0.25 -0.35 -0.15 to 0.25 0.35 0.15, corners 24, in food-box, hidden",
+  "    treat-stick, at 0 -1.9 -0.25, from -0.08 -0.45 -0.08 to 0.08 0.45 0.08, corners 70, in treat, hidden",
+  "    red-jar, at 0 -1.9 -0.25, from -0.25 -0.3 -0.25 to 0.25 0.3 0.25, corners 435, in red-food, hidden",
+  "    blue-jar, at 0 -1.9 -0.25, from -0.25 -0.3 -0.25 to 0.25 0.3 0.25, corners 435, in blue-food, hidden",
+  "    sponge, at 0 -1.9 -0.25, from -0.3 -0.175 -0.225 to 0.3 0.175 0.225, corners 24, in sponge, hidden",
+  "    bucket, at 0 -2.1 -0.3, from -0.4 -0.4 -0.4 to 0.4 0.4 0.4, corners 70, in bucket, hidden",
+  "    bag, at 0 -2.1 -0.2, from -0.4 -0.45 -0.25 to 0.4 0.45 0.25, corners 24, in bag, hidden",
+]
+`;
+
+exports[`the boy > looks like Odoaker: brown hair, yellow shirt, blue trousers, everything he may carry still hidden 2`] = `
+[
+  "boy-skin: #f6c9a0, glow #3e3228, shine #262626 64",
+  "boy-shirt: #ffd23f, glow #2e260b, shine #262626 64",
+  "boy-pants: #3a6fd8, glow #0a1427, shine #262626 64",
+  "boy-hair: #6b3f1f, glow #0b0603, shine #262626 64",
+  "boy-shoe: #8a5a33, glow #0e0905, shine #262626 64",
+  "eye-white: #ffffff, glow #999999, shine #262626 64",
+  "eye-black: #1b1b24, glow #000000, shine #262626 64",
+  "eye-glint: #ffffff, glow #ffffff, shine #262626 64",
+  "mouth: #1b1b24, glow #000000, shine #262626 64",
+  "food-box: #8c5a2b, glow #191008, shine #262626 64",
+  "treat: #e0863a, glow #28180a, shine #262626 64",
+  "red-food: #ff2d2d, glow #801717, shine #262626 64",
+  "blue-food: #2f7dff, glow #183f80, shine #262626 64",
+  "sponge: #ffd23f, glow #4d3f13, shine #262626 64",
+  "bucket: #8fd8ff, glow #2b414d, shine #262626 64",
+  "bag: #c98f5a, glow #281d12, shine #262626 64",
+]
+`;

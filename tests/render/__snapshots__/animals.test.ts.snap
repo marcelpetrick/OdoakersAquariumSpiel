@@ -1,0 +1,255 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`animals > paints a striped shell for the turtle 1`] = `
+[
+  "fillStyle = #3fa34d",
+  "fillRect(0, 0, 128, 128)",
+  "fillStyle = #8fd8ff",
+  "fillRect(0, 0, 4.571, 128)",
+  "fillRect(12.8, 0, 4.571, 128)",
+  "fillRect(25.6, 0, 4.571, 128)",
+  "fillRect(38.4, 0, 4.571, 128)",
+  "fillRect(51.2, 0, 4.571, 128)",
+  "fillRect(64, 0, 4.571, 128)",
+  "fillRect(76.8, 0, 4.571, 128)",
+  "fillRect(89.6, 0, 4.571, 128)",
+  "fillRect(102.4, 0, 4.571, 128)",
+  "fillRect(115.2, 0, 4.571, 128)",
+  "fillStyle = #2f7f3a",
+  "fillRect(0, 61.44, 128, 6.4)",
+]
+`;
+
+exports[`animals > the crab (nice) is built from cute parts 1`] = `
+[
+  "animal-1, at 0 5 0, turned 0 1.571 0, scaled 0.3 0.3 0.3",
+  "  body, at 0 0 0",
+  "    body, at 0 0.1 0, from -0.5 -0.31 -0.7 to 0.5 0.31 0.7, corners 435, in crab-1",
+  "    stalk, at 0.2 0.5 -0.22, from -0.05 -0.225 -0.05 to 0.05 0.225 0.05, corners 70, in crab-1",
+  "    arm, at 0.35 0.05 -0.75",
+  "      claw, at 0.25 0.1 -0.15, from -0.25 -0.21 -0.17 to 0.25 0.21 0.17, corners 435, in crab-1",
+  "      pincer, at 0.45 0.28 -0.15, from -0.15 -0.07 -0.1 to 0.15 0.07 0.1, corners 435, in crab-1",
+  "    leg, at -0.15 -0.15 -0.62, turned -0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.33 -0.15 -0.62, turned -0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.51 -0.15 -0.62, turned -0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    stalk, at 0.2 0.5 0.22, from -0.05 -0.225 -0.05 to 0.05 0.225 0.05, corners 70, in crab-1",
+  "    arm, at 0.35 0.05 0.75",
+  "      claw, at 0.25 0.1 0.15, from -0.25 -0.21 -0.17 to 0.25 0.21 0.17, corners 435, in crab-1",
+  "      pincer, at 0.45 0.28 0.15, from -0.15 -0.07 -0.1 to 0.15 0.07 0.1, corners 435, in crab-1",
+  "    leg, at -0.15 -0.15 0.62, turned 0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.33 -0.15 0.62, turned 0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.51 -0.15 0.62, turned 0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    eye, at 0.25 0.8 -0.22, from -0.13 -0.13 -0.13 to 0.13 0.13 0.13, corners 435, in eye-white",
+  "      pupil, at 0.052 0 -0.057, from -0.072 -0.072 -0.072 to 0.072 0.072 0.072, corners 435, in eye-black",
+  "        glint, at 0.047 0.031 0, from -0.023 -0.023 -0.023 to 0.023 0.023 0.023, corners 435, in eye-glint",
+  "    eye, at 0.25 0.8 0.22, from -0.13 -0.13 -0.13 to 0.13 0.13 0.13, corners 435, in eye-white",
+  "      pupil, at 0.052 0 0.057, from -0.072 -0.072 -0.072 to 0.072 0.072 0.072, corners 435, in eye-black",
+  "        glint, at 0.047 0.031 0, from -0.023 -0.023 -0.023 to 0.023 0.023 0.023, corners 435, in eye-glint",
+  "    cheek, at 0.45 0.2 -0.3, from -0.09 -0.054 -0.027 to 0.09 0.054 0.027, corners 435, in cheek",
+  "    cheek, at 0.45 0.2 0.3, from -0.09 -0.054 -0.027 to 0.09 0.054 0.027, corners 435, in cheek",
+  "    mouth, at 0.52 0.08 0, from -0.021 -0.123 -0.168 to 0.021 0.003 0.168, corners 91, in mouth",
+  "    brows, at 0 0 0, hidden",
+  "      brow, at 0.32 1.02 -0.22, turned -0.5 0 0, from -0.03 -0.035 -0.15 to 0.03 0.035 0.15, corners 24, in brow",
+  "      brow, at 0.32 1.02 0.22, turned 0.5 0 0, from -0.03 -0.035 -0.15 to 0.03 0.035 0.15, corners 24, in brow",
+  "    tear, at 0.35 0.1 -0.45, from -0.07 -0.1 -0.07 to 0.07 0.1 0.07, corners 435, in tear, hidden",
+]
+`;
+
+exports[`animals > the crab (nice) is built from cute parts 2`] = `
+[
+  "crab-1: #ff9a8f, glow #331f1d, shine #333333 64",
+  "eye-white: #ffffff, glow #999999, shine #262626 64",
+  "eye-black: #1b1b24, glow #000000, shine #262626 64",
+  "eye-glint: #ffffff, glow #ffffff, shine #262626 64",
+  "cheek: #ff8fb1, glow #804859, shine #262626 64",
+  "mouth: #1b1b24, glow #000000, shine #262626 64",
+  "brow: #1b1b24, glow #000000, shine #262626 64",
+  "tear: #8fd8ff, glow #568299, shine #262626 64",
+]
+`;
+
+exports[`animals > the crab (thief) is built from cute parts 1`] = `
+[
+  "animal-1, at 0 5 0, turned 0 1.571 0, scaled 0.3 0.3 0.3",
+  "  body, at 0 0 0",
+  "    body, at 0 0.1 0, from -0.5 -0.31 -0.7 to 0.5 0.31 0.7, corners 435, in crab-1",
+  "    stalk, at 0.2 0.5 -0.22, from -0.05 -0.225 -0.05 to 0.05 0.225 0.05, corners 70, in crab-1",
+  "    arm, at 0.35 0.05 -0.75",
+  "      claw, at 0.25 0.1 -0.15, from -0.25 -0.21 -0.17 to 0.25 0.21 0.17, corners 435, in crab-1",
+  "      pincer, at 0.45 0.28 -0.15, from -0.15 -0.07 -0.1 to 0.15 0.07 0.1, corners 435, in crab-1",
+  "    leg, at -0.15 -0.15 -0.62, turned -0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.33 -0.15 -0.62, turned -0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.51 -0.15 -0.62, turned -0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    stalk, at 0.2 0.5 0.22, from -0.05 -0.225 -0.05 to 0.05 0.225 0.05, corners 70, in crab-1",
+  "    arm, at 0.35 0.05 0.75",
+  "      claw, at 0.25 0.1 0.15, from -0.25 -0.21 -0.17 to 0.25 0.21 0.17, corners 435, in crab-1",
+  "      pincer, at 0.45 0.28 0.15, from -0.15 -0.07 -0.1 to 0.15 0.07 0.1, corners 435, in crab-1",
+  "    leg, at -0.15 -0.15 0.62, turned 0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.33 -0.15 0.62, turned 0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    leg, at -0.51 -0.15 0.62, turned 0.9 0 0, from -0.045 -0.3 -0.039 to 0.045 0.3 0.039, corners 30, in crab-1",
+  "    eye, at 0.25 0.8 -0.22, from -0.13 -0.13 -0.13 to 0.13 0.13 0.13, corners 435, in eye-white",
+  "      pupil, at 0.052 0 -0.057, from -0.072 -0.072 -0.072 to 0.072 0.072 0.072, corners 435, in eye-black",
+  "        glint, at 0.047 0.031 0, from -0.023 -0.023 -0.023 to 0.023 0.023 0.023, corners 435, in eye-glint",
+  "    eye, at 0.25 0.8 0.22, from -0.13 -0.13 -0.13 to 0.13 0.13 0.13, corners 435, in eye-white",
+  "      pupil, at 0.052 0 0.057, from -0.072 -0.072 -0.072 to 0.072 0.072 0.072, corners 435, in eye-black",
+  "        glint, at 0.047 0.031 0, from -0.023 -0.023 -0.023 to 0.023 0.023 0.023, corners 435, in eye-glint",
+  "    cheek, at 0.45 0.2 -0.3, from -0.09 -0.054 -0.027 to 0.09 0.054 0.027, corners 435, in cheek",
+  "    cheek, at 0.45 0.2 0.3, from -0.09 -0.054 -0.027 to 0.09 0.054 0.027, corners 435, in cheek",
+  "    mouth, at 0.52 0.08 0, from -0.021 -0.123 -0.168 to 0.021 0.003 0.168, corners 91, in mouth",
+  "    brows, at 0 0 0",
+  "      brow, at 0.32 1.02 -0.22, turned -0.5 0 0, from -0.03 -0.035 -0.15 to 0.03 0.035 0.15, corners 24, in brow",
+  "      brow, at 0.32 1.02 0.22, turned 0.5 0 0, from -0.03 -0.035 -0.15 to 0.03 0.035 0.15, corners 24, in brow",
+  "    tear, at 0.35 0.1 -0.45, from -0.07 -0.1 -0.07 to 0.07 0.1 0.07, corners 435, in tear, hidden",
+]
+`;
+
+exports[`animals > the crab (thief) is built from cute parts 2`] = `
+[
+  "crab-1: #d7261e, glow #2b0806, shine #333333 64",
+  "eye-white: #ffffff, glow #999999, shine #262626 64",
+  "eye-black: #1b1b24, glow #000000, shine #262626 64",
+  "eye-glint: #ffffff, glow #ffffff, shine #262626 64",
+  "cheek: #ff8fb1, glow #804859, shine #262626 64",
+  "mouth: #1b1b24, glow #000000, shine #262626 64",
+  "brow: #1b1b24, glow #000000, shine #262626 64",
+  "tear: #8fd8ff, glow #568299, shine #262626 64",
+]
+`;
+
+exports[`animals > the fish (nice) is built from cute parts 1`] = `
+[
+  "animal-1, at 0 5 0, scaled 0.3 0.3 0.3",
+  "  body, at 0 0 0",
+  "    body, at 0 0 0, from -0.8 -0.525 -0.35 to 0.8 0.525 0.35, corners 435, in fish-1",
+  "    spot, at -0.15 0.08 -0.31, from -0.21 -0.21 -0.05 to 0.21 0.21 0.05, corners 435, in fish-spot-1",
+  "    spot, at -0.15 0.08 0.31, from -0.21 -0.21 -0.05 to 0.21 0.21 0.05, corners 435, in fish-spot-1",
+  "    tail, at -0.7 0 0",
+  "      fin, at -0.3 0 0, turned 1.571 3.142 0, from -0.25 -0.04 -0.433 to 0.5 0.04 0.433, corners 18, in fish-1",
+  "    top-fin, at -0.1 0.5 0, from -0.3 -0.175 -0.04 to 0.3 0.175 0.04, corners 435, in fish-spot-1",
+  "    eye, at 0.42 0.16 -0.26, from -0.15 -0.15 -0.15 to 0.15 0.15 0.15, corners 435, in eye-white",
+  "      pupil, at 0.06 0 -0.066, from -0.082 -0.082 -0.082 to 0.083 0.083 0.083, corners 435, in eye-black",
+  "        glint, at 0.054 0.036 0, from -0.027 -0.027 -0.027 to 0.027 0.027 0.027, corners 435, in eye-glint",
+  "    eye, at 0.42 0.16 0.26, from -0.15 -0.15 -0.15 to 0.15 0.15 0.15, corners 435, in eye-white",
+  "      pupil, at 0.06 0 0.066, from -0.082 -0.082 -0.082 to 0.083 0.083 0.083, corners 435, in eye-black",
+  "        glint, at 0.054 0.036 0, from -0.027 -0.027 -0.027 to 0.027 0.027 0.027, corners 435, in eye-glint",
+  "    cheek, at 0.42 -0.1 -0.3, from -0.09 -0.054 -0.027 to 0.09 0.054 0.027, corners 435, in cheek",
+  "    cheek, at 0.42 -0.1 0.3, from -0.09 -0.054 -0.027 to 0.09 0.054 0.027, corners 435, in cheek",
+  "    mouth, at 0.62 -0.18 -0.26, turned 0 1.571 0, from -0.015 -0.09 -0.123 to 0.015 0.002 0.123, corners 91, in mouth",
+  "    mouth, at 0.62 -0.18 0.26, turned 0 1.571 0, from -0.015 -0.09 -0.123 to 0.015 0.002 0.123, corners 91, in mouth",
+  "    tear, at 0.35 0.1 -0.45, from -0.07 -0.1 -0.07 to 0.07 0.1 0.07, corners 435, in tear, hidden",
+]
+`;
+
+exports[`animals > the fish (nice) is built from cute parts 2`] = `
+[
+  "fish-1: #1d3f8f, glow #060d1d, shine #333333 64",
+  "fish-spot-1: #47d16a, glow #0e2a15, shine #333333 64",
+  "eye-white: #ffffff, glow #999999, shine #262626 64",
+  "eye-black: #1b1b24, glow #000000, shine #262626 64",
+  "eye-glint: #ffffff, glow #ffffff, shine #262626 64",
+  "cheek: #ff8fb1, glow #804859, shine #262626 64",
+  "mouth: #1b1b24, glow #000000, shine #262626 64",
+  "tear: #8fd8ff, glow #568299, shine #262626 64",
+]
+`;
+
+exports[`animals > the turtle (nice) is built from cute parts 1`] = `
+[
+  "animal-1, at 0 5 0, scaled 0.3 0.3 0.3",
+  "  body, at 0 0 0",
+  "    shell, at 0 0.15 0, from -0.9 -0.5 -0.7 to 0.9 0.5 0.7, corners 435, in turtle-shell",
+  "    belly, at 0 -0.12 0, from -0.85 -0.2 -0.65 to 0.85 0.2 0.65, corners 435, in turtle-1",
+  "    head, at 1.05 0.12 0",
+  "      head, at 0 0 0, from -0.35 -0.31 -0.31 to 0.35 0.31 0.31, corners 435, in turtle-1",
+  "      eye, at 0.18 0.12 -0.24, from -0.13 -0.13 -0.13 to 0.13 0.13 0.13, corners 435, in eye-white",
+  "        pupil, at 0.052 0 -0.057, from -0.072 -0.072 -0.072 to 0.072 0.072 0.072, corners 435, in eye-black",
+  "          glint, at 0.047 0.031 0, from -0.023 -0.023 -0.023 to 0.023 0.023 0.023, corners 435, in eye-glint",
+  "      eye, at 0.18 0.12 0.24, from -0.13 -0.13 -0.13 to 0.13 0.13 0.13, corners 435, in eye-white",
+  "        pupil, at 0.052 0 0.057, from -0.072 -0.072 -0.072 to 0.072 0.072 0.072, corners 435, in eye-black",
+  "          glint, at 0.047 0.031 0, from -0.023 -0.023 -0.023 to 0.023 0.023 0.023, corners 435, in eye-glint",
+  "      cheek, at 0.12 -0.1 -0.28, from -0.08 -0.048 -0.024 to 0.08 0.048 0.024, corners 435, in cheek",
+  "      cheek, at 0.12 -0.1 0.28, from -0.08 -0.048 -0.024 to 0.08 0.048 0.024, corners 435, in cheek",
+  "      mouth, at 0.2 -0.12 -0.25, turned 0 1.571 0, from -0.014 -0.082 -0.112 to 0.014 0.002 0.112, corners 91, in mouth",
+  "      mouth, at 0.2 -0.12 0.25, turned 0 1.571 0, from -0.014 -0.082 -0.112 to 0.014 0.002 0.112, corners 91, in mouth",
+  "    flipper, at 0.5 -0.1 0.7",
+  "      flipper, at 0 0 0.1, from -0.35 -0.07 -0.2 to 0.35 0.07 0.2, corners 435, in turtle-1",
+  "    flipper, at 0.5 -0.1 -0.7",
+  "      flipper, at 0 0 -0.1, from -0.35 -0.07 -0.2 to 0.35 0.07 0.2, corners 435, in turtle-1",
+  "    flipper, at -0.55 -0.1 0.65",
+  "      flipper, at 0 0 0.1, from -0.35 -0.07 -0.2 to 0.35 0.07 0.2, corners 435, in turtle-1",
+  "    flipper, at -0.55 -0.1 -0.65",
+  "      flipper, at 0 0 -0.1, from -0.35 -0.07 -0.2 to 0.35 0.07 0.2, corners 435, in turtle-1",
+  "    tear, at 0.35 0.1 -0.45, from -0.07 -0.1 -0.07 to 0.07 0.1 0.07, corners 435, in tear, hidden",
+]
+`;
+
+exports[`animals > the turtle (nice) is built from cute parts 2`] = `
+[
+  "turtle-1: #9be07a, glow #1f2d18, shine #333333 64",
+  "turtle-shell: #ffffff, glow #404040, shine #1a1a1a 64, texture turtle-shell-tex 128x128 x1 y1",
+  "eye-white: #ffffff, glow #999999, shine #262626 64",
+  "eye-black: #1b1b24, glow #000000, shine #262626 64",
+  "eye-glint: #ffffff, glow #ffffff, shine #262626 64",
+  "cheek: #ff8fb1, glow #804859, shine #262626 64",
+  "mouth: #1b1b24, glow #000000, shine #262626 64",
+  "tear: #8fd8ff, glow #568299, shine #262626 64",
+]
+`;
+
+exports[`eggs > the crab egg wears its colours 1`] = `
+[
+  "egg-1, at -4 3.5 0.5",
+  "  shell, at 0 0.45 0, from -0.4 -0.5 -0.4 to 0.4 0.5 0.4, corners 435, in egg-crab",
+]
+`;
+
+exports[`eggs > the crab egg wears its colours 2`] = `
+[
+  "fillStyle = #e0302a",
+  "fillRect(0, 0, 128, 128)",
+]
+`;
+
+exports[`eggs > the fish egg wears its colours 1`] = `
+[
+  "egg-1, at -4 3.5 0.5",
+  "  shell, at 0 0.45 0, from -0.4 -0.5 -0.4 to 0.4 0.5 0.4, corners 435, in egg-fish",
+]
+`;
+
+exports[`eggs > the fish egg wears its colours 2`] = `
+[
+  "fillStyle = #12306e",
+  "fillRect(0, 0, 128, 128)",
+  "fillStyle = #47d16a",
+  "beginPath()",
+  "arc(32, 64, 11.52, 0, 6.283)",
+  "fill()",
+  "beginPath()",
+  "arc(96, 64, 11.52, 0, 6.283)",
+  "fill()",
+]
+`;
+
+exports[`eggs > the turtle egg wears its colours 1`] = `
+[
+  "egg-1, at -4 3.5 0.5",
+  "  shell, at 0 0.45 0, from -0.4 -0.5 -0.4 to 0.4 0.5 0.4, corners 435, in egg-turtle",
+]
+`;
+
+exports[`eggs > the turtle egg wears its colours 2`] = `
+[
+  "fillStyle = #9fdcff",
+  "fillRect(0, 0, 128, 128)",
+  "fillStyle = #2fae4f",
+  "fillRect(0, 0, 6.4, 128)",
+  "fillRect(16, 0, 6.4, 128)",
+  "fillRect(32, 0, 6.4, 128)",
+  "fillRect(48, 0, 6.4, 128)",
+  "fillRect(64, 0, 6.4, 128)",
+  "fillRect(80, 0, 6.4, 128)",
+  "fillRect(96, 0, 6.4, 128)",
+  "fillRect(112, 0, 6.4, 128)",
+]
+`;
