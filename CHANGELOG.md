@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
-## [0.20.30] — 2026-12-25
+## [0.20.31] — 2026-12-25
 
 ### Changed
 
@@ -13,6 +13,12 @@ All notable changes to this project are documented here. Versions follow [SemVer
 - The browser tests no longer depend on the speed of the machine.
 - The README says that loading the Docker image from ghcr.io needs a login at present.
 - A deployment of the website that failed can be run again on GitHub; until now every further attempt failed too.
+
+## [0.20.30] — 2026-12-25
+
+### Fixed
+
+- A deployment of the website that failed can be run again on GitHub.
 
 ## [0.20.29] — 2026-12-25
 
