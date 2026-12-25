@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.28] — 2026-12-25
+
+### Fixed
+
+- A mutation run on GitHub no longer reports every noticed mutant as an error of the run.
+
 ## [0.20.27] — 2026-12-25
 
 ### Added

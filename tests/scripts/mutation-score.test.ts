@@ -149,8 +149,10 @@ describe('a mutation run', () => {
     const { default: usual } = (await import(resolve('vite.config.ts'))) as { default: { test: Record<string, unknown> } };
     expect(vitest.test.testTimeout).toBeGreaterThanOrEqual(4 * stryker.timeoutMS);
     expect(vitest.test.hookTimeout).toBeGreaterThanOrEqual(4 * stryker.timeoutMS);
+    // Without a reporter that marks every noticed mutant as an error on GitHub.
+    expect(vitest.test.reporters).toEqual(['default']);
     // Nothing else differs from the usual tests.
-    expect({ ...vitest.test, testTimeout: 0, hookTimeout: 0 }).toEqual({ ...usual.test, testTimeout: 0, hookTimeout: 0 });
+    expect({ ...vitest.test, testTimeout: 0, hookTimeout: 0, reporters: undefined }).toEqual({ ...usual.test, testTimeout: 0, hookTimeout: 0 });
   });
 });
 
