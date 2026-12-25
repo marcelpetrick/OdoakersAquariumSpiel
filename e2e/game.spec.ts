@@ -14,7 +14,6 @@ test.describe('start', () => {
     await drawn(page);
     await expect.poll(() => page.evaluate(() => window.__aquarium!.counts().eggs)).toBe(3);
     const hatched = await hatchAll(page);
-    await drawn(page);
     expect(hatched.animals.map((a) => a.species).sort()).toEqual(['crab', 'fish', 'turtle']);
     await expectHint(page, 'Eine Schildkröte ist geschlüpft!');
     await expect.poll(() => page.evaluate(() => window.__aquarium!.counts().animals)).toBe(3);

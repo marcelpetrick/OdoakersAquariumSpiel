@@ -62,22 +62,32 @@ export function state(page: Page): Promise<GameState> {
   return page.evaluate(() => window.__aquarium!.state());
 }
 
-export async function advance(page: Page, seconds: number): Promise<void> {
+async function step(page: Page, seconds: number): Promise<void> {
   await page.evaluate((s) => {
     window.__aquarium!.advance(s);
   }, seconds);
 }
 
+/** Advance the game and wait until the result is on screen. */
+export async function advance(page: Page, seconds: number): Promise<void> {
+  await step(page, seconds);
+  await drawn(page);
+}
+
 /**
- * Advance in one-second steps until `check` holds, so animals really swim instead of teleporting.
+ * Advance in one-second steps until `check` holds, so animals really swim instead of teleporting,
+ * then wait until the result is on screen.
  * `each` runs before every step, e.g. to keep feeding.
  */
 export async function advanceUntil(page: Page, check: (s: GameState) => boolean, limit = 120, each?: () => Promise<void>): Promise<GameState> {
   for (let t = 0; t < limit; t += 1) {
     if (each) await each();
-    await advance(page, 1);
+    await step(page, 1);
     const current = await state(page);
-    if (check(current)) return current;
+    if (check(current)) {
+      await drawn(page);
+      return current;
+    }
   }
   throw new Error('condition not reached');
 }

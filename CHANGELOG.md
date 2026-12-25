@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.21] — 2026-12-25
+
+### Fixed
+
+- The browser tests wait for the drawn frame after moving the game's time, so a machine that needs seconds for one frame does not fail them.
+
 ## [0.20.20] — 2026-12-25
 
 ### Fixed
