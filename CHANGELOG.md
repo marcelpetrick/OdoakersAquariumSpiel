@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.13] — 2026-12-25
+
+### Fixed
+
+- The mutation gate fails when Stryker has no results for a file it was asked to change; before, such a file silently dropped out of the score. Only the two files with nothing to change (balance.ts and events.ts) are allowed to have none.
+
 ## [0.20.12] — 2026-12-25
 
 ### Fixed

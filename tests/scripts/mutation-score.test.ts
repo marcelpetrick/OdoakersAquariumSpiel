@@ -52,9 +52,9 @@ describe('the mutation gate', () => {
   });
 
   it('passes at exactly 80 % and fails just below, never rounding up', () => {
-    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 800, Survived: 200 } });
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 700, Survived: 200 }, 'src/core/b.ts': { Killed: 100 } });
     expect(score().status).toBe(0);
-    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 7999, Survived: 2001 } });
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 7899, Survived: 2001 }, 'src/core/b.ts': { Killed: 100 } });
     const { status, output, badge } = score();
     expect(status).toBe(1);
     expect(output).toContain('Mutation score 79.9 % (7999/10000), gate 80 %: FAILED');
@@ -62,19 +62,19 @@ describe('the mutation gate', () => {
   });
 
   it.each(['Survived', 'NoCoverage', 'Timeout', 'Ignored'])('counts %s against the score', (kind) => {
-    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 3, [kind]: 1 } });
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 2, [kind]: 1 }, 'src/core/b.ts': { Killed: 1 } });
     const { status, output } = score();
     expect(output).toContain('Mutation score 75.0 % (3/4)');
     expect(status).toBe(1);
   });
 
   it('lists every timeout with its place', () => {
-    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/core/b.ts': { Killed: 9, Timeout: 1 } });
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 1 }, 'src/core/b.ts': { Killed: 9, Timeout: 1 } });
     expect(score().output).toContain('Timeouts, not counted as killed:\n  src/core/b.ts:7 BooleanLiteral');
   });
 
   it('leaves out mutants that cannot run', () => {
-    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 4, Survived: 1, RuntimeError: 50, CompileError: 50 } });
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 3, Survived: 1, RuntimeError: 50, CompileError: 50 }, 'src/core/b.ts': { Killed: 1 } });
     expect(score().output).toContain('Mutation score 80.0 % (4/5), gate 80 %: passed');
   });
 
@@ -83,7 +83,7 @@ describe('the mutation gate', () => {
     ['a file was mutated twice', ['src/a.ts', 'src/a.ts', 'src/core/b.ts'], 'mutated twice or not in src/: src/a.ts'],
     ['a file is not part of the game', ['src/a.ts', 'src/core/b.ts', 'tests/c.ts'], 'mutated twice or not in src/: tests/c.ts'],
   ])('gives no score when %s', (_, mutate, reason) => {
-    shard('1', mutate, { 'src/a.ts': { Killed: 10 } });
+    shard('1', mutate, { 'src/a.ts': { Killed: 10 }, 'src/core/b.ts': { Killed: 10 } });
     const { status, output, badge } = score();
     expect(status).toBe(2);
     expect(output).toContain(`No mutation score: ${reason}`);
@@ -94,8 +94,31 @@ describe('the mutation gate', () => {
     expect(score()).toMatchObject({ status: 2, badge: null });
     shard('1', ['src/a.ts', 'src/core/b.ts'], {});
     expect(score()).toMatchObject({ status: 2, badge: null });
-    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 10, Pending: 1 } });
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 10, Pending: 1 }, 'src/core/b.ts': { Killed: 1 } });
     expect(score()).toMatchObject({ status: 2, badge: null });
+  });
+
+  it.each([
+    ['has no entry', {}],
+    ['has an entry without mutants', { 'src/core/b.ts': {} }],
+  ])('gives no score when a file it asked for %s in the results', (_, rest) => {
+    shard('1', ['src/a.ts', 'src/core/b.ts'], { 'src/a.ts': { Killed: 10 }, ...rest });
+    const { status, output, badge } = score();
+    expect(status).toBe(2);
+    expect(output).toContain('No mutation score: no results for: src/core/b.ts');
+    expect(badge).toBeNull();
+  });
+
+  it('knows the files with nothing to mutate, and notices when that changes', () => {
+    writeFileSync(join(project, 'src/core/events.ts'), '');
+    const all = ['src/a.ts', 'src/core/b.ts', 'src/core/events.ts'];
+    const results = { 'src/a.ts': { Killed: 9 }, 'src/core/b.ts': { Killed: 1 } };
+    shard('1', all, results);
+    expect(score().output).toContain('Mutation score 100.0 % (10/10), gate 80 %: passed');
+    shard('1', all, { ...results, 'src/core/events.ts': { Survived: 1 } });
+    const { status, output } = score();
+    expect(status).toBe(2);
+    expect(output).toContain('take them off WITHOUT_MUTANTS: src/core/events.ts');
   });
 });
 

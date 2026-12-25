@@ -15,7 +15,8 @@
  * killed. An ignored mutant counts like a survivor, so ignoring one cannot raise the score. Only
  * mutants that cannot run at all (compile or runtime errors) are left out, and they are listed.
  *
- * Every file in src/ must have been mutated exactly once, else the reports are incomplete.
+ * Every file in src/ must have been mutated exactly once and must have results, else the reports are
+ * incomplete. Only the files in WITHOUT_MUTANTS may come without any.
  *
  * With badge-dir it writes mutation-score.json in the shields.io endpoint format, below the gate
  * too. Exit codes: 0 gate passed, 1 score below the gate, 2 reports missing or incomplete.
@@ -25,6 +26,8 @@ import { join } from 'node:path';
 import { sourceFiles } from './mutation-shards.mjs';
 
 const GATE = 80;
+/** Files with nothing to mutate: Stryker leaves types and `as const` tables alone. */
+const WITHOUT_MUTANTS = ['src/core/balance.ts', 'src/core/events.ts'];
 const COLUMNS = ['Killed', 'Survived', 'NoCoverage', 'Timeout', 'Ignored', 'CompileError', 'RuntimeError'];
 
 const dir = process.argv[2] ?? 'reports/mutation';
@@ -65,6 +68,13 @@ const missing = expected.filter((file) => !mutated.includes(file));
 const extra = mutated.filter((file, i) => !expected.includes(file) || mutated.indexOf(file) !== i);
 if (missing.length > 0) incomplete(`not mutated: ${missing.join(', ')}`);
 if (extra.length > 0) incomplete(`mutated twice or not in src/: ${extra.join(', ')}`);
+
+// Stryker only warns when it skips a file it was asked to mutate, so look at the results too.
+const tested = (file) => Object.values(perFile.get(file) ?? {}).some((count) => count > 0);
+const skipped = expected.filter((file) => !tested(file) && !WITHOUT_MUTANTS.includes(file));
+const outdated = WITHOUT_MUTANTS.filter(tested);
+if (skipped.length > 0) incomplete(`no results for: ${skipped.join(', ')}`);
+if (outdated.length > 0) incomplete(`these have mutants now, take them off WITHOUT_MUTANTS: ${outdated.join(', ')}`);
 
 const eligible = (counts) => counts.Killed + counts.Survived + counts.NoCoverage + counts.Timeout + counts.Ignored;
 if (eligible(total) === 0) incomplete('no mutant was tested');
