@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 # Stage 1: build the static site with the same Node.js major as the local pipeline.
-FROM node:24.23.0-alpine3.24 AS build
+FROM node:24.24.0-alpine3.24 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund

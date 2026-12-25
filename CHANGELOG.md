@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here. Versions follow [SemVer](https://semver.org/).
 
+## [0.20.7] — 2026-12-25
+
+### Changed
+
+- Updated Babylon.js from 9.39.0 to 9.40.0, Playwright from 1.65.2 to 1.66.1, Vite from 8.4.2 to 8.4.6, ESLint from 10.16.0 to 10.17.0, typescript-eslint from 8.75.0 to 8.77.0, Knip from 6.55.0 to 6.58.0, markdownlint-cli2 from 0.24.2 to 0.25.0, Prettier from 3.10.2 to 3.10.3, Stylelint from 18.2.0 to 18.3.0, globals from 17.15.0 to 17.15.1, @types/node from 24.19.4 to 24.19.5 and the cross-spawn override from 7.1.1 to 7.1.2.
+- Updated the Docker build image to node 24.24.0 and hadolint to v2.17.0.
+- Dropped the smol-toml override: Knip and markdownlint-cli2 ask for the patched 1.9.1 themselves now.
+- docs/maintenance-deferrals.md lists the updates that are held back on purpose, with the reason for each.
+
 ## [0.20.6] — 2026-12-09
 
 ### Security

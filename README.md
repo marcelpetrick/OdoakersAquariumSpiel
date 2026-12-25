@@ -13,11 +13,11 @@
 [![REUSE 3.3 compliant](https://img.shields.io/badge/REUSE-3.3%20compliant-green.svg)](https://reuse.software/)
 [![Line coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FOdoakersAquariumSpiel%2Fbadges%2Fline-coverage.json)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml)
 [![Branch coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fmarcelpetrick.github.io%2FOdoakersAquariumSpiel%2Fbadges%2Fbranch-coverage.json)](https://github.com/marcelpetrick/OdoakersAquariumSpiel/actions/workflows/pages.yml)
-[![Babylon.js 9.39.0](https://img.shields.io/badge/Babylon.js-9.39.0-bb464b.svg)](https://www.babylonjs.com/)
+[![Babylon.js 9.40.0](https://img.shields.io/badge/Babylon.js-9.40.0-bb464b.svg)](https://www.babylonjs.com/)
 [![TypeScript 6.0.3](https://img.shields.io/badge/TypeScript-6.0.3-3178c6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite 8.4.2](https://img.shields.io/badge/Vite-8.4.2-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
+[![Vite 8.4.6](https://img.shields.io/badge/Vite-8.4.6-646cff.svg?logo=vite&logoColor=white)](https://vite.dev/)
 [![Vitest 5.1.2](https://img.shields.io/badge/Vitest-5.1.2-6e9f18.svg?logo=vitest&logoColor=white)](https://vitest.dev/)
-[![Playwright 1.65.2](https://img.shields.io/badge/Playwright-1.65.2-2ead33.svg?logo=playwright)](https://playwright.dev/)
+[![Playwright 1.66.1](https://img.shields.io/badge/Playwright-1.66.1-2ead33.svg?logo=playwright)](https://playwright.dev/)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-5fa04e.svg?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 
 Ein niedliches 3D-Aquarium-Spiel für Kinder – im Browser, auf Computer, Tablet und Handy.
@@ -76,7 +76,8 @@ Kindgerecht: große Knöpfe, wenig Text, leise Töne, keine Werbung, kein Tracki
 Verbindungen, Spielstand nur im Browser. `prefers-reduced-motion` beruhigt auch die 3D-Szene.
 
 Anforderungen: [`docs/visions.md`](docs/visions.md) · Stand: [`docs/tasks.md`](docs/tasks.md) · Plan:
-[`docs/PLAN.md`](docs/PLAN.md) · Fragen an die Spielerfinder: [`docs/FRAGENKATALOG.md`](docs/FRAGENKATALOG.md).
+[`docs/PLAN.md`](docs/PLAN.md) · Fragen an die Spielerfinder: [`docs/FRAGENKATALOG.md`](docs/FRAGENKATALOG.md) ·
+Zurückgestellte Updates: [`docs/maintenance-deferrals.md`](docs/maintenance-deferrals.md).
 
 ## Schnellstart
 
